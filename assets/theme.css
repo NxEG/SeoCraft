@@ -212,7 +212,7 @@ main p:empty,main p:has(>br:only-child:first-child:last-child){display:none}
 figure.illus{margin:0}
 figure.illus img{width:100%;height:auto;aspect-ratio:1200/640;display:block;border-radius:18px}
 figure.illus figcaption{margin-top:8px;font-size:12.5px;line-height:1.7;color:#474d6e;text-align:center}
-@media(max-width:640px){figure.illus img{aspect-ratio:760/1160}}
+@media(max-width:640px){figure.illus img{aspect-ratio:760/1180}}
 .rankhero{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px;margin:22px 0 0}
 .rh-chip{display:inline-block;font-size:.78rem;font-weight:700;color:var(--blue);background:#eceeff;border-radius:99px;padding:5px 14px;line-height:1.9}
 .rankhero h2{margin:10px 0 6px;font-size:clamp(1.2rem,2.2vw,1.7rem);line-height:1.6}
@@ -239,3 +239,4 @@ figure.illus figcaption{margin-top:8px;font-size:12.5px;line-height:1.7;color:#4
 @keyframes climb{0%,7%{transform:translateY(176px)}40%,84%{transform:translateY(0)}96%,100%{transform:translateY(176px)}}
 @keyframes climbpulse{0%,38%{opacity:0;transform:scale(1)}46%{opacity:.55;transform:scale(1.015)}60%,100%{opacity:0;transform:scale(1.035)}}
 @media(max-width:760px){.rankhero{grid-template-columns:1fr;gap:14px;padding:14px}.rd{max-width:340px}}
+.feats.tl .fd{color:#464c6e}
