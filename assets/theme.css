@@ -172,3 +172,4 @@ main.w{padding-top:28px}
 .tcar.one{-webkit-mask-image:none;mask-image:none}
 .tcar{align-items:flex-start}.tcar>div{align-self:flex-start;height:auto}
 .mn-t:focus-visible+.mn-b{outline:3px solid var(--blue);outline-offset:2px}.fc a:focus-visible,.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}footer a:focus-visible{outline-color:#fff}
+#packages>div{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
