@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#fff">
+<iframe id=f style="border:0;display:block;width:320px;height:900px"></iframe>
+<script>
+const q=new URLSearchParams(location.search);const w=q.get('w')||'320';const sel=q.get('sel')||'.feats.tl';
+const f=document.getElementById('f');f.style.width=w+'px';
+f.onload=()=>{const d=f.contentDocument;const el=d.querySelector(sel);if(!el)return;
+const y=el.getBoundingClientRect().top+(d.scrollingElement.scrollTop||0);f.contentWindow.scrollTo(0,Math.max(0,y-8));};
+f.src='/seoplus.html';
+</script>

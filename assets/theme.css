@@ -212,28 +212,30 @@ main p:empty,main p:has(>br:only-child:first-child:last-child){display:none}
 figure.illus{margin:0}
 figure.illus img{width:100%;height:auto;aspect-ratio:1200/640;display:block;border-radius:18px}
 figure.illus figcaption{margin-top:8px;font-size:12.5px;line-height:1.7;color:#474d6e;text-align:center}
-@media(max-width:640px){figure.illus img{aspect-ratio:760/1000}}
-.rankhero{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:26px 30px;margin:22px 0 0}
+@media(max-width:640px){figure.illus img{aspect-ratio:760/1160}}
+.rankhero{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px;margin:22px 0 0}
 .rh-chip{display:inline-block;font-size:.78rem;font-weight:700;color:var(--blue);background:#eceeff;border-radius:99px;padding:5px 14px;line-height:1.9}
-.rankhero h2{margin:10px 0 4px;font-size:clamp(1.15rem,2.1vw,1.55rem);line-height:1.6}
-.rankhero p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.9}
+.rankhero h2{margin:10px 0 6px;font-size:clamp(1.2rem,2.2vw,1.7rem);line-height:1.6}
+.rankhero p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.9}
 .rd{display:flex;flex-direction:column;gap:10px}
-.rh-key{display:flex;flex-wrap:wrap;gap:16px;list-style:none;margin:14px 0 0;padding:0}
-.rh-key li{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);line-height:1.6}
+.rh-key{display:flex;flex-wrap:wrap;gap:16px;list-style:none;margin:16px 0 0;padding:0}
+.rh-key li{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);line-height:1.6}
 .rh-key i{width:15px;height:15px;border-radius:5px;flex:none;background:#dfe3f5}
 .rh-key .k1{background:#fff;border:2px solid var(--blue)}
 .rd-q{display:flex;align-items:center;gap:10px;height:38px;border:1px solid var(--line);border-radius:99px;padding:0 14px;background:#fff}
 .rd-q .ic{width:18px;height:18px;color:#9aa1c8;stroke-width:2}
 .rd-q span{flex:1;height:8px;border-radius:5px;background:#eceffb}
-.rd-rows{position:relative;height:222px}
-.rd-row{position:absolute;inset-inline:0;height:38px;display:flex;align-items:center;gap:10px;background:#f4f6ff;border-radius:12px;padding:0 12px}
+.rd-body{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.rd-lab{display:flex;flex-direction:column;justify-content:space-between;padding:2px 0;font-size:.66rem;line-height:1.4;color:#8b93c8;text-align:start;white-space:nowrap}
+.rd-rows{position:relative;height:212px}
+.rd-row{position:absolute;inset-inline:0;height:36px;display:flex;align-items:center;gap:10px;background:#f4f6ff;border-radius:12px;padding:0 12px}
 .rd-row i{width:18px;height:18px;border-radius:50%;background:#dfe3f5;flex:none}
 .rd-row b{height:9px;border-radius:5px;background:#dde2f5}
 .rd-row .w1{width:62%}.rd-row .w2{width:38%;background:#e7eaf8}.rd-row .w3{width:48%}.rd-row .w4{width:70%;background:#e7eaf8}.rd-row .w5{width:54%}
-.rd-you{position:absolute;inset-inline:0;top:0;height:38px;display:flex;align-items:center;gap:10px;padding:0 12px;background:#fff;border:2px solid var(--blue);border-radius:12px;box-shadow:0 14px 26px -14px rgba(60,70,255,.75);animation:climb 7s cubic-bezier(.45,0,.15,1) infinite;will-change:transform}
+.rd-you{position:absolute;inset-inline:0;top:0;height:36px;display:flex;align-items:center;gap:10px;padding:0 12px;background:#fff;border:2px solid var(--blue);border-radius:12px;box-shadow:0 14px 26px -14px rgba(60,70,255,.75);animation:climb 7s cubic-bezier(.45,0,.15,1) infinite;will-change:transform}
 .rd-you span{font-size:.78rem;font-weight:700;color:var(--blue);white-space:nowrap}
 .rd-you b{flex:1;height:9px;border-radius:5px;background:var(--g)}
 .rd-you:after{content:"";position:absolute;inset:-2px;border-radius:12px;border:2px solid var(--blue);opacity:0;animation:climbpulse 7s ease-out infinite}
-@keyframes climb{0%,7%{transform:translateY(184px)}40%,84%{transform:translateY(0)}96%,100%{transform:translateY(184px)}}
+@keyframes climb{0%,7%{transform:translateY(176px)}40%,84%{transform:translateY(0)}96%,100%{transform:translateY(176px)}}
 @keyframes climbpulse{0%,38%{opacity:0;transform:scale(1)}46%{opacity:.55;transform:scale(1.015)}60%,100%{opacity:0;transform:scale(1.035)}}
-@media(max-width:760px){.rankhero{grid-template-columns:1fr;gap:14px;padding:20px 18px}.rd{max-width:340px}}
+@media(max-width:760px){.rankhero{grid-template-columns:1fr;gap:14px;padding:14px}.rd{max-width:340px}}
