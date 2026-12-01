@@ -259,3 +259,9 @@ figure.illus figcaption{margin-top:8px;font-size:12.5px;line-height:1.7;color:#4
 @media(min-width:960px){.pk-grid{grid-template-columns:repeat(3,1fr);align-items:stretch}}
 @media(min-width:760px){.feats.pk-three{grid-template-columns:repeat(3,1fr)}.feats.pk-three>.feat{height:100%}}
 @media(min-width:760px){.feats.pk-three>.feat:last-child:nth-child(odd){grid-column:auto}}
+.svc.pics li a{padding:0;gap:0;overflow:hidden;align-items:stretch}
+.svc.pics li a img{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:var(--r) var(--r) 0 0;background:#eceeff}
+.svc.pics li a span{display:block;padding:16px 20px 0;font-weight:700;line-height:1.7}
+.svc.pics li a small{display:block;padding:0 20px 20px;margin-top:6px;line-height:1.9}
+.svc.pics li a:hover{transform:translateY(-4px)}
+.hero{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:var(--r);box-shadow:var(--sh);background:#eceeff}

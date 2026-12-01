@@ -22,10 +22,11 @@ idx = (crumbs([('الرئيسية', '/'), ('دراسات الحالة', None)]) 
  '</section>'
 
  '<section><h2>دراسات متاحة</h2>'
- '<ul class="svc">'
- '<li><a href="/case-studies/visibility-growth"><svg aria-hidden="true" class="ic"><use href="#i-doc"></use></svg>'
+ '<ul class="svc pics">'
+ '<li><a href="/case-studies/visibility-growth"><img alt="' + img_alt('case-visibility') + '" decoding="async" height="315" src="/assets/img/case-visibility-sm.jpg" width="600"/>'
  '<span>نمو الظهور <bdi dir="ltr">1500%</bdi> في <bdi dir="ltr">12</bdi> شهرًا</span><small>ما الذي يحدث في مشروع بهذا الهدف، وكيف يُقاس الشهر بشهر.</small></a></li>'
  '</ul>'
+ +
  '<p>نشر تفاصيل حالة عميل يحتاج موافقته، ولهذا ننشر ما وافق عليه العملاء فقط. وإن كنت عميلًا لدينا وتريد نشر حالتك، أخبرنا وسنجهزها بالأرقام التي تقبل نشرها.</p>'
  '</section>'
 
@@ -100,11 +101,10 @@ cs = (crumbs([('الرئيسية', '/'), ('دراسات الحالة', '/case-st
  '<p>نبدأ بفحص يحدد من أين تنطلق، ثم خطة مكتوبة لاثني عشر شهرًا بمراحل واضحة.</p>'
  '<p><a class="btn" href="' + WA + '" rel="noopener" target="_blank"><svg aria-hidden="true" class="ic"><use href="#i-wa"></use></svg> تواصل معنا على واتساب</a></p></section>'
 
- '<section><h2>اقرأ أيضًا</h2><ul class="svc">'
- '<li><a href="/blog/seo-cost-saudi"><svg aria-hidden="true" class="ic"><use href="#i-doc"></use></svg><span>كم تكلفة تحسين محركات البحث</span><small>ما الذي يحدد السعر وما تدفع مقابله.</small></a></li>'
- '<li><a href="/blog/measurement-reports"><svg aria-hidden="true" class="ic"><use href="#i-doc"></use></svg><span>كيف تقيس التسويق</span><small>الأرقام التي تهم صاحب العمل.</small></a></li>'
- '<li><a href="/seo-services"><svg aria-hidden="true" class="ic"><use href="#i-srv"></use></svg><span>خدمات SEO</span><small>ما ننفذه على الموقع والمحتوى والروابط.</small></a></li>'
- '</ul></section>')
+ '<section><h2>اقرأ أيضًا</h2><ul class="svc pics">' +
+ pic_card('/blog/seo-cost-saudi', 'كم تكلفة تحسين محركات البحث', 'ما الذي يحدد السعر وما تدفع مقابله.', 'seo-cost-saudi') +
+ pic_card('/blog/measurement-reports', 'كيف تقيس التسويق', 'الأرقام التي تهم صاحب العمل.', 'measurement-reports') +
+ '</ul><p><a href="/seo-services">خدمات SEO: ما ننفذه على الموقع والمحتوى والروابط</a></p></section>')
 
 cs_url = BASE + '/case-studies/visibility-growth'
 cs_schema = [ORG,

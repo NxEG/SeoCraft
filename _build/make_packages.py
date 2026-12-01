@@ -84,11 +84,10 @@ body = (crumbs([('الرئيسية', '/'), ('الباقات والأسعار', N
  '<p>أرسل لنا رابط موقعك، ونرد باقتراح الباقة المناسبة وسبب اختيارها.</p>'
  '<p><a class="btn" href="' + WA + '" rel="noopener" target="_blank"><svg aria-hidden="true" class="ic"><use href="#i-wa"></use></svg> تواصل معنا على واتساب</a></p></section>'
 
- '<section><h2>اقرأ أيضًا</h2><ul class="svc">'
- '<li><a href="/seo-services"><svg aria-hidden="true" class="ic"><use href="#i-srv"></use></svg><span>خدمات SEO</span><small>ما ننفذه على الموقع والمحتوى والروابط.</small></a></li>'
- '<li><a href="/blog/seo-cost-saudi"><svg aria-hidden="true" class="ic"><use href="#i-doc"></use></svg><span>كم تكلفة تحسين محركات البحث</span><small>ما الذي يحدد السعر وما تدفع مقابله.</small></a></li>'
- '<li><a href="/blog/backlinks-guide"><svg aria-hidden="true" class="ic"><use href="#i-doc"></use></svg><span>دليل الروابط الخلفية</span><small>أي الروابط تفيد وأيها يضر.</small></a></li>'
- '</ul></section>')
+ '<section><h2>اقرأ أيضًا</h2><ul class="svc pics">' +
+ pic_card('/blog/seo-cost-saudi', 'كم تكلفة تحسين محركات البحث', 'ما الذي يحدد السعر وما تدفع مقابله.', 'seo-cost-saudi') +
+ pic_card('/blog/backlinks-guide', 'دليل الروابط الخلفية', 'أي الروابط تفيد وأيها يضر.', 'backlinks-guide') +
+ '</ul><p><a href="/seo-services">خدمات SEO: ما ننفذه على الموقع والمحتوى والروابط</a></p></section>')
 
 offers = [{"@type": "Offer", "price": str(p['raw']), "priceCurrency": "SAR", "url": URL + '#' + p['id'],
            "availability": "https://schema.org/InStock", "seller": {"@id": BASE + "/#org"},

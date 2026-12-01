@@ -81,7 +81,8 @@ def breadcrumb_schema(items, canon):
                                 "item":(BASE + url if url and url.startswith('/') else (url or canon))}
                                for n,(name,url) in enumerate(items)]}
 
-def head(title, desc, canon, schemas, og_type='website'):
+def head(title, desc, canon, schemas, og_type='website', img='assets/og-default.png'):
+    imgurl = 'https://seocraft.net/' + img
     og = ''.join('<script type="application/ld+json">%s</script>' % j(s) for s in schemas)
     return ('<!DOCTYPE html>\n<html dir="rtl" lang="ar">\n<head>\n<meta charset="utf-8"/>\n'
      '<meta content="width=device-width,initial-scale=1" name="viewport"/>\n'
@@ -91,10 +92,10 @@ def head(title, desc, canon, schemas, og_type='website'):
      '<meta content="%s" property="og:type"/><meta content="سيو كرافت SeoCraft" property="og:site_name"/>'
      '<meta content="ar_SA" property="og:locale"/><meta content="%s" property="og:title"/>'
      '<meta content="%s" property="og:description"/><meta content="%s" property="og:url"/>'
-     '<meta content="https://seocraft.net/assets/og-default.png" property="og:image"/>'
+     '<meta content="%s" property="og:image"/>'
      '<meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>'
      '<meta content="summary_large_image" name="twitter:card"/>'
-     '<meta content="https://seocraft.net/assets/og-default.png" name="twitter:image"/>'
+     '<meta content="%s" name="twitter:image"/>'
      '<meta content="%s" name="twitter:title"/><meta content="%s" name="twitter:description"/>'
      '<link href="/favicon.ico" rel="icon" sizes="any"/><link href="/favicon.svg" rel="icon" type="image/svg+xml"/>'
      '<link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/><link href="/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/>'
@@ -105,13 +106,14 @@ def head(title, desc, canon, schemas, og_type='website'):
      '<link href="/assets/min.css" rel="stylesheet"/><link href="/assets/theme.css" rel="stylesheet"/>\n'
      '%s\n'
      '<meta content="N0Q1478cbTUUKU3gwJjjovsoUkan-YmqMZfcYZh0ebk" name="google-site-verification"/>\n%s\n</head>\n'
-     % (title, desc, canon, og_type, title, desc, canon, title, desc, og, GTAG))
+     % (title, desc, canon, og_type, title, desc, canon, imgurl, imgurl, title, desc, og, GTAG))
 
 def page(path, title, desc, canon, schemas, main_html, current_href=None):
     nav = HEADER
     if current_href:
         nav = nav.replace('<a href="%s">' % current_href, '<a aria-current="page" href="%s">' % current_href, 1)
-    doc = (head(title, desc, canon, schemas) +
+    k = IMGKEY.get(path)
+    doc = (head(title, desc, canon, schemas, img=('assets/img/%s.jpg' % k) if k else 'assets/og-default.png') +
            '<body>' + SPRITE + nav +
            '<main class="w">' + main_html + '</main>' +
            FOOTER + '\n<script defer="" src="/assets/theme.js"></script></body>\n</html>\n')
@@ -125,3 +127,23 @@ def related(items):
     lis = ''.join('<li><a href="%s">%s</a></li>' % (h, t) for h, t in items)
     return ('<section class="card" style="margin-top:32px"><h2 style="margin-top:0">مقالات ذات صلة</h2>'
             '<ul class="tick">%s</ul></section>' % lis)
+
+
+# ---- images ----
+import imgdata as _d
+_ITEM = {i[0]: i for i in _d.ITEMS}
+def img_alt(k):
+    return _d.ALT.get(k) or _ITEM[k][4]
+IMGKEY = {'blog/%s.html' % i[0]: i[0] for i in _d.ITEMS if not i[0].startswith(('sp-', 'case-', 'packages'))}
+IMGKEY.update({'seo-services/audit.html': 'sp-audit', 'seo-services/ecommerce.html': 'sp-ecommerce',
+  'web-development/landing-pages.html': 'sp-landing', 'digital-marketing/google-ads.html': 'sp-google-ads',
+  'backlinks/link-audit.html': 'sp-link-audit', 'app-development/pwa.html': 'sp-pwa',
+  'social-media-management/content-production.html': 'sp-content',
+  'marketing-consulting/session.html': 'sp-session',
+  'case-studies/visibility-growth.html': 'case-visibility', 'packages.html': 'packages'})
+IMGURL = lambda k: 'https://seocraft.net/assets/img/%s.jpg' % k
+
+def pic_card(href, title, desc, key, first=False):
+    return ('<li><a href="%s"><img alt="%s" decoding="async" height="315" src="/assets/img/%s-sm.jpg" width="600"%s/>'
+            '<span>%s</span><small>%s</small></a></li>'
+            % (href, img_alt(key), key, '' if first else ' loading="lazy"', title, desc))

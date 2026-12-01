@@ -231,12 +231,9 @@ if __name__ == '__main__':
                 '<p>أرسل لنا رابط موقعك أو وضعك الحالي، ونرد بتصور أولي عن الخطوة التالية.</p>'
                 '<p><a class="btn" href="' + WA + '" rel="noopener" target="_blank">'
                 '<svg aria-hidden="true" class="ic"><use href="#i-wa"></use></svg> تواصل معنا على واتساب</a></p></section>' +
-                '<section><h2>اقرأ أيضًا</h2><ul class="svc">%s</ul></section>' %
-                ''.join('<li><a href="%s"><svg aria-hidden="true" class="ic"><use href="#i-doc"></use></svg>'
-                        '<span>%s</span><small>%s</small></a></li>' % (h, t, small)
-                        for h, t, small in
-                        [(h, t, 'مقال يشرح الموضوع بتفصيل.') for h, t in p['links']] +
-                        [(p['related'][0], PARENT[parent], 'صفحة الخدمة الأساسية وما تشمله.')]))
+                '<section><h2>اقرأ أيضًا</h2><ul class="svc pics">' +
+                ''.join(pic_card(h, t, 'مقال يشرح الموضوع بتفصيل.', h[6:]) for h, t in p['links'])
+                + '</ul><p><a href="%s">صفحة خدمة %s الأساسية وما تشمله</a></p></section>' % (p['related'][0], PARENT[parent]))
         schemas = [ORG,
                    breadcrumb_schema([('الرئيسية', '/'), (PARENT[parent], '/' + parent), (p['h1'], None)], url),
                    {"@context": "https://schema.org", "@type": "Service", "@id": url + '#service',

@@ -55,13 +55,10 @@ def render_body(body):
 def related_block(art, by_slug):
     items = [( '/blog/' + s, by_slug[s]['title']) for s in art.get('related', []) if s in by_slug]
     svc = art['svc']
-    inner = ''.join(
-        '<li><a href="%s"><svg aria-hidden="true" class="ic"><use href="#i-doc"></use></svg>'
-        '<span>%s</span><small>%s</small></a></li>' % (h, t, SVC_LABEL[by_slug[h[6:]]['svc']]) for h, t in items)
-    inner += ('<li><a href="/%s"><svg aria-hidden="true" class="ic"><use href="#i-srv"></use></svg>'
-              '<span>%s</span><small>الصفحة التي تشرح الخدمة كاملة.</small></a></li>' % (svc, SVC_LABEL[svc]))
+    inner = ''.join(pic_card(h, by_slug[h[6:]]['h1'], SVC_LABEL[by_slug[h[6:]]['svc']], h[6:]) for h, t in items)
     return ('<section style="margin-top:40px"><h2>مقالات ذات صلة</h2>'
-            '<ul class="svc">%s</ul></section>' % inner)
+            '<ul class="svc pics">%s</ul>'
+            '<p><a href="/%s">الصفحة التي تشرح خدمة %s كاملة</a></p></section>' % (inner, svc, SVC_LABEL[svc]))
 
 
 CTAS = [
@@ -75,10 +72,11 @@ CTAS = [
 
 
 def page_title(art):
-    t = art['title']
+    import imgdata
+    t = imgdata.TITLES[art['slug']]
     suffix = ' | سيو كرافت'
-    if len(t) > 60 and t.endswith(suffix):
-        t = t[:-len(suffix)]
+    if len(t + suffix) <= 60:
+        t += suffix
     return t
 
 
@@ -91,6 +89,7 @@ def article_page(art, by_slug):
             '<p class="lead">%s</p>'
             '<p style="color:var(--muted);font-size:14px">%s · قراءة في %d دقائق</p>'
             % (art['h1'], art['lead'], SVC_LABEL[art['svc']], max(4, round(words(art) / 200))) +
+            '<figure style="margin:24px 0"><img alt="%s" class="hero" decoding="async" fetchpriority="high" height="630" src="/assets/img/%s.jpg" width="1200"/></figure>' % (img_alt(art['slug']), art['slug']) +
             render_body(art['body']) + '</article>' +
             '<section class="card" style="margin-top:40px;text-align:center">'
             '<h2 style="margin-top:0">%s</h2>'
@@ -101,15 +100,22 @@ def article_page(art, by_slug):
     schemas = [ORG,
                breadcrumb_schema([('الرئيسية', '/'), ('المدونة', '/blog'), (art['h1'], None)], url),
                {"@context": "https://schema.org", "@type": "Article", "@id": url + '#article',
-                "headline": art['title'][:110], "description": art['desc'],
+                "headline": page_title(art), "description": art['desc'],
                 "inLanguage": "ar", "datePublished": art.get('date', '2026-12-01'),
                 "dateModified": art.get('date', '2026-12-01'),
                 "mainEntityOfPage": {"@type": "WebPage", "@id": url},
-                "image": BASE + "/assets/og-default.png",
+                "image": IMGURL(art['slug']),
                 "articleSection": SVC_LABEL[art['svc']],
                 "author": {"@id": BASE + "/#org"},
                 "publisher": {"@id": BASE + "/#org"}}]
     page('blog/%s.html' % art['slug'], page_title(art), art['desc'], url, schemas, main)
+
+
+def short(d, n=88):
+    if len(d) <= n:
+        return d
+    c = d[:n].rsplit(' ', 1)[0].rstrip('،,:؛ ')
+    return c + '…'
 
 
 def index_page(arts):
@@ -121,10 +127,9 @@ def index_page(arts):
         if svc not in groups:
             continue
         items = ''.join(
-            '<li><a href="/blog/%s"><svg aria-hidden="true" class="ic"><use href="#i-doc"></use></svg>'
-            '<span>%s</span><small>%s</small></a></li>' % (a['slug'], a['h1'], a['desc'][:95] + '…')
-            for a in groups[svc])
-        blocks.append('<section><h2>%s</h2><ul class="svc">%s</ul></section>'
+            pic_card('/blog/' + x['slug'], x['h1'], short(x['desc']), x['slug'], first=(x['slug'] == arts[0]['slug']))
+            for x in groups[svc])
+        blocks.append('<section><h2>%s</h2><ul class="svc pics">%s</ul></section>'
                       % (SVC_LABEL[svc], items))
     main = (crumbs([('الرئيسية', '/'), ('المدونة', None)]) +
             '<h1>المدونة</h1>'
