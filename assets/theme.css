@@ -147,3 +147,26 @@ main section>div>h2:only-child{margin-top:0}
 main.w{padding-top:28px}
 #about ul{align-items:stretch}
 @media(min-width:761px){#about li:last-child:nth-child(odd){grid-column:span 2}}
+.tcar.one{display:block;overflow:visible;max-width:640px;margin-inline:auto;padding:0}.tcar.one>div{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:18px}
+/* stage3 */
+.pricecard{padding:10px 0}
+.pc{max-width:560px;margin:0 auto;text-align:center;background:#fff;border-radius:28px;box-shadow:var(--sh);padding:34px 26px;position:relative;overflow:hidden}
+.pc:before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--g)}
+.pc-eyebrow{display:inline-block;background:#eceeff;color:var(--blue);font-weight:700;border-radius:999px;padding:4px 16px;font-size:.92rem}
+.pc-price{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:14px 0 2px;color:var(--ink)}
+.pc-price b{font-size:clamp(3.2rem,12vw,4.6rem);line-height:1;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pc-price small{font-size:1.2rem;color:var(--muted)}
+.pc del{color:var(--muted);font-size:1.15rem;text-decoration-thickness:2px}
+.pc-note{color:var(--muted);margin:16px 0 20px;line-height:1.9;font-size:.97rem}
+.pc .btn{justify-content:center;min-height:50px}
+.crumbs .sep{margin-inline:8px;color:var(--muted)}.crumbs .cur{color:var(--ink);font-weight:600}.crumbs a{color:var(--blue)}
+.foot-brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:700;font-size:1.35rem;text-decoration:none;margin-bottom:10px}
+.foot-brand img{width:48px;height:48px;border-radius:14px;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+@media(max-width:860px){.mn-b{width:48px;height:48px;min-width:48px;flex:none}}
+.feats.two{align-items:stretch}.feats.two>.feat:last-child:nth-child(odd){grid-column:1/-1}
+.feats.two>.feat{height:100%}
+#results .car,.car{align-items:flex-start;padding-inline:16px;margin-inline:0;scroll-padding-inline:16px;-webkit-mask-image:linear-gradient(to right,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(to right,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+.car>.card{align-self:flex-start;height:auto}
+.car .card img{aspect-ratio:auto;max-height:340px;object-fit:contain}
+.tcar{padding-inline:16px;-webkit-mask-image:linear-gradient(to right,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(to right,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+.tcar.one{-webkit-mask-image:none;mask-image:none}
