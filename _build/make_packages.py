@@ -91,7 +91,7 @@ body = (crumbs([('الرئيسية', '/'), ('الباقات والأسعار', N
  '</ul></section>')
 
 offers = [{"@type": "Offer", "price": str(p['raw']), "priceCurrency": "SAR", "url": URL + '#' + p['id'],
-           "availability": "https://schema.org/InStock",
+           "availability": "https://schema.org/InStock", "seller": {"@id": BASE + "/#org"},
            "itemOffered": {"@type": "Service", "name": p['name'], "description": p['sub'] + '. ' + p['lead'],
                            "provider": {"@id": BASE + "/#org"}}} for p in PK]
 schema = [ORG,
