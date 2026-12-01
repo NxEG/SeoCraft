@@ -10,7 +10,7 @@ _i = _src.find('<svg aria-hidden="true" height="0"')
 SPRITE = _src[_i:_src.find('</svg>', _src.find('</defs>')) + 6]
 
 NAV = [('/','الرئيسية','i-home'),('/seo-services','خدمات SEO','i-srv'),('/blog','المدونة','i-doc'),
-       ('/#testimonials','آراء العملاء','i-star'),('/#packages','الباقات والأسعار','i-tag'),('/contact','اتصل بنا','i-ph')]
+       ('/#testimonials','آراء العملاء','i-star'),('/packages','الباقات والأسعار','i-tag'),('/contact','اتصل بنا','i-ph')]
 
 HEADER = ('<header class="top"><div class="w hd"><a class="logo" href="/"><img alt="SeoCraft - سيو كرافت" height="42" '
  'src="/assets/seocraft-lockup.svg" width="180"/></a><input aria-label="القائمة" class="mn-t" id="mn" type="checkbox"/>'
