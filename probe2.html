@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><pre id="out">wait</pre>
+<iframe id="f" style="width:390px;height:700px;border:0"></iframe>
+<script>
+var pages=['blog.html','blog/seo-cost-saudi.html','seo-services/audit.html','case-studies.html','case-studies/visibility-growth.html','about.html','faq.html','contact.html'];
+var i=0,res=[];
+function next(){
+ if(i>=pages.length){document.getElementById('out').textContent=res.join('\n');return;}
+ var f=document.getElementById('f'); f.src=pages[i];
+ f.onload=function(){var d=f.contentDocument,w=d.documentElement.clientWidth;
+  res.push(pages[i]+' scrollW='+d.documentElement.scrollWidth+' clientW='+w+(d.documentElement.scrollWidth>w+1?' OVERFLOW':' ok')); i++; next();};
+}
+next();
+</script>
