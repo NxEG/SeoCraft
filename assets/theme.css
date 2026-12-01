@@ -171,3 +171,4 @@ main.w{padding-top:28px}
 .tcar{padding-inline:16px;-webkit-mask-image:linear-gradient(to right,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(to right,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
 .tcar.one{-webkit-mask-image:none;mask-image:none}
 .tcar{align-items:flex-start}.tcar>div{align-self:flex-start;height:auto}
+.mn-t:focus-visible+.mn-b{outline:3px solid var(--blue);outline-offset:2px}.fc a:focus-visible,.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}footer a:focus-visible{outline-color:#fff}
