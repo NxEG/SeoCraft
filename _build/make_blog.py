@@ -64,17 +64,37 @@ def related_block(art, by_slug):
             '<ul class="svc">%s</ul></section>' % inner)
 
 
+CTAS = [
+ ('تريد أن نراجع موقعك؟', 'أرسل رابط موقعك على واتساب، ونرد بتصور أولي عن الحالة والخطوة التالية.'),
+ ('تريد رأيًا في موقعك قبل أن تنفذ؟', 'أرسل الرابط على واتساب، ونقول لك أول ثلاثة أعمال تستحق التنفيذ.'),
+ ('تسأل نفسك من أين تبدأ؟', 'أرسل لنا وضعك الحالي على واتساب، ونرد بترتيب واضح للأولويات.'),
+ ('تريد أن نحوّل هذا إلى خطة لموقعك؟', 'راسلنا على واتساب برابط الموقع وما تريد الوصول إليه.'),
+ ('هل تريد فحصًا سريعًا لحالتك؟', 'أرسل الرابط على واتساب، ونرد بما يستحق أن يُصلح أولًا.'),
+ ('جاهز لخطوة عملية؟', 'اكتب لنا على واتساب: رابط موقعك، وما يمنعك الآن.'),
+]
+
+
+def page_title(art):
+    t = art['title']
+    suffix = ' | سيو كرافت'
+    if len(t) > 60 and t.endswith(suffix):
+        t = t[:-len(suffix)]
+    return t
+
+
 def article_page(art, by_slug):
     url = BASE + '/blog/' + art['slug']
+    n = sorted(by_slug).index(art['slug'])
+    cta_h, cta_p = CTAS[n % len(CTAS)]
     main = (crumbs([('الرئيسية', '/'), ('المدونة', '/blog'), (art['h1'], None)]) +
             '<article><h1>%s</h1>'
             '<p class="lead">%s</p>'
-            '<p style="color:var(--muted);font-size:14px">%s · %d كلمة تقريبًا</p>'
-            % (art['h1'], art['lead'], SVC_LABEL[art['svc']], round(words(art) / 50) * 50) +
+            '<p style="color:var(--muted);font-size:14px">%s · قراءة في %d دقائق</p>'
+            % (art['h1'], art['lead'], SVC_LABEL[art['svc']], max(4, round(words(art) / 200))) +
             render_body(art['body']) + '</article>' +
             '<section class="card" style="margin-top:40px;text-align:center">'
-            '<h2 style="margin-top:0">تريد أن نراجع موقعك؟</h2>'
-            '<p>أرسل رابط موقعك على واتساب، ونرد بتصور أولي عن الحالة والخطوة التالية.</p>'
+            '<h2 style="margin-top:0">%s</h2>'
+            '<p>%s</p>' % (cta_h, cta_p) +
             '<p><a class="btn" href="' + WA + '" rel="noopener" target="_blank">'
             '<svg aria-hidden="true" class="ic"><use href="#i-wa"></use></svg> تواصل معنا على واتساب</a></p></section>' +
             related_block(art, by_slug))
@@ -89,7 +109,7 @@ def article_page(art, by_slug):
                 "articleSection": SVC_LABEL[art['svc']],
                 "author": {"@id": BASE + "/#org"},
                 "publisher": {"@id": BASE + "/#org"}}]
-    page('blog/%s.html' % art['slug'], art['title'], art['desc'], url, schemas, main)
+    page('blog/%s.html' % art['slug'], page_title(art), art['desc'], url, schemas, main)
 
 
 def index_page(arts):

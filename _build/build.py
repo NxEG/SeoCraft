@@ -77,7 +77,8 @@ def crumbs(items):
 
 def breadcrumb_schema(items, canon):
     return {"@context":"https://schema.org","@type":"BreadcrumbList","@id":canon+"#breadcrumb",
-            "itemListElement":[{"@type":"ListItem","position":n+1,"name":name,"item":url or canon}
+            "itemListElement":[{"@type":"ListItem","position":n+1,"name":name,
+                                "item":(BASE + url if url and url.startswith('/') else (url or canon))}
                                for n,(name,url) in enumerate(items)]}
 
 def head(title, desc, canon, schemas, og_type='website'):
