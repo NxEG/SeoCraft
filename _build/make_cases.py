@@ -52,7 +52,7 @@ page('case-studies.html', 'دراسات الحالة: أرقام نشرناها 
      BASE + '/case-studies', idx_schema, idx, '/case-studies.html')
 
 # ---------- /case-studies/visibility-growth ----------
-cs = (crumbs([('الرئيسية', '/'), ('دراسات الحالة', '/case-studies'), ('نمو الظهور 1500%', None)]) +
+cs = (crumbs([('الرئيسية', '/'), ('دراسات الحالة', '/case-studies'), ('دراسة حالة', None)]) +
  '<h1>نمو الظهور <bdi dir="ltr">1500%</bdi> في <bdi dir="ltr">12</bdi> شهرًا</h1>'
  '<p class="lead">هذا الرقم منشور على الصفحة الرئيسية، وهو نتيجة مشروع عملنا عليه اثني عشر شهرًا. هذه الصفحة تشرح كيف يُدار مشروع بهذا الهدف، وكيف يُقاس، وما لا يعنيه الرقم.</p>'
 
@@ -108,7 +108,7 @@ cs = (crumbs([('الرئيسية', '/'), ('دراسات الحالة', '/case-st
 
 cs_url = BASE + '/case-studies/visibility-growth'
 cs_schema = [ORG,
-  breadcrumb_schema([('الرئيسية', '/'), ('دراسات الحالة', '/case-studies'), ('نمو الظهور 1500%', None)], cs_url),
+  breadcrumb_schema([('الرئيسية', '/'), ('دراسات الحالة', '/case-studies'), ('دراسة حالة', None)], cs_url),
   {"@context": "https://schema.org", "@type": "Article", "@id": cs_url + '#article',
    "headline": 'دراسة حالة: نمو الظهور 1500% في 12 شهرًا',
    "description": 'كيف يُدار مشروع سيو بهدف نمو الظهور، وكيف يُقاس شهرًا بشهر، وما لا يعنيه الرقم.',
