@@ -179,9 +179,9 @@ main.w{padding-top:28px}
 @media(max-width:360px){.stat{padding:16px 8px}.stat b,.stat strong{font-size:1.5rem}}
 .feat .fb2{line-height:2.05}
 .feat .fb2>b:first-of-type{display:block;font-size:1.05rem;color:var(--ink);margin:.1rem 0 .35rem}
-.feats.two:has(.chip:not(:has(.ic))){grid-template-columns:1fr;position:relative;gap:16px;max-width:820px;margin-inline:auto}
-.feats.two:has(.chip:not(:has(.ic)))>.feat{grid-column:auto;position:relative;padding-inline-start:22px;border-inline-start:4px solid transparent;border-image:linear-gradient(180deg,#4f6bff,#9a5bff) 1}
-.feats.two:has(.chip:not(:has(.ic)))>.feat:not(:last-child):after{content:"";position:absolute;inset-inline-start:-4px;bottom:-17px;width:4px;height:17px;background:linear-gradient(180deg,#9a5bff,#4f6bff)}
+.feats.tl{grid-template-columns:1fr;position:relative;gap:16px;max-width:820px;margin-inline:auto}
+.feats.tl>.feat{grid-column:auto;position:relative;padding-inline-start:22px;border-inline-start:4px solid transparent;border-image:linear-gradient(180deg,#4f6bff,#9a5bff) 1}
+.feats.tl>.feat:not(:last-child):after{content:"";position:absolute;inset-inline-start:-4px;bottom:-17px;width:4px;height:17px;background:linear-gradient(180deg,#9a5bff,#4f6bff)}
 .feat .chip{box-shadow:0 8px 18px -8px rgba(80,70,255,.55)}
 .hero-glass,.hero{position:relative}
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px 320px at 85% -5%,rgba(120,140,255,.22),transparent 70%),radial-gradient(460px 300px at 5% 30%,rgba(190,150,255,.16),transparent 70%)}
