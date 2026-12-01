@@ -28,7 +28,7 @@ about_main = (
  '</div></section>'
 
  '<section><h2>ما نقدمه</h2>'
- '<div class="svc"><ul>'
+ '<ul class="svc">'
  '<li><a href="/seo-services"><svg aria-hidden="true" class="ic"><use href="#i-srv"></use></svg><span>خدمات SEO وتحسين محركات البحث</span><small>تحليل وتنفيذ ومحتوى وروابط لتحسين ترتيب موقعك.</small></a></li>'
  '<li><a href="/digital-marketing"><svg aria-hidden="true" class="ic"><use href="#i-mk"></use></svg><span>التسويق الإلكتروني</span><small>خطط تسويق متكاملة من الفكرة إلى القياس.</small></a></li>'
  '<li><a href="/web-development"><svg aria-hidden="true" class="ic"><use href="#i-web"></use></svg><span>تصميم وتطوير المواقع</span><small>مواقع سريعة ومتوافقة مع الجوال ومهيأة للفهرسة.</small></a></li>'
@@ -36,7 +36,7 @@ about_main = (
  '<li><a href="/backlinks"><svg aria-hidden="true" class="ic"><use href="#i-link"></use></svg><span>الروابط الخلفية</span><small>بناء روابط بترتيب منطقي وليس شراءً عشوائيًا.</small></a></li>'
  '<li><a href="/marketing-consulting"><svg aria-hidden="true" class="ic"><use href="#i-con"></use></svg><span>استشارات تسويقية</span><small>جلسات عمل تحسم القرار بدلًا من زيادة الحيرة.</small></a></li>'
  '<li><a href="/social-media-management"><svg aria-hidden="true" class="ic"><use href="#i-soc"></use></svg><span>إدارة وسائل التواصل</span><small>محتوى منظم وتحليل أداء يخدم هدف البيع.</small></a></li>'
- '</ul></div></section>'
+ '</ul></section>'
 
  '<section><h2>أرقامنا كما نشرناها</h2>'
  '<p>لا نضيف رقمًا لم نقسه. هذه الأرقام هي نفسها المنشورة على الصفحة الرئيسية:</p>'
