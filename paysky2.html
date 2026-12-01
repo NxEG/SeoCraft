@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar" dir="rtl">
 <head>
     <meta charset='utf-8'>
     <meta http-equiv='X-UA-Compatible' content='IE=edge'>
     <title>PAYSKY - Sample Code to make Transaction using JS function</title>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <script src="https://red3.paysky.io:3011/LB/js/Lightbox.js"></script> 
+     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
     <script type="text/javascript">
         var AmountTrxn = "100";
         var MID =  "26764270786";
         var TID = "99735010";
-        var Secret =  "def6c0dacbf4d276c056a556964643d2" 
+        var Secret =  "REMOVED-ROTATE-IN-PAYSKY-DASHBOARD" 
         var MerchantReference = "SEOCRAFT"
         var TrxDateTime = new Date().toGMTString();
         var SecureHash = generateSecureHash(TrxDateTime, AmountTrxn, MerchantReference, MID, TID, Secret);
@@ -64,8 +64,9 @@
             return mac;
         }
     </script>
+<meta name="robots" content="noindex,follow">
 </head>
-<body> 
+<body><h1 style="font-size:1rem">PAYSKY test page</h1> 
 <p>
 بوابة دفع paysky
 Test-Sample Code to make Transaction using JS function1-V1.1 2.html
