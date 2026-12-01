@@ -40,7 +40,7 @@ FOOT_COL3 = ('<div class="fc"><h2>معلومات</h2>'
  '<a href="https://seocraft.net/blog"><svg aria-hidden="true" class="ic"><use href="#i-news"></use></svg><span>المدونة</span></a>'
  '<a href="https://seocraft.net/faq"><svg aria-hidden="true" class="ic"><use href="#i-con"></use></svg><span>الأسئلة الشائعة</span></a>'
  '<a href="https://seocraft.net/case-studies"><svg aria-hidden="true" class="ic"><use href="#i-star"></use></svg><span>دراسات الحالة</span></a>'
- '<a href="https://seocraft.net/contact"><svg aria-hidden="true" class="ic"><use href="#i-ph"></use></svg><span>اتصل بنا</span></a>'
+ '<a href="https://seocraft.net/packages"><svg aria-hidden="true" class="ic"><use href="#i-tag"></use></svg><span>الباقات والأسعار</span></a><a href="https://seocraft.net/contact"><svg aria-hidden="true" class="ic"><use href="#i-ph"></use></svg><span>اتصل بنا</span></a>'
  '<a href="https://seocraft.net/privacy-policy"><svg aria-hidden="true" class="ic"><use href="#i-shield"></use></svg><span>سياسة الخصوصية</span></a>'
  '<a href="https://seocraft.net/terms-of-use"><svg aria-hidden="true" class="ic"><use href="#i-doc"></use></svg><span>شروط الاستخدام</span></a></div>')
 
