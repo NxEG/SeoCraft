@@ -207,3 +207,4 @@ html{scroll-padding-top:96px}
 .nb{white-space:nowrap}
 .tcar.one{margin-block:6px 0}.tcar.one>div{padding:12px}
 @media(max-width:600px){h1+.lead,h1+p{margin-bottom:.6rem}.tcar.one{margin-block:0}}
+main p:empty,main p:has(>br:only-child:first-child:last-child){display:none}
