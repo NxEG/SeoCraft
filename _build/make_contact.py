@@ -69,7 +69,7 @@ contact_schema = [ORG,
    "inLanguage": "ar", "dateModified": "2026-12-01",
    "isPartOf": {"@id": BASE + "/#org"}, "publisher": {"@id": BASE + "/#org"}}]
 
-page('contact.html', 'اتصل بنا | سيو كرافت',
+page('contact.html', 'اتصل بنا | سيو كرافت لخدمات SEO',
      'التواصل مع سيو كرافت عبر واتساب: ماذا ترسل في أول رسالة، وكيف يسير الرد والعرض، وما لا يحدث عبر المحادثة. لا نموذج اتصال ولا بريد منشور.',
      BASE + '/contact', contact_schema, contact_main, '/contact.html')
 

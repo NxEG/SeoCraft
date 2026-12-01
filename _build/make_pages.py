@@ -63,7 +63,7 @@ about_schema = [ORG, breadcrumb_schema([('الرئيسية','/'),('من نحن',
                 {"@context":"https://schema.org","@type":"AboutPage","@id":BASE+"/about#page","url":BASE+"/about",
                  "name":"من نحن | سيو كرافت","description":"سيو كرافت وكالة SEO وتسويق إلكتروني سعودية، تعمل على تحسين محركات البحث والتسويق وبناء المواقع.",
                  "inLanguage":"ar","isPartOf":{"@id":BASE+"/#website"},"about":{"@id":BASE+"/#org"}}]
-page('about.html','من نحن | سيو كرافت',
+page('about.html','من نحن | سيو كرافت وكالة SEO للسعودية',
      'تعرّف على سيو كرافت: وكالة SEO وتسويق إلكتروني تعمل مع أصحاب الأعمال في السعودية، وكيف نعمل وما الذي نقدمه وما لا نفعله.',
      BASE+'/about', about_schema, about_main, current_href=None)
 
