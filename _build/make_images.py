@@ -290,7 +290,7 @@ p{font-size:35px;line-height:1.55;margin-top:20px;color:#ffe3a3;font-weight:700}
 <svg class="art" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg">%s</svg>
 <div class="col"><span class="chip">%s</span><h1>%s</h1><p>%s</p></div>
 <div class="band"><div class="logo"><img src="%s" alt=""></div></div></body></html>''' % (
-        FONT_B, FONT_R, c1, c2, size, MOTIF[motif](), CAT[svc], label, SUB[key], LOGO)
+        FONT_B, FONT_R, c1, c2, size, MOTIF[motif](), TAG.get(key, CAT[svc]), label, SUB[key], LOGO)
 
 
 def main(only=None):

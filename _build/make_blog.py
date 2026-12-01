@@ -127,7 +127,7 @@ def index_page(arts):
         if svc not in groups:
             continue
         items = ''.join(
-            pic_card('/blog/' + x['slug'], x['h1'], short(x['desc']), x['slug'], first=(x['slug'] == arts[0]['slug']))
+            pic_card('/blog/' + x['slug'], x['h1'], __import__('imgdata').CARD[x['slug']], x['slug'], first=(x['slug'] == arts[0]['slug']))
             for x in groups[svc])
         blocks.append('<section><h2>%s</h2><ul class="svc pics">%s</ul></section>'
                       % (SVC_LABEL[svc], items))
