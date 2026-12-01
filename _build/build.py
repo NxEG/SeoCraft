@@ -143,7 +143,12 @@ IMGKEY.update({'seo-services/audit.html': 'sp-audit', 'seo-services/ecommerce.ht
   'case-studies/visibility-growth.html': 'case-visibility', 'packages.html': 'packages'})
 IMGURL = lambda k: 'https://seocraft.net/assets/img/%s.jpg' % k
 
+def card_alt(k):
+    lab = _ITEM[k][2].replace('<bdi dir="ltr">', '').replace('</bdi>', '').rstrip('؟?')
+    kind = 'مقال' if not k.startswith(('sp-', 'case-', 'packages')) else 'صفحة'
+    return 'غلاف %s «%s»: %s' % (kind, lab, _d.SUB[k])
+
 def pic_card(href, title, desc, key, first=False):
     return ('<li><a href="%s"><img alt="%s" decoding="async" height="315" src="/assets/img/%s-sm.jpg" width="600"%s/>'
             '<span>%s</span><small>%s</small></a></li>'
-            % (href, img_alt(key), key, '' if first else ' loading="lazy"', title, desc))
+            % (href, card_alt(key), key, '' if first else ' loading="lazy"', title, desc))

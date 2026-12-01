@@ -23,7 +23,7 @@ idx = (crumbs([('الرئيسية', '/'), ('دراسات الحالة', None)]) 
 
  '<section><h2>دراسات متاحة</h2>'
  '<ul class="svc pics">'
- '<li><a href="/case-studies/visibility-growth"><img alt="' + img_alt('case-visibility') + '" decoding="async" height="315" src="/assets/img/case-visibility-sm.jpg" width="600"/>'
+ '<li><a href="/case-studies/visibility-growth"><img alt="' + card_alt('case-visibility') + '" decoding="async" height="315" src="/assets/img/case-visibility-sm.jpg" width="600"/>'
  '<span>نمو الظهور <bdi dir="ltr">1500%</bdi> في <bdi dir="ltr">12</bdi> شهرًا</span><small>ما الذي يحدث في مشروع بهذا الهدف، وكيف يُقاس الشهر بشهر.</small></a></li>'
  '</ul>'
  +
@@ -114,7 +114,7 @@ cs_schema = [ORG,
    "description": 'كيف يُدار مشروع سيو بهدف نمو الظهور، وكيف يُقاس شهرًا بشهر، وما لا يعنيه الرقم.',
    "inLanguage": "ar", "datePublished": "2026-12-01", "dateModified": "2026-12-01",
    "mainEntityOfPage": {"@type": "WebPage", "@id": cs_url},
-   "image": BASE + "/assets/og-default.png",
+   "image": IMGURL("case-visibility"),
    "author": {"@id": BASE + "/#org"}, "publisher": {"@id": BASE + "/#org"}}]
 
 page('case-studies/visibility-growth.html',
