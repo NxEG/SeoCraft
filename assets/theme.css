@@ -185,6 +185,6 @@ main.w{padding-top:28px}
 .feat .chip{box-shadow:0 8px 18px -8px rgba(80,70,255,.55)}
 .hero-glass,.hero{position:relative}
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px 320px at 85% -5%,rgba(120,140,255,.22),transparent 70%),radial-gradient(460px 300px at 5% 30%,rgba(190,150,255,.16),transparent 70%)}
-.card,.feat,.stat{backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.82)}
+.card,.feat,.stat{border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.82)}
 .feat:hover,.card:hover{box-shadow:0 22px 44px -22px rgba(70,70,200,.45)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
