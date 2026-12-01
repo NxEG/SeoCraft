@@ -42,7 +42,7 @@ header.top nav a[aria-current] .ic{background:rgba(255,255,255,.25);color:#fff}
 .stats{gap:18px}.stat{padding:22px 16px;transition:transform .3s}.stat:hover{transform:translateY(-4px)}
 .stat b{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:2rem}
 .card{padding:20px;transition:transform .3s,box-shadow .3s}.card:hover{transform:translateY(-5px)}
-.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
 @media(min-width:761px){.svc{grid-template-columns:repeat(3,1fr);gap:22px}}
 .svc li a{flex-direction:column;align-items:flex-start;gap:12px;padding:24px;min-height:0;border:0;background:#fff;border-radius:var(--r);box-shadow:var(--sh);transition:transform .3s;height:100%}
 .svc li a:hover{transform:translateY(-6px)}
