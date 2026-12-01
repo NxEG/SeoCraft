@@ -1,0 +1,125 @@
+# -*- coding: utf-8 -*-
+"""Page builder for seocraft.net. Reuses the live site's chrome and head pattern."""
+import os, re, json, html
+
+ROOT = '/downloads/sc_tree'
+BASE = 'https://seocraft.net'
+
+_src = open(os.path.join(ROOT, 'seo-services.html'), encoding='utf-8').read()
+_i = _src.find('<svg aria-hidden="true" height="0"')
+SPRITE = _src[_i:_src.find('</svg>', _src.find('</defs>')) + 6]
+
+NAV = [('/','الرئيسية','i-home'),('/seo-services','خدمات SEO','i-srv'),('/blog','المدونة','i-doc'),
+       ('/#testimonials','آراء العملاء','i-star'),('/#packages','الباقات والأسعار','i-tag'),('/contact','اتصل بنا','i-ph')]
+
+HEADER = ('<header class="top"><div class="w hd"><a class="logo" href="/"><img alt="SeoCraft - سيو كرافت" height="42" '
+ 'src="/assets/seocraft-lockup.svg" width="180"/></a><input aria-label="القائمة" class="mn-t" id="mn" type="checkbox"/>'
+ '<label aria-hidden="true" class="mn-b" for="mn"><span></span></label><nav aria-label="القائمة الرئيسية">'
+ + ''.join('<a%s href="%s"><svg aria-hidden="true" class="ic"><use href="#%s"></use></svg><span>%s</span></a>'
+           % (' aria-current="page"' if False else '', h, ic, t) for h, t, ic in NAV)
+ + '</nav></div></header>')
+
+FOOT_COL1 = ('<div class="fc"><h2>خدماتنا</h2>'
+ '<a href="https://seocraft.net/seo-services"><svg aria-hidden="true" class="ic"><use href="#i-srv"></use></svg><span>خدمات SEO وتحسين محركات البحث</span></a>'
+ '<a href="https://seocraft.net/digital-marketing"><svg aria-hidden="true" class="ic"><use href="#i-mk"></use></svg><span>التسويق الإلكتروني</span></a>'
+ '<a href="https://seocraft.net/web-development"><svg aria-hidden="true" class="ic"><use href="#i-web"></use></svg><span>تصميم وتطوير المواقع</span></a>'
+ '<a href="https://seocraft.net/app-development"><svg aria-hidden="true" class="ic"><use href="#i-app"></use></svg><span>تطوير التطبيقات</span></a>'
+ '<a href="https://seocraft.net/marketing-consulting"><svg aria-hidden="true" class="ic"><use href="#i-con"></use></svg><span>استشارات تسويقية</span></a>'
+ '<a href="https://seocraft.net/social-media-management"><svg aria-hidden="true" class="ic"><use href="#i-soc"></use></svg><span>إدارة وسائل التواصل الاجتماعي</span></a></div>')
+
+FOOT_COL2 = ('<div class="fc"><h2>عروضنا</h2>'
+ '<a href="https://seocraft.net/seoplus"><svg aria-hidden="true" class="ic"><use href="#i-tag"></use></svg><span>عرض SEO شامل لموقعك</span></a>'
+ '<a href="https://seocraft.net/backlinks"><svg aria-hidden="true" class="ic"><use href="#i-link"></use></svg><span>عرض باك لينك شامل</span></a>'
+ '<a href="https://seocraft.net/offer-checkseo"><svg aria-hidden="true" class="ic"><use href="#i-srv"></use></svg><span>فحص SEO شامل لموقعك</span></a>'
+ '<a href="https://seocraft.net/offer-study"><svg aria-hidden="true" class="ic"><use href="#i-doc"></use></svg><span>حقيبة دراسات جدوى</span></a>'
+ '<a href="https://seocraft.net/offer-news"><svg aria-hidden="true" class="ic"><use href="#i-news"></use></svg><span>نشر الأخبار على موقع أخبار سعودي</span></a>'
+ '<a href="https://seocraft.net/offer-retweet"><svg aria-hidden="true" class="ic"><use href="#i-star"></use></svg><span>ريتويت حسابات مليونية</span></a></div>')
+
+FOOT_COL3 = ('<div class="fc"><h2>معلومات</h2>'
+ '<a href="https://seocraft.net/about"><svg aria-hidden="true" class="ic"><use href="#i-doc"></use></svg><span>من نحن</span></a>'
+ '<a href="https://seocraft.net/blog"><svg aria-hidden="true" class="ic"><use href="#i-news"></use></svg><span>المدونة</span></a>'
+ '<a href="https://seocraft.net/faq"><svg aria-hidden="true" class="ic"><use href="#i-con"></use></svg><span>الأسئلة الشائعة</span></a>'
+ '<a href="https://seocraft.net/contact"><svg aria-hidden="true" class="ic"><use href="#i-ph"></use></svg><span>اتصل بنا</span></a>'
+ '<a href="https://seocraft.net/privacy-policy"><svg aria-hidden="true" class="ic"><use href="#i-shield"></use></svg><span>سياسة الخصوصية</span></a>'
+ '<a href="https://seocraft.net/terms-of-use"><svg aria-hidden="true" class="ic"><use href="#i-doc"></use></svg><span>شروط الاستخدام</span></a></div>')
+
+FOOTER = ('<footer><div class="w"><div class="fg"><div class="fb"><a class="foot-brand" href="/">'
+ '<img alt="" height="48" loading="lazy" src="/assets/seocraft-mark.svg" width="48"/><span>سيو كرافت</span></a>'
+ '<p>وكالة SEO وتسويق إلكتروني، بخبرة أكثر من 10 سنوات.</p>'
+ '<a class="btn" href="https://wa.link/e0v3om" rel="noopener" target="_blank"><svg aria-hidden="true" class="ic"><use href="#i-wa"></use></svg>'
+ '<span>ابدأ مشروعك عبر واتساب</span></a></div>' + FOOT_COL1 + FOOT_COL2 + FOOT_COL3 +
+ '</div><p class="cp">© 2026 SeoCraft. جميع الحقوق محفوظة.</p></div></footer>')
+
+GTAG = ('<!-- Google tag (gtag.js) --><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}'
+ 'gtag("js",new Date());gtag("config","G-H1TP1LM0WX");(function(){var d=0;function L(){if(d)return;d=1;var s=document.createElement("script");'
+ 's.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-H1TP1LM0WX";document.head.appendChild(s)}'
+ 'function I(){["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,L,{once:true,passive:true})});'
+ 'if("requestIdleCallback"in window)requestIdleCallback(L,{timeout:2000});setTimeout(L,2000)}'
+ 'if(document.readyState==="complete")I();else addEventListener("load",I)})();</script>')
+
+ORG = {"@context":"https://schema.org","@type":"Organization","@id":BASE+"/#org","name":"SeoCraft",
+       "alternateName":"سيو كرافت","url":BASE+"/","logo":BASE+"/android-chrome-512x512.png"}
+
+def j(o):
+    return json.dumps(o, ensure_ascii=False, separators=(',',':'))
+
+def crumbs(items):
+    """items: list of (name, url|None). Last is current."""
+    out = ['<nav aria-label="مسار التنقل" class="crumbs">']
+    for n,(name,url) in enumerate(items):
+        if url:
+            out.append('<a href="%s">%s</a><span aria-hidden="true" class="sep">‹</span>' % (url, name))
+        else:
+            out.append('<span aria-current="page" class="cur">%s</span>' % name)
+    out.append('</nav>')
+    return ''.join(out)
+
+def breadcrumb_schema(items, canon):
+    return {"@context":"https://schema.org","@type":"BreadcrumbList","@id":canon+"#breadcrumb",
+            "itemListElement":[{"@type":"ListItem","position":n+1,"name":name,"item":url or canon}
+                               for n,(name,url) in enumerate(items)]}
+
+def head(title, desc, canon, schemas, og_type='website'):
+    og = ''.join('<script type="application/ld+json">%s</script>' % j(s) for s in schemas)
+    return ('<!DOCTYPE html>\n<html dir="rtl" lang="ar">\n<head>\n<meta charset="utf-8"/>\n'
+     '<meta content="width=device-width,initial-scale=1" name="viewport"/>\n'
+     '<title>%s</title>\n<meta content="%s" name="description"/>\n'
+     '<meta content="index,follow,max-image-preview:large" name="robots"/>\n'
+     '<link href="%s" rel="canonical"/>\n'
+     '<meta content="%s" property="og:type"/><meta content="سيو كرافت SeoCraft" property="og:site_name"/>'
+     '<meta content="ar_SA" property="og:locale"/><meta content="%s" property="og:title"/>'
+     '<meta content="%s" property="og:description"/><meta content="%s" property="og:url"/>'
+     '<meta content="https://seocraft.net/assets/og-default.png" property="og:image"/>'
+     '<meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>'
+     '<meta content="summary_large_image" name="twitter:card"/>'
+     '<meta content="https://seocraft.net/assets/og-default.png" name="twitter:image"/>'
+     '<meta content="%s" name="twitter:title"/><meta content="%s" name="twitter:description"/>'
+     '<link href="/favicon.ico" rel="icon" sizes="any"/><link href="/favicon.svg" rel="icon" type="image/svg+xml"/>'
+     '<link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/><link href="/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/>'
+     '<link href="/android-chrome-192x192.png" rel="icon" sizes="192x192" type="image/png"/><link href="/android-chrome-512x512.png" rel="icon" sizes="512x512" type="image/png"/>'
+     '<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>'
+     '<link as="font" crossorigin="" href="/assets/noto-ar-regular.woff2" rel="preload" type="font/woff2"/>'
+     '<link as="font" crossorigin="" href="/assets/inter-latin.woff2" rel="preload" type="font/woff2"/>'
+     '<link href="/assets/min.css" rel="stylesheet"/><link href="/assets/theme.css" rel="stylesheet"/>\n'
+     '%s\n'
+     '<meta content="N0Q1478cbTUUKU3gwJjjovsoUkan-YmqMZfcYZh0ebk" name="google-site-verification"/>\n%s\n</head>\n'
+     % (title, desc, canon, og_type, title, desc, canon, title, desc, og, GTAG))
+
+def page(path, title, desc, canon, schemas, main_html, current_href=None):
+    nav = HEADER
+    if current_href:
+        nav = nav.replace('<a href="%s">' % current_href, '<a aria-current="page" href="%s">' % current_href, 1)
+    doc = (head(title, desc, canon, schemas) +
+           '<body>' + SPRITE + nav +
+           '<main class="w">' + main_html + '</main>' +
+           FOOTER + '\n<script defer="" src="/assets/theme.js"></script></body>\n</html>\n')
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True) if os.path.dirname(full) else None
+    open(full, 'w', encoding='utf-8').write(doc)
+    return full
+
+def related(items):
+    """items: list of (href, title)"""
+    lis = ''.join('<li><a href="%s">%s</a></li>' % (h, t) for h, t in items)
+    return ('<section class="card" style="margin-top:32px"><h2 style="margin-top:0">مقالات ذات صلة</h2>'
+            '<ul class="tick">%s</ul></section>' % lis)
