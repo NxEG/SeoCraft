@@ -1,0 +1,42 @@
+name: stamp-sitemap-lastmod
+
+# sitemap.xml lastmod is generated from each page's own JSON-LD dateModified.
+# Never hand-edit it: a page change is enough, this puts the date in the sitemap.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "20 21 * * *"   # 00:20 Asia/Riyadh, after the day's edits
+  workflow_dispatch:
+  repository_dispatch:
+    types: [stamp-sitemap]
+permissions:
+  contents: write
+concurrency:
+  group: stamp-sitemap
+  cancel-in-progress: false
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history: a page with no dateModified falls back to its commit date
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Stamp lastmod from each page's dateModified
+        run: python scripts/stamp_lastmod.py
+      - name: Commit
+        run: |
+          git config user.name "seocraft-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add sitemap.xml
+          if git diff --cached --quiet; then
+            echo "sitemap already current, nothing to commit"
+            exit 0
+          fi
+          git commit -m "chore: sitemap lastmod from each page's dateModified $(TZ=Asia/Riyadh date +%F)"
+          git push
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
