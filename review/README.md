@@ -73,9 +73,8 @@ point: the verdict goes to the person who asked for the review, and comes back t
 publishing from there. An entry written from your own judgement about your own work is not a
 review, even when the work is good.
 
-Whether the reviewer really gave that verdict. The gate proves an entry exists and matches
-the text about to publish, and the entry names the reviewer and the message so a person can
-check it. Nothing in a file can prove authorship, which is why the person publishing writes
+The gate proves an entry exists and matches the text about to publish, and the entry names
+the reviewer and the message so a person can check it. Nothing in a file can prove authorship, which is why the person publishing writes
 the entry only after the verdict arrives, and why the message id is required.
 
 Pages that carry no prices and no package comparison are outside this gate entirely, and
