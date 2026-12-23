@@ -5,6 +5,14 @@ passed it. The reviewer is not part of the team that writes or publishes the pag
 person publishing stops and waits for the verdict instead of publishing and catching up
 afterwards.
 
+## Scope
+
+SeoCraft only. YES999 has its own gate with a narrower trigger: an article claiming the
+price of a named product at a named store, because there a number is checked once and left
+alone. Coupon codes and store policies on YES999 are out of scope by decision (23 Dec 2026)
+and carry the rule that covers them instead: every price, shipping threshold or refund
+period states its source and the date it was read in the same paragraph.
+
 ## Why this exists
 
 On 23 Dec 2026 the Semrush pricing article published with a package size that the page
@@ -59,6 +67,11 @@ a `fail` entry is kept as a record and does not open the gate.
 ```
 
 ## What this cannot see
+
+Whether the reviewer really gave that verdict, and nothing in a file can. The chain is the
+point: the verdict goes to the person who asked for the review, and comes back to the person
+publishing from there. An entry written from your own judgement about your own work is not a
+review, even when the work is good.
 
 Whether the reviewer really gave that verdict. The gate proves an entry exists and matches
 the text about to publish, and the entry names the reviewer and the message so a person can
