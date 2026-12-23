@@ -28,3 +28,9 @@ jobs:
         run: python3 tests/guard_cases.py
       - name: check every page
         run: python3 scripts/check_structured_data.py --root "$SITE_ROOT"
+      # A price the markup declares must be the price the visitor reads, and the two
+      # must not drift apart in one direction only. On 22 Dec 2026 a structured-data
+      # commit moved twelve pages' lastmod without changing a visible word; this is the
+      # guard that makes it safe to ignore markup-only edits in the freshness check.
+      - name: price gate (markup vs the text a visitor reads)
+        run: python3 scripts/check_prices.py
