@@ -27,6 +27,11 @@ jobs:
           python-version: "3.12"
       - name: Stamp lastmod from each page's dateModified
         run: python scripts/stamp_lastmod.py
+      # Runs after the stamp, so it compares the final lastmod against the final pages.
+      # Same four questions as the Prayer nightly, including whether dateModified moved
+      # when the visible body moved: this is the site where that question was missing.
+      - name: check the sitemap against the pages
+        run: python3 scripts/check_sitemaps.py
       - name: Commit
         run: |
           git config user.name "seocraft-bot"
