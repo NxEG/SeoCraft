@@ -40,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       # The site is the repo root, as it was when Pages published the branch. The copy keeps
@@ -54,8 +54,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-      # If this step ever fails with "No artifacts named github-pages", run the workflow
-      # again from scratch (workflow_dispatch). Re-running only the failed job uploads a
+      # deploy-pages intermittently fails with "No artifacts named github-pages" even when
+      # the upload in this same job succeeded (seen on 23 Dec 2026). A second attempt in the
+      # same job covers it; re-running only the failed job does not, because that uploads a
       # second artifact with the same name and the deploy fails again.
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
