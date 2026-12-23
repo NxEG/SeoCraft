@@ -1,0 +1,61 @@
+name: deploy pages
+
+# The review gate stands between a commit and the live site, not beside it: if the gate
+# fails, there is no deploy job at all. A check that runs after the deploy reports what is
+# already published, which is a complaint, not a gate.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the gate compares against github.event.before, which must exist locally
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: review gate self-test (6 cases)
+        run: python3 tests/review_gate_cases.py
+      - name: no price page publishes without an independent review
+        run: python3 scripts/check_review_gate.py
+        env:
+          BASE_REF: ${{ github.event.before }}
+
+  deploy:
+    needs: gate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      # The site is the repo root, as it was when Pages published the branch. The copy keeps
+      # everything the branch published and drops only what should never be served: .git and
+      # the workflow files. CNAME travels with it, so the custom domain keeps working.
+      - name: stage the site
+        run: |
+          mkdir -p _site
+          tar -c --exclude=./.git --exclude=./.github --exclude=./_site . | tar -x -C _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      # If this step ever fails with "No artifacts named github-pages", run the workflow
+      # again from scratch (workflow_dispatch). Re-running only the failed job uploads a
+      # second artifact with the same name and the deploy fails again.
+      - id: deployment
+        uses: actions/deploy-pages@v4
