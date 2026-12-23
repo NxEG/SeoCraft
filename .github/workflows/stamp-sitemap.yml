@@ -38,6 +38,15 @@ jobs:
           # Empty on any other event, and then the guard falls back to origin/main, which
           # is correct when this run's own commit has not happened yet.
           BASE_REF: ${{ github.event.before }}
+      # A price page or a package comparison does not publish until an independent
+      # reviewer passed exactly this text. The self-test proves the gate can fail; the
+      # gate itself stops a page whose text changed with no verdict recorded for it.
+      - name: review gate self-test (6 cases)
+        run: python3 tests/review_gate_cases.py
+      - name: no price page publishes without an independent review
+        run: python3 scripts/check_review_gate.py
+        env:
+          BASE_REF: ${{ github.event.before }}
       - name: Commit
         run: |
           git config user.name "seocraft-bot"
