@@ -1,4 +1,35 @@
 {
   "note": "A price page or a package comparison publishes only after an independent reviewer passed exactly this text. The hash is of the page's visible text; scripts/check_review_gate.py prints it with --hash. See review/README.md.",
-  "pages": {}
+  "pages": {
+    "blog/hacked-site-cleanup-cost.html": [
+      {
+        "content_sha256": "b0f6679b2146dd2befcbc24689018a57822d5a9213e881f8b39cbfcdba14fd5a",
+        "blob_sha256": "dccfe14ca24c5a946cc538aa95a0411464935ee252e4d9b6ac87ba3b1d8d5013",
+        "verdict": "pass",
+        "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
+        "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T09:33:23+02:00",
+        "reviewed_at": "2026-12-24T09:33:23+02:00"
+      }
+    ],
+    "blog/speed-plugins-prices.html": [
+      {
+        "content_sha256": "c88b0a0e3f0e75ce15a8b74d828ee7803b6a0fee95cc868116dc20261406cdd5",
+        "blob_sha256": "5dcb6c5d311609c149f4ad4fb575a0243a925135117497acb2a21a658de8c1c9",
+        "verdict": "pass",
+        "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
+        "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T09:33:23+02:00",
+        "reviewed_at": "2026-12-24T09:33:23+02:00"
+      }
+    ],
+    "blog.html": [
+      {
+        "content_sha256": "40d87b0c1c8ad2eb2287a6f0ad4f4807fb116fd882d5220925e67ee1da6bfd64",
+        "blob_sha256": "f0a20563faf3f0afe40e050224613800a6f75d331e51a22971b3bc4a449c0c8f",
+        "verdict": "pass",
+        "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
+        "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T09:33:23+02:00",
+        "reviewed_at": "2026-12-24T09:33:23+02:00"
+      }
+    ]
+  }
 }
