@@ -1,24 +1,29 @@
 #!/usr/bin/env python3
-"""Put every held page back to the version the site is already serving.
+"""Put every held page back to the version the site is already serving - or keep it off.
 
-The deploy publishes the working tree, so "do not publish this page yet" means the tree has
-to carry the published version of it. For each path in review/hold.txt this restores the
-file from the commit being deployed over (BASE_REF). A held page that did not exist in that
-commit is removed from the tree, so a page under review cannot go live by being new.
+The deploy publishes the working tree, so "do not publish this page yet" has to be applied to
+the tree itself:
 
-What it does not do: delete a page from the site, turn it into a 404, or touch a page that
-is not on the list. And it never silently hides a change - scripts/check_review_gate.py
-prints, for every held page whose article body changed, that the new text is not published
-yet, and the workflow puts that line in the run summary.
+  * a held page the live site already serves keeps that version: it is restored from the
+    commit being deployed over (BASE_REF);
+  * a held page the live site does not serve yet is left out of the tree entirely, so a page
+    under review cannot go live by being new;
+  * either way its <loc> leaves every sitemap in the tree, unless the page is still being
+    published. A sitemap that advertises a 404 is worse than a page nobody lists: on
+    24 Dec 2026 a held page was left out of the artifact and its loc stayed in the sitemap,
+    so the live sitemap advertised a 404 while the guard reported ok, because the guard read
+    the tree before the hold was applied.
 
-Run: python3 scripts/apply_hold.py            (BASE_REF from the environment)
-     python3 scripts/apply_hold.py --base SHA
+Run: python3 scripts/apply_hold.py [--base SHA] [--offline]
 """
 import argparse
 import os
 import re
 import subprocess
 import sys
+import urllib.request
+
+SITE = "https://seocraft.net"
 
 
 def _root():
@@ -33,6 +38,7 @@ def _root():
 
 ROOT = _root()
 HOLD = os.path.join(ROOT, "review", "hold.txt")
+SITEMAPS = ("sitemap.xml", "articles.xml", "cities.xml")
 
 
 def base_ref(explicit=None):
@@ -59,15 +65,51 @@ def load_hold():
 
 
 def published(rel, base):
-    """The file's content at the base commit, or None when the base did not have it."""
     r = subprocess.run(["git", "-C", ROOT, "show", "%s:%s" % (base, rel)],
                        capture_output=True, text=True)
     return r.stdout if r.returncode == 0 else None
 
 
+def live_status(rel):
+    url = "%s/%s" % (SITE, rel)
+    try:
+        req = urllib.request.Request(url, method="HEAD",
+                                     headers={"User-Agent": "apply-hold/1.0"})
+        with urllib.request.urlopen(req, timeout=20) as f:
+            return f.status
+    except Exception as e:
+        return getattr(e, "code", 0) or 0
+
+
+def url_for(rel):
+    rel = rel[:-5] if rel.endswith(".html") else rel
+    if rel == "index":
+        return SITE + "/"
+    return "%s/%s" % (SITE, rel)
+
+
+def drop_locs(urls):
+    """Remove the <url> block for each URL from every sitemap in the tree."""
+    dropped = []
+    for name in SITEMAPS:
+        path = os.path.join(ROOT, name)
+        if not os.path.exists(path):
+            continue
+        s = open(path, encoding="utf-8").read()
+        orig = s
+        for u in urls:
+            s = re.sub(r"<url>\s*<loc>%s</loc>.*?</url>\s*" % re.escape(u), "", s, flags=re.S)
+        if s != orig:
+            open(path, "w", encoding="utf-8").write(s)
+            dropped.append(name)
+    return dropped
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", help="restore from this commit instead of BASE_REF/origin/main")
+    ap.add_argument("--offline", action="store_true",
+                    help="do not ask the live site; treat every held page as new")
     a = ap.parse_args()
     base = base_ref(a.base)
     held = load_hold()
@@ -77,27 +119,70 @@ def main():
     if not base:
         print("no base commit to restore from: refusing to publish a held page")
         return 1
-    restored, removed, missing = [], [], []
+
+    restored, removed, missing, drop = [], [], [], []
     for rel in held:
-        old = published(rel, base)
         path = os.path.join(ROOT, rel)
-        if old is None:
-            if os.path.exists(path):
-                os.remove(path)
-                removed.append(rel)
-            else:
+        # offline (tests, or a run with no network): a page the base commit already had counts
+        # as published, because that is the only evidence available
+        if a.offline:
+            was_live = published(rel, base) is not None
+        else:
+            was_live = live_status(rel) == 200
+        if was_live:
+            old = published(rel, base)
+            if old is None:
                 missing.append(rel)
+                continue
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.write(old)
+            restored.append(rel)
             continue
-        with open(path, "w", encoding="utf-8", newline="") as f:
-            f.write(old)
-        restored.append(rel)
+        # not live yet: a page under review does not go live by being new
+        if os.path.exists(path):
+            os.remove(path)
+        removed.append(rel)
+        drop.append(url_for(rel))
+
     for rel in restored:
-        print("held: %s keeps its published version from %s" % (rel, base))
+        print("held: %s keeps the version the site already serves" % rel)
     for rel in removed:
-        print("held: %s is new in this commit and is left out of the deploy" % rel)
+        print("held: %s is not live yet and is left out of the deploy" % rel)
     for rel in missing:
-        print("held: %s is listed but neither the base nor the tree has it" % rel)
-    print("%d page(s) on hold: %d restored, %d left out" % (len(held), len(restored), len(removed)))
+        print("held: %s is live but %s does not have it; left as it is" % (rel, base))
+
+    dropped = drop_locs(drop)
+    for name in dropped:
+        print("sitemap: dropped the loc of every page left out (%s)" % name)
+
+    # a loc whose page is not in the tree is a loc that answers 404: drop those too, whatever
+    # put them there
+    strays = []
+    for name in SITEMAPS:
+        path = os.path.join(ROOT, name)
+        if not os.path.exists(path):
+            continue
+        for u in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", open(path, encoding="utf-8").read()):
+            if not u.startswith(SITE):
+                continue
+            rel = u[len(SITE) + 1:] or "index.html"
+            if rel.endswith("/"):
+                rel += "index.html"
+            # a sitemap URL is written the way the site serves it: /blog/price, not
+            # /blog/price.html. Both forms point at the same file, so both count.
+            if os.path.splitext(rel)[1]:
+                candidates = [rel]
+            else:
+                candidates = [rel + ".html", rel + "/index.html", rel]
+            if not any(os.path.exists(os.path.join(ROOT, c)) for c in candidates):
+                strays.append(u)
+    if strays:
+        for name in drop_locs(strays):
+            print("sitemap: %s also advertised %d page(s) that are not in the tree"
+                  % (name, len(strays)))
+
+    print("%d page(s) on hold: %d kept as published, %d left out" % (len(held), len(restored),
+                                                                    len(removed)))
     return 0
 
 

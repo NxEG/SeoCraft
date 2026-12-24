@@ -89,6 +89,20 @@ jobs:
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
+  # The sitemap guard reads the tree before the hold is applied, so it cannot see a loc whose
+  # page the hold just removed. This checks the site a visitor actually gets.
+  verify-live:
+    needs: deploy
+    if: needs.deploy.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: every URL the live sitemap advertises answers 200
+        run: python3 scripts/check_live_locs.py
+
   # The hold list is a decision record, so it goes back to the branch. [skip ci] keeps this
   # push from starting a second deploy of the same commit.
   record:

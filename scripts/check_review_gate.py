@@ -106,6 +106,36 @@ RELATED = re.compile(r"مقالات\s+ذات\s+صلة|مقالات\s+مشابه�
                      r"related\s+articles|id=[\"']related|class=[\"'][^\"']*related", re.I)
 
 
+LISTING_LINKS = 12
+
+
+def article_html(html):
+    """The article itself as markup: from its <h1> to the related-articles card."""
+    html = re.sub(r"<script[^>]*application/ld\+json[^>]*>.*?</script>", " ", html, flags=re.S | re.I)
+    html = re.sub(r"<head[^>]*>.*?</head>", " ", html, flags=re.S | re.I)
+    for tag in ("header", "nav", "footer"):
+        html = re.sub(r"<%s[^>]*>.*?</%s>" % (tag, tag), " ", html, flags=re.S | re.I)
+    html = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.S | re.I)
+    start = re.search(r"<h1[^>]*>", html, re.I)
+    if start:
+        html = html[start.start():]
+    stop = RELATED.search(html)
+    if stop:
+        html = html[:stop.start()]
+    return html
+
+
+def is_listing(html):
+    """A page that is a list of links to other pages, not an article.
+
+    blog.html is the index: on 24 Dec 2026 a new article card in it made the page look like
+    a changed price page and it was held, so the card did not publish. A card is not content
+    the gate has any business reviewing, and a listing page is nothing but cards.
+    """
+    body = article_html(html)
+    return len(re.findall(r"<a\s[^>]*href=", body, re.I)) >= LISTING_LINKS
+
+
 def article_body(html):
     """The article itself: from its <h1> to the last section before the related-articles card.
 
@@ -248,10 +278,14 @@ def main():
             line = line.split("#", 1)[0].strip()
             if line:
                 base_hold.add(line)
-    needs, approved, already_held, released, seen = [], [], [], [], 0
+    needs, approved, already_held, released, seen, listings = [], [], [], [], 0, []
     for p in pages():
         rel = rel_path(p)
-        text = article_body(open(p, encoding="utf-8").read())
+        raw_html = open(p, encoding="utf-8").read()
+        if is_listing(raw_html):
+            listings.append(rel)
+            continue
+        text = article_body(raw_html)
         ok, why = qualifies(text)
         if not ok:
             continue
@@ -280,6 +314,31 @@ def main():
         print("HOLD %s changed and carries %s, no approved review for this text" % (rel, why))
         print("      it keeps its published version; record the verdict in review/approved.json")
         print("      with content_sha256 %s when the review passes" % h)
+    # a page that is no longer judged - a listing now, or no prices any more - cannot stay
+    # on hold: a hold that nobody can clear is how a page disappears from the site for good
+    for rel in list(held):
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            continue
+        raw_html = open(path, encoding="utf-8").read()
+        if is_listing(raw_html) or not qualifies(article_body(raw_html))[0]:
+            held.remove(rel)
+            released.append(rel)
+            print("RELEASE %s is not a reviewed price page any more and leaves the hold" % rel)
+
+    # a page that is no longer judged - a listing now, or no prices any more - cannot stay
+    # on hold: a hold nobody can clear is how a page disappears from the site for good
+    for rel in list(held):
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            continue
+        raw_html = open(path, encoding="utf-8").read()
+        if is_listing(raw_html) or not qualifies(article_body(raw_html))[0]:
+            held.remove(rel)
+            if rel not in released:
+                released.append(rel)
+            print("RELEASE %s is not a reviewed price page any more and leaves the hold" % rel)
+
     for rel in already_held:
         # it is on hold AND its body changed in this run: the new text is not published, and
         # nobody would know unless this says so. The site keeps serving the old version, which
@@ -302,7 +361,6 @@ def main():
                 f.write("\n### review gate\n\n")
                 for rel, h, why in needs:
                     f.write("- **held (new)** `%s` - %s, no approved review\n" % (rel, why))
-                for rel in already_held:
                     f.write("- **still held** `%s` - body changed, new text not published\n" % rel)
                 for rel in released:
                     f.write("- **released** `%s` - approved again, publishing\n" % rel)

@@ -53,6 +53,12 @@ def make_repo():
     open(os.path.join(d, "review", "approved.json"), "w", encoding="utf-8").write('{"pages": {}}')
     open(os.path.join(d, "review", "hold.txt"), "w", encoding="utf-8").write(
         "# pages held from publishing\n")
+    open(os.path.join(d, "sitemap.xml"), "w", encoding="utf-8").write(
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        '<url><loc>https://seocraft.net/rejected</loc></url>'
+        '<url><loc>https://seocraft.net/approved</loc></url>'
+        '</urlset>')
     sh(["git", "add", "-A"], d)
     sh(["git", "commit", "-qm", "base"], d)
     return d, sh(["git", "rev-parse", "HEAD"], d).stdout.strip()
@@ -63,7 +69,8 @@ def gate(d, base, mode="--hold"):
 
 
 def apply(d, base):
-    return sh(["python3", APPLY, "--base", base], d)
+    # offline: the fixture is not a live site, so every held page counts as not yet published
+    return sh(["python3", APPLY, "--base", base, "--offline"], d)
 
 
 def approve(d, rel, base):
@@ -91,8 +98,12 @@ def main():
     hold = open(os.path.join(d, "review", "hold.txt"), encoding="utf-8").read()
     rejected_now = open(os.path.join(d, "rejected.html"), encoding="utf-8").read()
     approved_now = open(os.path.join(d, "approved.html"), encoding="utf-8").read()
+    sitemap_now = open(os.path.join(d, "sitemap.xml"), encoding="utf-8").read()
     checks = [
         ("the build passes with one page held", g.returncode == 0, "exit %d" % g.returncode),
+        ("a held page that was already live keeps its loc", "/rejected</loc>" in sitemap_now,
+         str([l for l in sitemap_now.split("<loc>") if l.startswith("https")][:3])),
+        ("the approved page keeps its loc", "/approved</loc>" in sitemap_now, ""),
         ("the approved page publishes its new text", approved_now == APPROVED_NEW, ""),
         ("the rejected page keeps its published text", rejected_now == REJECTED_OLD, ""),
         ("the rejected page is named in hold.txt", "rejected.html" in hold, hold.strip()),
@@ -135,6 +146,27 @@ def main():
     for name, ok, detail in checks3:
         print("%-5s %s%s" % ("ok" if ok else "WRONG", name, "" if ok else "   " + detail))
         bad += 0 if ok else 1
+
+    # case 4: a held page that is new never publishes, and its loc leaves the sitemap
+    d2, base2 = make_repo()
+    open(os.path.join(d2, "brand-new.html"), "w", encoding="utf-8").write(
+        PAGE % ("باقات جديدة", "باقة Starter بـ 79 دولار، وباقة Pro بـ 119 دولار."))
+    sm = open(os.path.join(d2, "sitemap.xml"), encoding="utf-8").read().replace(
+        "</urlset>", "<url><loc>https://seocraft.net/brand-new</loc></url></urlset>")
+    open(os.path.join(d2, "sitemap.xml"), "w", encoding="utf-8").write(sm)
+    g4 = gate(d2, base2)
+    apply(d2, base2)
+    sm4 = open(os.path.join(d2, "sitemap.xml"), encoding="utf-8").read()
+    checks4 = [
+        ("a new held page is not in the tree",
+         not os.path.exists(os.path.join(d2, "brand-new.html")), ""),
+        ("and its loc leaves the sitemap", "brand-new" not in sm4, sm4[-160:]),
+        ("with the build green", g4.returncode == 0, "exit %d" % g4.returncode),
+    ]
+    for name, ok, detail in checks4:
+        print("%-5s %s%s" % ("ok" if ok else "WRONG", name, "" if ok else "   " + detail))
+        bad += 0 if ok else 1
+    shutil.rmtree(d2, ignore_errors=True)
 
     shutil.rmtree(d, ignore_errors=True)
     print("%d case(s) wrong" % bad)
