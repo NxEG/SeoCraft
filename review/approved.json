@@ -40,6 +40,16 @@
         "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T11:56:30+02:00",
         "reviewed_at": "2026-12-24T11:56:30+02:00"
       }
+    ],
+    "t-checkseo.html": [
+      {
+        "content_sha256": "1d15d14c713308bf8d5f5542ad63e09eff0ba79e0fc2334b35eab861296fc1ff",
+        "blob_sha256": "af4c136d48a54f6fa7662a898a8dbe84dee877c06e59f0f118ea90747f7ee5e7",
+        "verdict": "pass",
+        "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
+        "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T12:06:01+02:00",
+        "reviewed_at": "2026-12-24T12:06:01+02:00"
+      }
     ]
   }
 }
