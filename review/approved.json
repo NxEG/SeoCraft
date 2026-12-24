@@ -29,6 +29,14 @@
         "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
         "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T09:33:23+02:00",
         "reviewed_at": "2026-12-24T09:33:23+02:00"
+      },
+      {
+        "content_sha256": "8c8e0e9b128b0041bf07d545d60257110301ba09456d9db5a59409fba500b2cd",
+        "blob_sha256": "044176196824a5797b3ca7a4eea4385eebf1ab24604d462fba39b8a9895d7959",
+        "verdict": "pass",
+        "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
+        "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T12:14:11+02:00",
+        "reviewed_at": "2026-12-24T12:14:11+02:00"
       }
     ],
     "seooffer.html": [
@@ -49,6 +57,16 @@
         "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
         "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T12:06:01+02:00",
         "reviewed_at": "2026-12-24T12:06:01+02:00"
+      }
+    ],
+    "blog/ssl-certificates-prices.html": [
+      {
+        "content_sha256": "ac40ed8e0f89a70d25542a2fa9e7872e44f12c81e3767921a1a8de1d685ace43",
+        "blob_sha256": "2e2715a5af9dc88c28edc8aa9349195a0047d5a14ccc27c4b2f1a91e414b930f",
+        "verdict": "pass",
+        "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
+        "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T12:14:11+02:00",
+        "reviewed_at": "2026-12-24T12:14:11+02:00"
       }
     ]
   }
