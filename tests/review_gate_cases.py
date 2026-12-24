@@ -124,6 +124,29 @@ def _(d, base):
     return d, base
 
 
+@case("a price changes only inside the structured data", True)
+def _(d, base):
+    page = os.path.join(d, "blog/price.html")
+    html = open(page, encoding="utf-8").read()
+    ld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Offer",'
+          '"price":"149","priceCurrency":"SAR"}</script>')
+    html = html.replace("</body>", ld + "</body>")
+    open(page, "w", encoding="utf-8").write(html)
+    return d, base
+
+
+@case("the structured data declares a price the page does not show", True)
+def _(d, base):
+    page = os.path.join(d, "blog/price.html")
+    html = open(page, encoding="utf-8").read()
+    ld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Offer",'
+          '"price":"9999","priceCurrency":"SAR"}</script>')
+    html = html.replace("</body>", ld + "</body>")
+    open(page, "w", encoding="utf-8").write(html)
+    approval(d, "blog/price.html", current_hash(d, "blog/price.html"))
+    return d, base
+
+
 @case("an untouched price page is out of scope", False)
 def _(d, base):
     with open(os.path.join(d, "blog/plain.html"), "a", encoding="utf-8") as f:

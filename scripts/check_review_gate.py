@@ -177,6 +177,59 @@ def article_body(html):
     return re.sub(r'"dateModified"\s*:\s*"[0-9-]{10}"', "", text)
 
 
+VOLATILE = ("dateModified", "datePublished", "dateCreated")
+
+
+def normalized_schema(html):
+    """Every JSON-LD block on the page, stable and without the dates.
+
+    The gate used to hash only the visible text, and article_text drops <script> blocks, so a
+    price could be changed inside the structured data and the hash would not move. On 24 Dec
+    2026 an Offer with 900 and 150 riyals was added to seooffer.html that way and published
+    with no review. The schema is part of what a search engine reads, so it is part of the
+    text the reviewer approves. The dates are left out because they move on their own.
+    """
+    out = []
+    for block in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', html,
+                            re.S | re.I):
+        try:
+            data = json.loads(block)
+        except json.JSONDecodeError:
+            out.append(re.sub(r"\s+", " ", block).strip())
+            continue
+
+        def clean(x):
+            if isinstance(x, dict):
+                return {k: clean(v) for k, v in sorted(x.items()) if k not in VOLATILE}
+            if isinstance(x, list):
+                return [clean(v) for v in x]
+            return x
+
+        out.append(json.dumps(clean(data), ensure_ascii=False, sort_keys=True))
+    return "\n".join(sorted(out))
+
+
+def page_payload(html):
+    """What the reviewer is approving: the article a reader sees, and the schema a crawler reads."""
+    return article_body(html) + "\n---schema---\n" + normalized_schema(html)
+
+
+SCHEMA_PRICE = re.compile(r'"price"\s*:\s*"?([0-9][0-9.,]*)"?')
+
+
+def schema_prices(html):
+    """Every price the structured data claims, as floats."""
+    out = []
+    for block in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', html,
+                            re.S | re.I):
+        for m in SCHEMA_PRICE.finditer(block):
+            try:
+                out.append(float(m.group(1).replace(",", "")))
+            except ValueError:
+                pass
+    return out
+
+
 def qualifies(text):
     """Is this a price page or a package comparison? Returns (bool, why)."""
     money = MONEY.findall(text)
@@ -267,9 +320,11 @@ def main():
             if not os.path.exists(p):
                 print("missing:", p)
                 continue
-            text = article_body(open(p, encoding="utf-8").read())
+            raw = open(p, encoding="utf-8").read()
+            text = article_body(raw)
             ok, why = qualifies(text)
-            print("%s  %s%s" % (content_hash(text), rel_path(p), "  [%s]" % why if ok else ""))
+            print("%s  %s%s" % (content_hash(page_payload(raw)), rel_path(p),
+                                "  [%s]" % why if ok else ""))
         return 0
 
     base = args.base or _base_ref()
@@ -288,6 +343,7 @@ def main():
             if line:
                 base_hold.add(line)
     needs, approved, already_held, released, seen, listings = [], [], [], [], 0, []
+    schema_bad = []
     for p in pages():
         rel = rel_path(p)
         raw_html = open(p, encoding="utf-8").read()
@@ -298,14 +354,22 @@ def main():
         ok, why = qualifies(text)
         if not ok:
             continue
+        payload = page_payload(raw_html)
         prev = _reference_blob(rel, base)
-        if prev is not None and article_body(prev) == text:
+        if prev is not None and page_payload(prev) == payload:
             continue                      # untouched in this run: not this gate's business
         seen += 1
-        h = content_hash(text)
+        h = content_hash(payload)
         entry = next((e for e in manifest.get(rel, [])
                       if e.get("content_sha256") == h and e.get("verdict") == "pass"
                       and e.get("reviewer") and e.get("evidence_message_id")), None)
+        mismatch = [pv for pv in schema_prices(raw_html)
+                    if pv not in [float(x.replace(",", "")) for x in
+                                  re.findall(r"([0-9][0-9.,]*)", text)]]
+        if mismatch:
+            print("FAIL: %s declares %s in its structured data and the page does not show it"
+                  % (rel, mismatch))
+            schema_bad.append((rel, mismatch))
         if entry:
             approved.append((rel, entry))
             if rel in held:
@@ -375,6 +439,11 @@ def main():
                     f.write("- **released** `%s` - approved again, publishing\n" % rel)
         except OSError:
             pass
+
+    if schema_bad:
+        print("%d page(s) declare a price in structured data that the page does not show"
+              % len(schema_bad))
+        return 1
 
     if needs and not args.hold:
         # strict is the default: a person running this by hand wants to know that a page

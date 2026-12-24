@@ -76,9 +76,14 @@ def _without_date_modified(html):
     it here is only safe because scripts/check_prices.py guards the prices those blocks
     declare, which is the part that would otherwise be invisible in both places.
     """
-    html = re.sub(r'<script[^>]*application/ld\+json[^>]*>.*?</script>', " ", html, flags=re.S)
-    return re.sub(r'"dateModified"\s*:\s*"[0-9]{4}-[0-9]{2}-[0-9]{2}"',
+    # The structured data stays in: a price changed inside JSON-LD is a change to what a
+    # search engine reads, and on 24 Dec 2026 an Offer with two prices was added to
+    # seooffer.html while this function stripped the block, so the date did not move.
+    # Only the dates themselves are neutralised, because they move on their own.
+    html = re.sub(r'"dateModified"\s*:\s*"[0-9]{4}-[0-9]{2}-[0-9]{2}"',
                   '"dateModified":"<ignored>"', html)
+    return re.sub(r'"datePublished"\s*:\s*"[0-9]{4}-[0-9]{2}-[0-9]{2}"',
+                  '"datePublished":"<ignored>"', html)
 
 
 def _date_modified(html):
