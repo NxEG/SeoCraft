@@ -158,6 +158,8 @@ def main():
             bad.append(f"{name}: not valid XML ({e})")
             continue
         locs = [e.text for e in tree.getroot().iter(NS + "loc")]
+        cur_lm = {e.findtext(NS + "loc"): (e.findtext(NS + "lastmod") or "").strip()
+                  for e in tree.getroot().findall(NS + "url")}
         print(f"{name}: {len(locs)} urls")
         # one URL belongs in one sitemap. On 16 Dec 2026 ramadan-imsakiya.html was
         # listed in both articles.xml and ramadan-1448.xml; that must fail the run.
@@ -193,8 +195,15 @@ def main():
             entries += 1
             if dm_now:
                 under += 1
-            if dm_now and dm_now != lm:
-                bad.append(f"{name}: {loc} lastmod {lm} but the page says dateModified {dm_now}")
+            # lastmod may be later than the page's own dateModified, never earlier: a URL
+            # already published with a later date keeps it (24 Dec 2026: twenty SeoCraft
+            # URLs were about to walk their lastmod back to the page's commit date, which
+            # costs trust in every lastmod on the site). Earlier than the page is still a
+            # failure, and so is any date in the future.
+            if dm_now and lm < dm_now:
+                bad.append(f"{name}: {loc} lastmod {lm} is older than the page's dateModified {dm_now}")
+            if lm > _today_riyadh():
+                bad.append(f"{name}: {loc} lastmod {lm} is in the future")
             # Second question, and the one that matters: did dateModified move when the
             # body moved? On 22 Dec 2026 the equality check above passed while 207 pages
             # kept a frozen dateModified, because both numbers agreed on the stale date.
@@ -207,14 +216,14 @@ def main():
             dm_prev = _date_modified(prev_html)
             if dm_prev is None:
                 continue                      # page gained its dateModified this run
-            # A backwards date is sometimes a correct correction (22 Dec 2026: lastmod
-            # was being stamped from the build clock and had to be walked back to the
-            # page's real date). Blocking corrections teaches everyone to loosen the
-            # guard, so this is loud but green: the daily report surfaces every one.
+            # A date only moves forward. On 24 Dec 2026 twenty SeoCraft URLs were published
+            # with an older lastmod than the site had already claimed (11 of them 22 Dec ->
+            # 20 Dec, 8 of them 3 Dec -> 1 Dec, 1 more 19 Dec -> 18 Dec), because the pages
+            # were dated from their last commit instead of from what the site had already
+            # told Google. A lastmod that walks backwards costs trust in every lastmod on
+            # the site, so it is now a failure, not a note.
             if dm_now < dm_prev:
-                msg = f"dateModified moved backwards {dm_prev} -> {dm_now} on {loc}"
-                warns.append(msg)
-                print(f"WARN: {msg}")
+                bad.append(f"{name}: {loc} dateModified moved backwards {dm_prev} -> {dm_now}")
             body_moved = _without_date_modified(now_html) != _without_date_modified(prev_html)
             # dateModified has day precision, so a page that changes twice in one day
             # cannot move it a second time: it is already today. Fail only when the body
@@ -241,9 +250,24 @@ def main():
         prev = _reference_blob(name, base=base)
         if prev:
             try:
+                prev_tree = ET.fromstring(prev)
+            except ET.ParseError:
+                prev_tree = None
+            try:
                 prev_locs = {e.text for e in ET.fromstring(prev).iter(NS + "loc")}
             except ET.ParseError:
                 prev_locs = set()
+            # the date only moves forward: a URL already published with a later lastmod
+            # may not come back with an earlier one, whatever the reason
+            if prev_tree is not None:
+                for e in prev_tree.findall(NS + "url"):
+                    ploc = e.findtext(NS + "loc")
+                    plm = (e.findtext(NS + "lastmod") or "").strip()
+                    if not ploc or not plm or ploc not in cur_lm:
+                        continue
+                    if cur_lm[ploc] and cur_lm[ploc] < plm:
+                        bad.append(f"{name}: {ploc} lastmod went backwards {plm} -> "
+                                   f"{cur_lm[ploc]} (published dates only move forward)")
             for gone in sorted(prev_locs - set(locs)):
                 msg = f"{gone} was in {name} on {label} and is not there now"
                 warns.append(msg)
