@@ -5,8 +5,10 @@ A page that carries dateModified is the source of truth: the sitemap takes that
 date as-is, including a correction or a revert, so the page, the JSON-LD and
 the sitemap can never disagree.
 
-A page without dateModified falls back to its last commit date in Asia/Riyadh,
-and never moves backwards from the value already in the sitemap.
+A page without dateModified falls back to its last commit date in Asia/Riyadh.
+Whatever the source, a lastmod never moves backwards from the value already in the
+sitemap: on 23-24 Dec 2026 twenty URLs were stamped from an older page date and walked
+backwards, which costs trust in every lastmod on the site.
 
 Run from anywhere; paths resolve from the repo root. Writes nothing when the
 sitemap is already current, so an extra run makes no commit.
@@ -86,8 +88,11 @@ def main():
                 stats["kept"] += 1
                 return block
             stats["commit date"] += 1
-            if cur and cur.group(1) > want:
-                want = cur.group(1)  # no dateModified: never move a lastmod backwards
+        # a lastmod only moves forward, whatever its source. Applying this only to the
+        # commit-date branch is what walked twenty SeoCraft URLs backwards on 23 and 24 Dec
+        # 2026: the page's own dateModified was older than the date already published.
+        if cur and cur.group(1) > want:
+            want = cur.group(1)
         if cur and cur.group(1) == want:
             stats["unchanged"] += 1
             return block
