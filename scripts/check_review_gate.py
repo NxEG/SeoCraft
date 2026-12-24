@@ -107,6 +107,7 @@ RELATED = re.compile(r"مقالات\s+ذات\s+صلة|مقالات\s+مشابه�
 
 
 LISTING_LINKS = 12
+LISTING_LINKS_PER_1000_WORDS = 30
 
 
 def article_html(html):
@@ -133,7 +134,15 @@ def is_listing(html):
     the gate has any business reviewing, and a listing page is nothing but cards.
     """
     body = article_html(html)
-    return len(re.findall(r"<a\s[^>]*href=", body, re.I)) >= LISTING_LINKS
+    links = len(re.findall(r"<a\s[^>]*href=", body, re.I))
+    if links < LISTING_LINKS:
+        return False
+    # links per 1000 words, so a long article that happens to carry many inline links is
+    # still an article: blog.html is 95 links in 1069 words (89 per 1000), an article with
+    # twelve links in two thousand words is 6
+    words = len(re.sub(r"<[^>]+>", " ", body).split())
+    density = links * 1000.0 / max(words, 1)
+    return density >= LISTING_LINKS_PER_1000_WORDS
 
 
 def article_body(html):
