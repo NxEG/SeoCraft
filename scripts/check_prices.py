@@ -46,7 +46,12 @@ def visible_amounts(html):
     body = re.sub(r"<script.*?</script>", " ", html, flags=re.S)
     body = re.sub(r"<style.*?</style>", " ", body, flags=re.S)
     body = re.sub(r"<[^>]+>", " ", body)
-    return {int(m.replace(",", "")) for m in re.findall(r"([0-9]{1,3}(?:,[0-9]{3})+)", body)}
+    # Arabic-Indic digits are the same amount to a reader
+    body = body.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+    # Any integer, not only one written with thousands separators: the old pattern needed a
+    # comma, so a price of 900 could never be found and seooffer.html failed on 24 Dec 2026
+    # with "declares price 900 but no such amount is visible" while the page said 900 ريال.
+    return {int(m.replace(",", "")) for m in re.findall(r"[0-9][0-9,]*", body)}
 
 
 def reference(rel):
