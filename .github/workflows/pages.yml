@@ -1,8 +1,10 @@
 name: deploy pages
 
-# The review gate stands between a commit and the live site, not beside it: if the gate
-# fails, there is no deploy job at all. A check that runs after the deploy reports what is
-# already published, which is a complaint, not a gate.
+# The review gate stands between a commit and the live site, not beside it. It judges page by
+# page: a price page whose text changed without an approved review is written to
+# review/hold.txt and keeps the version the site already serves, and every other page in the
+# same commit publishes. On 24 Dec 2026 the gate judged the whole commit, so one rejected
+# page stopped the site and an approved page had to be parked on a side branch.
 
 on:
   push:
@@ -30,10 +32,19 @@ jobs:
           python-version: '3.x'
       - name: review gate self-test (6 cases)
         run: python3 tests/review_gate_cases.py
-      - name: no price page publishes without an independent review
-        run: python3 scripts/check_review_gate.py
+      - name: hold self-test (one rejected page must not stop an approved one)
+        run: python3 tests/hold_cases.py
+      - name: judge every changed price page, and hold the ones without a review
+        run: python3 scripts/check_review_gate.py --hold
         env:
           BASE_REF: ${{ github.event.before }}
+      # the deploy job is a separate runner, so the list it has to honour travels as an artifact
+      - name: hand the hold list to the deploy job
+        uses: actions/upload-artifact@v4
+        with:
+          name: hold-list
+          path: review/hold.txt
+          if-no-files-found: ignore
 
   deploy:
     needs: gate
@@ -43,6 +54,19 @@ jobs:
       url: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # apply_hold restores a held page from the commit this deploy replaces
+      - uses: actions/download-artifact@v4
+        with:
+          name: hold-list
+          path: review/
+      # A page under review keeps the version the site is already serving. It is restored from
+      # the commit being deployed over, not deleted and not turned into a 404, and a held page
+      # that is new here is left out of the artifact entirely.
+      - name: keep held pages on their published version
+        run: python3 scripts/apply_hold.py
+        env:
+          BASE_REF: ${{ github.event.before }}
       # The site is the repo root, as it was when Pages published the branch. The copy keeps
       # everything the branch published and drops only what should never be served: .git and
       # the workflow files. CNAME travels with it, so the custom domain keeps working.
@@ -64,6 +88,32 @@ jobs:
       - id: deployment_retry
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
+
+  # The hold list is a decision record, so it goes back to the branch. [skip ci] keeps this
+  # push from starting a second deploy of the same commit.
+  record:
+    needs: [gate, deploy]
+    if: needs.deploy.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: hold-list
+          path: review/
+      - name: commit review/hold.txt when the gate changed it
+        run: |
+          git config user.name "review-gate-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add review/hold.txt
+          if git diff --cached --quiet; then
+            echo "hold list unchanged"
+            exit 0
+          fi
+          git commit -q -m "review gate: hold list after $(git rev-parse --short HEAD) [skip ci]"
+          git push
 
   # A blocked deploy is silent by default: the site keeps serving the last good version and
   # nothing says so. This job turns that into an issue the same day, and the daily check in
