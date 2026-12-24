@@ -59,6 +59,15 @@
         "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
         "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T11:56:30+02:00",
         "reviewed_at": "2026-12-24T11:56:30+02:00"
+      },
+      {
+        "content_sha256": "10850dd39dffddb78cf4b368c3b2e074af03b4139412071bbee4798ba02d00af",
+        "blob_sha256": "96e04163ed4ebc19c6e864a3fd41c7279b3afa74c0f2c018c5a3380fa1fd2a9a",
+        "verdict": "pass",
+        "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
+        "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T12:30:13+02:00",
+        "reviewed_at": "2026-12-24T12:30:13+02:00",
+        "note": "reviewed the five JSON-LD blocks by hand; the gate hash covers visible text only"
       }
     ],
     "t-checkseo.html": [
