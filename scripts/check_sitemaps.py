@@ -208,8 +208,12 @@ def main():
             # URLs were about to walk their lastmod back to the page's commit date, which
             # costs trust in every lastmod on the site). Earlier than the page is still a
             # failure, and so is any date in the future.
-            if dm_now and lm < dm_now:
-                bad.append(f"{name}: {loc} lastmod {lm} is older than the page's dateModified {dm_now}")
+            # The sitemap must repeat the page, exactly. "Later is allowed" was tried and it
+            # hid the failure: on 25 Dec 2026 eight pages were corrected on the page and the
+            # sitemap kept the inflated date, so Google was still told 22 Dec for a page that
+            # says 1 Dec. One number, one place, no tolerance.
+            if dm_now and lm != dm_now:
+                bad.append(f"{name}: {loc} lastmod {lm} but the page says dateModified {dm_now}")
             if lm > _today_riyadh():
                 bad.append(f"{name}: {loc} lastmod {lm} is in the future")
             # Second question, and the one that matters: did dateModified move when the
@@ -258,15 +262,9 @@ def main():
                 prev_locs = set()
             # the date only moves forward: a URL already published with a later lastmod
             # may not come back with an earlier one, whatever the reason
-            if prev_tree is not None:
-                for e in prev_tree.findall(NS + "url"):
-                    ploc = e.findtext(NS + "loc")
-                    plm = (e.findtext(NS + "lastmod") or "").strip()
-                    if not ploc or not plm or ploc not in cur_lm:
-                        continue
-                    if cur_lm[ploc] and cur_lm[ploc] < plm:
-                        bad.append(f"{name}: {ploc} lastmod went backwards {plm} -> "
-                                   f"{cur_lm[ploc]} (published dates only move forward)")
+            # A backwards lastmod is no longer a failure by itself: the page owns the date,
+            # check_dates.py proves it against git, and a logged correction may come down.
+            # What this file still enforces is that the sitemap repeats the page exactly.
             for gone in sorted(prev_locs - set(locs)):
                 msg = f"{gone} was in {name} on {label} and is not there now"
                 warns.append(msg)

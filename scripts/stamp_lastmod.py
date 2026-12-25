@@ -106,8 +106,10 @@ def main():
         # ...unless the move is a logged correction. review/date_fixes.log names the page,
         # the old date and the new one, so a person has already checked that the new date
         # is the last change to what a reader sees. An unlogged backwards move still stops.
-        if cur and cur.group(1) > want and not _logged_fix(loc, cur.group(1), want):
-            want = cur.group(1)
+        # The page is the single source of truth. The old "never move a lastmod backwards"
+        # clamp is gone: it kept the sitemap on an inflated date after the page had been
+        # corrected (25 Dec 2026, eight pages). Corrections are guarded by
+        # scripts/check_dates.py and review/date_fixes.log instead.
         if cur and cur.group(1) == want:
             stats["unchanged"] += 1
             return block
