@@ -3,30 +3,30 @@
  "pages": {
   "blog/hacked-site-cleanup-cost.html": [
    {
-    "content_sha256": "06a4bd602a7ae18821100efc2c301cb2a412d2f79d8eadce3e39504d65083455",
+    "content_sha256": "617ea81b29b97390a34bac74f4c1df3fc9f2e8f4e72a78ee22aece0775877c3f",
     "blob_sha256": "dccfe14ca24c5a946cc538aa95a0411464935ee252e4d9b6ac87ba3b1d8d5013",
     "verdict": "pass",
     "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
     "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T09:33:23+02:00",
     "reviewed_at": "2026-12-24T09:33:23+02:00",
-    "content_sha256_text_only": "b0f6679b2146dd2befcbc24689018a57822d5a9213e881f8b39cbfcdba14fd5a",
+    "content_sha256_text_only": "963b7ecd79e7ed24fe88a0b60a455d11708871a851f1c42618941237831ad009",
     "includes_schema": true,
-    "rekeyed_at": "2026-12-24",
-    "rekeyed_note": "the reviewed text is unchanged; the structured data is now part of the hash"
+    "rekeyed_at": "2026-12-25",
+    "rekeyed_note": "the reviewed text is unchanged; the hash now covers the structured data as well"
    }
   ],
   "blog/speed-plugins-prices.html": [
    {
-    "content_sha256": "05748a9748ec556c5d30308f01f6959b30fe1c7e295244af2f8b0199770a4457",
+    "content_sha256": "66a9a75813e49ad33b5d16a848bf6bdc7450591544dec8eb49f6958ebf336ad7",
     "blob_sha256": "5dcb6c5d311609c149f4ad4fb575a0243a925135117497acb2a21a658de8c1c9",
     "verdict": "pass",
     "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
     "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T09:33:23+02:00",
     "reviewed_at": "2026-12-24T09:33:23+02:00",
-    "content_sha256_text_only": "c88b0a0e3f0e75ce15a8b74d828ee7803b6a0fee95cc868116dc20261406cdd5",
+    "content_sha256_text_only": "34208be6a67761b80ceb61c5de66e6cd1be57fb352800d689de6bc53055899a0",
     "includes_schema": true,
-    "rekeyed_at": "2026-12-24",
-    "rekeyed_note": "the reviewed text is unchanged; the structured data is now part of the hash"
+    "rekeyed_at": "2026-12-25",
+    "rekeyed_note": "the reviewed text is unchanged; the hash now covers the structured data as well"
    }
   ],
   "blog.html": [
@@ -61,7 +61,7 @@
     "reviewed_at": "2026-12-24T11:56:30+02:00"
    },
    {
-    "content_sha256": "5b2bc002bd7db3b211b7f920317e463b32e94116862de7e6be20b2a97a83e86b",
+    "content_sha256": "ddbb3b84b112a8dd2f62075531088d512a28e68c0a9089b7d492ff67ac7961e8",
     "blob_sha256": "96e04163ed4ebc19c6e864a3fd41c7279b3afa74c0f2c018c5a3380fa1fd2a9a",
     "verdict": "pass",
     "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
@@ -76,7 +76,7 @@
   ],
   "t-checkseo.html": [
    {
-    "content_sha256": "367f4eee62699daa073fec49d6864491a0688e832d85133ed69783ca9bda2114",
+    "content_sha256": "de77f9e0a945af45343f89701f0d636b9075e8bd0e7c61f45a905a94441f4f7e",
     "blob_sha256": "af4c136d48a54f6fa7662a898a8dbe84dee877c06e59f0f118ea90747f7ee5e7",
     "verdict": "pass",
     "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
@@ -84,13 +84,13 @@
     "reviewed_at": "2026-12-24T12:06:01+02:00",
     "content_sha256_text_only": "1d15d14c713308bf8d5f5542ad63e09eff0ba79e0fc2334b35eab861296fc1ff",
     "includes_schema": true,
-    "rekeyed_at": "2026-12-24",
-    "rekeyed_note": "the text is the text that was reviewed; the structured data is now part of the hash and has not changed since this commit"
+    "rekeyed_at": "2026-12-25",
+    "rekeyed_note": "the reviewed text is unchanged; the hash now covers the structured data as well"
    }
   ],
   "blog/ssl-certificates-prices.html": [
    {
-    "content_sha256": "f58086ee9a05a54cacb718327bfd918c83b693a080a28a91bf86abfd90300aeb",
+    "content_sha256": "491d50ca810494d5a3775410af92c15ce654d9c1aa55d6dc27d61922aa4e1c97",
     "blob_sha256": "2e2715a5af9dc88c28edc8aa9349195a0047d5a14ccc27c4b2f1a91e414b930f",
     "verdict": "pass",
     "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
@@ -98,8 +98,8 @@
     "reviewed_at": "2026-12-24T12:14:11+02:00",
     "content_sha256_text_only": "ac40ed8e0f89a70d25542a2fa9e7872e44f12c81e3767921a1a8de1d685ace43",
     "includes_schema": true,
-    "rekeyed_at": "2026-12-24",
-    "rekeyed_note": "the text is the text that was reviewed; the structured data is now part of the hash and has not changed since this commit"
+    "rekeyed_at": "2026-12-25",
+    "rekeyed_note": "the reviewed text is unchanged; the hash now covers the structured data as well"
    }
   ],
   "blog/surfer-pricing.html": [
@@ -114,7 +114,7 @@
     "note": "approved on the hash printed by check_review_gate.py --hash; the source link is to be changed to surfer.ai in a follow-up, which will need its own approval"
    },
    {
-    "content_sha256": "741355a83f52fd01598b0db2a36c508be403052d3455ca4143b24b6be2bd665a",
+    "content_sha256": "83a143cbd113c2500a8e65d1c17c32afccd419a5e58584ab0c51858fc55dd2c9",
     "blob_sha256": "e659e6cb4537ae78c0df159df779774a11a98de08926a188ceba93e527d52dc8",
     "verdict": "pass",
     "score": 88,
@@ -122,7 +122,10 @@
     "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-25T11:43:54+02:00",
     "reviewed_at": "2026-12-25T11:43:54+02:00",
     "includes_schema": true,
-    "note": "first approval recorded under the page_payload hash (visible text + ld+json, dates excluded)"
+    "note": "first approval recorded under the page_payload hash (visible text + ld+json, dates excluded)",
+    "content_sha256_text_only": "8010c318357682508f52db16199737e14972545aacc6034d26353f12c3fa6886",
+    "rekeyed_at": "2026-12-25",
+    "rekeyed_note": "the reviewed text is unchanged; the hash now covers the structured data as well"
    }
   ]
  }

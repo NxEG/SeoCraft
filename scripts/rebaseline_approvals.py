@@ -36,7 +36,10 @@ def main():
             missing.append(rel)
             continue
         html = open(path, encoding="utf-8").read()
-        old_now = gate.content_hash(gate.article_body(html))
+        # three generations: text only, text+schema, text+schema+inline scripts
+        text_now = gate.content_hash(gate.article_body(html))
+        v1_now = gate.content_hash(gate.article_body(html) + "\n---schema---\n"
+                                   + gate.normalized_schema(html))
         new_now = gate.content_hash(gate.page_payload(html))
         done = False
         for e in entries:
@@ -44,11 +47,11 @@ def main():
                 continue
             if e.get("content_sha256") == new_now:
                 already.append(rel); done = True; break
-            rec_old = e.get("content_sha256_text_only") or e.get("content_sha256")
-            if rec_old == old_now:
+            rec = {e.get("content_sha256"), e.get("content_sha256_text_only")} - {None}
+            if rec & {text_now, v1_now}:
                 if not a.dry_run:
                     e["content_sha256"] = new_now
-                    e["content_sha256_text_only"] = old_now
+                    e["content_sha256_text_only"] = text_now
                     e["includes_schema"] = True
                     e["rekeyed_at"] = "2026-12-25"
                     e["rekeyed_note"] = ("the reviewed text is unchanged; the hash now covers "

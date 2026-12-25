@@ -209,9 +209,28 @@ def normalized_schema(html):
     return "\n".join(sorted(out))
 
 
+def normalized_scripts(html):
+    """Inline scripts, in a stable order.
+
+    Why they are in the payload: on 25 Dec 2026 an inline script on blog.html started
+    counting the cards and writing the number into the page, and the hash did not move -
+    the visible HTML had not changed, the text appeared through JS. A page whose reader
+    sees a different number is a different page, so the script that writes it is part of
+    what the reviewer approves.
+    """
+    out = []
+    for m in re.finditer(r'<script(?![^>]*\bsrc=)([^>]*)>(.*?)</script>', html, re.S | re.I):
+        attrs, body = m.group(1), m.group(2)
+        if re.search(r'application/ld\+json', attrs, re.I):
+            continue
+        out.append(json.dumps(re.sub(r"\s+", " ", body).strip(), ensure_ascii=False))
+    return "\n".join(sorted(out))
+
+
 def page_payload(html):
-    """What the reviewer is approving: the article a reader sees, and the schema a crawler reads."""
-    return article_body(html) + "\n---schema---\n" + normalized_schema(html)
+    """What the reviewer is approving: the article, the schema, and the scripts that write."""
+    return (article_body(html) + "\n---schema---\n" + normalized_schema(html)
+            + "\n---scripts---\n" + normalized_scripts(html))
 
 
 SCHEMA_PRICE = re.compile(r'"price"\s*:\s*"?([0-9][0-9.,]*)"?')
