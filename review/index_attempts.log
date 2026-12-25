@@ -1,0 +1,24 @@
+2026-12-24 GSC flow: search button submits but renders nothing; clicking the autocomplete OPTION renders the result. Some properties (qannas) run a ~90s live test first. Submitted: yes999/blog/payment-declined-at-checkout. Unknown/not submitted: qannas arts-clint-eastwood, yes999 order-cancelled (NO_BUTTON after poll). Quota used: 1 of 9.
+2026-12-24 12:45 submitted https://nxeg.github.io/yes999-coupons/blog/namshi-customer-service/ result=ACCEPTED (تم طلب الفهرسة)
+2026-12-24 12:45 submitted https://nxeg.github.io/yes999-coupons/blog/noon-customer-service/ result=ACCEPTED (تم طلب الفهرسة)
+2026-12-24 12:45 submitted https://nxeg.github.io/yes999-coupons/en/blog/namshi-customer-service/ result=ACCEPTED (تم طلب الفهرسة)
+2026-12-24 12:45 submitted https://nxeg.github.io/yes999-coupons/en/blog/noon-customer-service/ result=ACCEPTED (تم طلب الفهرسة)
+2026-12-24 12:45 submitted https://nxeg.github.io/yes999-coupons/en/blog/how-to-use-yes999-namshi/ result=ACCEPTED (تم طلب الفهرسة)
+2026-12-24 12:45 submitted https://nxeg.github.io/yes999-coupons/en/blog/how-to-use-yes999-noon/ result=ACCEPTED (تم طلب الفهرسة)
+2026-12-24 12:47 submitted https://nxeg.github.io/yes999-coupons/blog/ result=ACCEPTED (تم طلب الفهرسة)
+2026-12-24 12:47 submitted https://nxeg.github.io/yes999-coupons/en/blog/ result=ACCEPTED (تم طلب الفهرسة)
+2026-12-24 12:49 submitted sitemap-hubs.xml (not quota) status=تعذّر جلب الملف last_read=empty
+2026-12-24 12:53 inspect https://nxeg.github.io/yes999-coupons/ result=INDEXED (no submission, quota exhausted)
+2026-12-25 submitted https://nxeg.github.io/qannas-aljadeed/item/arts-clint-eastwood-dies-96-2026-12-23/ result=ACCEPTED
+2026-12-25 submitted https://nxeg.github.io/qannas-aljadeed/item/gold-isagha-egypt-2026-12-23/ result=ACCEPTED
+2026-12-25 attempted https://nxeg.github.io/yes999-coupons/blog/order-cancelled-by-store/ result=ERROR (لم يُقبل الطلب، لم أعد المحاولة)
+2026-12-25 submitted https://nxeg.github.io/qannas-aljadeed/item/sec-dirty-wrap-cve-2026-145930-2026-12-22/ result=ACCEPTED
+2026-12-25 submitted https://nxeg.github.io/yes999-coupons/noon-sa/ result=ACCEPTED
+2026-12-25 submitted https://nxeg.github.io/yes999-coupons/namshi-sa/ result=ACCEPTED
+2026-12-25 submitted https://nxeg.github.io/qannas-aljadeed/item/gold-isagha-egypt-2026-12-22/ result=ACCEPTED
+2026-12-25 submitted https://nxeg.github.io/qannas-aljadeed/item/sec-shinyhunters-indictment-2026-12-21/ result=ACCEPTED
+2026-12-25 quota: 7 accepted, 1 error (order-cancelled-by-store), 1 skipped (payment-declined, submitted 2026-12-24)
+2026-12-25 RETRY submitted https://nxeg.github.io/yes999-coupons/blog/order-cancelled-by-store/ result=ACCEPTED (تم طلب الفهرسة) on 2nd attempt after transient error
+2026-12-25 quota: 8 accepted, 0 pending (7 first pass + 1 retry); 1 skipped (payment-declined submitted 2026-12-24)
+2026-12-25 submitted https://nxeg.github.io/yes999-coupons/blog/noon-express-delivery/ result=ACCEPTED (last slot of the day)
+2026-12-25 quota: 9 of 9 used (8 earlier + 1 new article). Remaining for 2026-12-26 (in order): blog/delivery-estimate-before-ordering, en/blog/noon-express-delivery, en/blog/delivery-estimate-before-ordering, en/blog/offer-terms-minimum-order-max-discount, en/blog/namshi-order-tracking, en/blog/noon-collect-lockers, en/blog/noon-orders-delivery-returns-tips
