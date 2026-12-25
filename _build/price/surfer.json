@@ -1,9 +1,59 @@
 {
  "source": "_build/price/sources/surfer-pricing.txt",
  "reviewed": "2026-12-25",
- "figures": ["49 USD per month", "$119", "$219", "$359", "$95", "$83.16", "$152.88", "$251.16", "$66.42",
-             "120 Documents", "360 Documents", "Track 10 Pages", "Track 200 Pages", "Track 500 Pages",
-             "1 Team Seat", "3 Team Seats", "5 Team Seats", "10 Team Seats",
-             "Track 25 AI Prompts", "Track 50 AI Prompts", "Track 100 AI Prompts",
-             "up to 17%", "Manage 5 Brand Workspaces", "API Access"]
+ "figures": [
+  "49 USD per month",
+  "$119",
+  "$219",
+  "$359",
+  "$95",
+  "$83.16",
+  "$152.88",
+  "$251.16",
+  "$66.42",
+  "120 Documents",
+  "360 Documents",
+  "Track 10 Pages",
+  "Track 200 Pages",
+  "Track 500 Pages",
+  "1 Team Seat",
+  "3 Team Seats",
+  "5 Team Seats",
+  "10 Team Seats",
+  "Track 25 AI Prompts",
+  "Track 50 AI Prompts",
+  "Track 100 AI Prompts",
+  "up to 17%",
+  "Manage 5 Brand Workspaces",
+  "API Access"
+ ],
+ "table": {
+  "article": "blog/surfer-pricing.html",
+  "plans": [
+   "Discovery",
+   "Standard",
+   "Pro",
+   "Peace of Mind"
+  ],
+  "cells": {
+   "Discovery": [
+    "10 صفحات"
+   ],
+   "Standard": [
+    "50 صفحة"
+   ],
+   "Pro": [
+    "200 صفحة"
+   ],
+   "Peace of Mind": [
+    "500 صفحة"
+   ]
+  },
+  "source_sequence": [
+   "Track 10 Pages",
+   "Track 50 Pages",
+   "Track 200 Pages",
+   "Track 500 Pages"
+  ]
+ }
 }

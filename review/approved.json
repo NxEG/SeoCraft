@@ -108,6 +108,17 @@
     "reviewed_at": "2026-12-25T09:26:01+02:00",
     "includes_schema": true,
     "note": "approved on the hash printed by check_review_gate.py --hash; the source link is to be changed to surfer.ai in a follow-up, which will need its own approval"
+   },
+   {
+    "content_sha256": "741355a83f52fd01598b0db2a36c508be403052d3455ca4143b24b6be2bd665a",
+    "blob_sha256": "e659e6cb4537ae78c0df159df779774a11a98de08926a188ceba93e527d52dc8",
+    "verdict": "pass",
+    "score": 88,
+    "reviewer": "content reviewer (via main), re-review after the Pages-column correction",
+    "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-25T11:43:54+02:00",
+    "reviewed_at": "2026-12-25T11:43:54+02:00",
+    "includes_schema": true,
+    "note": "first approval recorded under the page_payload hash (visible text + ld+json, dates excluded)"
    }
   ]
  }

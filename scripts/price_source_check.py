@@ -14,14 +14,85 @@ Usage: python3 scripts/price_source_check.py _build/price/surfer.json
 """
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def check_table(fix, src):
+    """A number can be in the source and still be in the wrong row.
+
+    The first version of this check asked only whether each figure appeared somewhere in
+    the source page. On 25 Dec 2026 the Pages column of the Surfer table was shifted by
+    one row (Standard printed 200, Pro printed 500) and every figure it printed was
+    present in the source, so the check passed and the page went live wrong. Presence is
+    not placement. This reads the plan table out of the built article and compares each
+    row with the value that belongs to that plan.
+    """
+    t = fix.get('table')
+    if not t:
+        return []
+    bad = []
+    seq = t.get('source_sequence') or []
+    pos = -1
+    for item in seq:
+        nxt = src.find(item, pos + 1)
+        if nxt < 0:
+            bad.append('source does not show %r after the previous row' % item)
+        else:
+            pos = nxt
+    art_path = os.path.join(ROOT, t['article'])
+    if not os.path.isfile(art_path):
+        bad.append('article %s is not in the repo' % t['article'])
+        return bad
+    art = open(art_path, encoding='utf-8').read()
+    for plan, cells in t['cells'].items():
+        m = re.search(r'<tr><td>\s*%s\s*</td>(.*?)</tr>' % re.escape(plan), art, flags=re.S)
+        if not m:
+            bad.append('article has no table row for %s' % plan)
+            continue
+        row = m.group(1)
+        for cell in cells:
+            if cell not in row:
+                bad.append('%s row does not carry %r' % (plan, cell))
+    return bad
+
+
+def self_test():
+    """Shift a table row on purpose and require the check to catch it.
+
+    This is the exact defect that shipped on 25 Dec 2026: every figure was in the source,
+    every figure was on the page, and the Pages column was one row off. A check that only
+    asks "is this number somewhere on the source page" cannot see it; this one must.
+    """
+    fix = json.load(open(os.path.join(ROOT, '_build', 'price', 'surfer.json'), encoding='utf-8'))
+    src = open(os.path.join(ROOT, fix['source']), encoding='utf-8').read()
+    art_path = os.path.join(ROOT, fix['table']['article'])
+    art = open(art_path, encoding='utf-8').read()
+    print('correct article  ->', 'passes' if not check_table(fix, src) else 'FAILS')
+    # swap the two cells that were wrong in the real incident
+    shifted = art.replace('50 صفحة', '__A__', 1).replace('200 صفحة', '50 صفحة', 1).replace('__A__', '200 صفحة', 1)
+    if shifted == art:
+        print('self-test could not build the broken copy'); return 1
+    import tempfile
+    tmp = os.path.join(ROOT, 'blog', '_selftest.html')
+    open(tmp, 'w', encoding='utf-8').write(shifted)
+    try:
+        broken = json.loads(json.dumps(fix))
+        broken['table']['article'] = 'blog/_selftest.html'
+        bad = check_table(broken, src)
+    finally:
+        os.remove(tmp)
+    print('row shifted by one ->', 'CAUGHT: ' + '; '.join(bad) if bad else 'NOT CAUGHT')
+    return 0 if bad else 1
+
+
 def main():
+    if len(sys.argv) >= 2 and sys.argv[1] == '--self-test':
+        return self_test()
     if len(sys.argv) < 2:
-        print('usage: price_source_check.py <fixture.json>')
+        print('usage: price_source_check.py <fixture.json> | --self-test')
         return 2
     fix = json.load(open(sys.argv[1], encoding='utf-8'))
     src_path = os.path.join(ROOT, fix['source'])
@@ -30,12 +101,16 @@ def main():
         return 1
     src = open(src_path, encoding='utf-8').read()
     missing = [f for f in fix['figures'] if f not in src]
+    table_bad = check_table(fix, src)
     print('source: %s (%d chars, read %s)' % (fix['source'], len(src), fix.get('reviewed', '?')))
     print('%d figures checked, %d not found' % (len(fix['figures']), len(missing)))
     for f in missing:
         print('  NOT IN SOURCE: %r' % f)
-    if missing:
-        print('REFUSING: a printed figure is not in the page it claims to come from')
+    for b in table_bad:
+        print('  TABLE: %s' % b)
+    if missing or table_bad:
+        print('REFUSING: a printed figure is not in the page it claims to come from, '
+              'or a table row does not carry its own plan\'s numbers')
         return 1
     print('price source check passed')
     return 0
