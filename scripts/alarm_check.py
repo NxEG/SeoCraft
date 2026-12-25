@@ -18,9 +18,12 @@ import os
 import sys
 import urllib.request
 
+# The live asafractions site is NxEG/asafractions (created 8 Dec 2026). NxEG/As-A-Fraction
+# is the 2024 repo that still holds the custom-domain claim on asafractions.com and has not
+# been pushed to since 10 Nov 2024 - watching it reported a stale site that was in fact
+# publishing every day from the other repo.
 WATCH = ["NxEG/Prayer-times", "NxEG/SeoCraft", "NxEG/yes999-coupons",
-         "NxEG/qannas-aljadeed", "NxEG/As-A-Fraction", "NxEG/nxeg.github.io"]
-REDIRECT_ONLY = {"NxEG/As-A-Fraction", "NxEG/SeoCraft", "NxEG/Prayer-times"}
+         "NxEG/qannas-aljadeed", "NxEG/asafractions", "NxEG/nxeg.github.io"]
 
 
 def api(url, token):
@@ -61,9 +64,21 @@ def main():
             continue
         age = hours_since(ok[0]["created_at"], now)
         print("%-24s last success %s (%.1fh ago) %s" % (full, ok[0]["created_at"], age, ok[0]["name"]))
-        if age > a.hours and full not in REDIRECT_ONLY:
-            bad.append("%s: no successful run in %.1f hours (last: %s, %s)"
-                       % (full, age, ok[0]["name"], ok[0]["created_at"]))
+        if age > a.hours:
+            # Quiet is not the same as stuck: a repo nobody pushed to has nothing to deploy.
+            # Stuck is a push with no successful run after it.
+            try:
+                pushed = api("https://api.github.com/repos/%s" % full, token)["pushed_at"]
+                push_age = hours_since(pushed, now)
+            except Exception:
+                push_age = None
+            if push_age is not None and push_age > a.hours:
+                print("quiet: %s - nothing pushed for %.1fh either" % (full, push_age))
+            else:
+                bad.append("%s: no successful run in %.1f hours%s (last: %s, %s)"
+                           % (full, age, "" if push_age is None else
+                              " and a push %.1fh ago" % push_age,
+                              ok[0]["name"], ok[0]["created_at"]))
         # A later green run supersedes an earlier failure: the alarm is "red now", not
         # "was red today". Anything already answered by a success after it is printed as
         # history, so the alarm list stays short enough to mean something.
