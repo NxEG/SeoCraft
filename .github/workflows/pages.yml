@@ -40,6 +40,8 @@ jobs:
       # while the page carried 61, and nothing was comparing the two
       - name: post count matches the cards
         run: python3 scripts/sync_post_count.py --check
+      - name: every page's date is the last change to its own visible content
+        run: python3 scripts/check_dates.py
         env:
           BASE_REF: ${{ github.event.before }}
       # the deploy job is a separate runner, so the list it has to honour travels as an artifact

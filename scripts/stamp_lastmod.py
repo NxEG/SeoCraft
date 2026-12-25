@@ -65,6 +65,18 @@ def git_date(rel):
         return None
 
 
+
+def _logged_fix(loc, old, new):
+    path = os.path.join(ROOT, "review", "date_fixes.log")
+    if not os.path.isfile(path):
+        return False
+    for line in open(path, encoding="utf-8"):
+        p = line.split()
+        if len(p) >= 3 and p[0] == loc and p[1] == old and p[2] == new:
+            return True
+    return False
+
+
 def main():
     src = open(SITEMAP, encoding="utf-8").read()
     stats = {"page date": 0, "commit date": 0, "kept": 0, "missing page": 0, "unchanged": 0}
@@ -91,7 +103,10 @@ def main():
         # a lastmod only moves forward, whatever its source. Applying this only to the
         # commit-date branch is what walked twenty SeoCraft URLs backwards on 23 and 24 Dec
         # 2026: the page's own dateModified was older than the date already published.
-        if cur and cur.group(1) > want:
+        # ...unless the move is a logged correction. review/date_fixes.log names the page,
+        # the old date and the new one, so a person has already checked that the new date
+        # is the last change to what a reader sees. An unlogged backwards move still stops.
+        if cur and cur.group(1) > want and not _logged_fix(loc, cur.group(1), want):
             want = cur.group(1)
         if cur and cur.group(1) == want:
             stats["unchanged"] += 1

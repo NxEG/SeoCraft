@@ -32,6 +32,10 @@ jobs:
       # when the visible body moved: this is the site where that question was missing.
       - name: check the sitemap against the pages
         run: python3 scripts/check_sitemaps.py
+      # dateModified is its own question with its own definition: the last change to what a
+      # reader sees on this page, corrections logged in review/date_fixes.log.
+      - name: every page's date is the last change to its own visible content
+        run: python3 scripts/check_dates.py
         env:
           # The commit the branch was on before this push, straight from GitHub: the
           # right reference by definition, whether the push held one commit or ten.

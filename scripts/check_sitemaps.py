@@ -230,25 +230,9 @@ def main():
             # were dated from their last commit instead of from what the site had already
             # told Google. A lastmod that walks backwards costs trust in every lastmod on
             # the site, so it is now a failure, not a note.
-            if dm_now < dm_prev:
-                bad.append(f"{name}: {loc} dateModified moved backwards {dm_prev} -> {dm_now}")
-            body_moved = _without_date_modified(now_html) != _without_date_modified(prev_html)
-            # dateModified has day precision, so a page that changes twice in one day
-            # cannot move it a second time: it is already today. Fail only when the body
-            # moved and the field is not today's date, which is the honest question.
-            if body_moved and dm_now == dm_prev and dm_now != _today_riyadh():
-                bad.append(f"{name}: {loc} body changed but dateModified stayed {dm_now} "
-                           f"(today is {_today_riyadh()})")
-            # A page that already carries today's date cannot move it again: the date is still
-            # true, so this is not a failure, but a second change in the same day would
-            # otherwise leave no trace at all. Loud, and it goes into the daily report.
-            elif body_moved and dm_now == dm_prev and dm_now == _today_riyadh():
-                msg = (f"body changed again on {loc} while dateModified is already {dm_now}: "
-                       f"the date cannot move, so this change shows here and nowhere else")
-                warns.append(msg)
-                print(f"WARN: {msg}")
-            if not body_moved and dm_now != dm_prev:
-                bad.append(f"{name}: {loc} dateModified moved {dm_prev} -> {dm_now} but the body did not change")
+            # Dates are not this file's question any more. scripts/check_dates.py owns
+            # dateModified, with the narrow definition and a log for corrections; answering
+            # both questions here meant the wider one decided the date.
         if entries:
             cov = 100.0 * under / entries
             print("%s: %d/%d page(s) under the question (%.0f%% coverage)"
