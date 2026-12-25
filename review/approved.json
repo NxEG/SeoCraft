@@ -61,13 +61,17 @@
     "reviewed_at": "2026-12-24T11:56:30+02:00"
    },
    {
-    "content_sha256": "10850dd39dffddb78cf4b368c3b2e074af03b4139412071bbee4798ba02d00af",
+    "content_sha256": "5b2bc002bd7db3b211b7f920317e463b32e94116862de7e6be20b2a97a83e86b",
     "blob_sha256": "96e04163ed4ebc19c6e864a3fd41c7279b3afa74c0f2c018c5a3380fa1fd2a9a",
     "verdict": "pass",
     "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
     "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T12:30:13+02:00",
     "reviewed_at": "2026-12-24T12:30:13+02:00",
-    "note": "reviewed the five JSON-LD blocks by hand; the gate hash covers visible text only"
+    "note": "reviewed the five JSON-LD blocks by hand; the gate hash covers visible text only",
+    "content_sha256_text_only": "10850dd39dffddb78cf4b368c3b2e074af03b4139412071bbee4798ba02d00af",
+    "includes_schema": true,
+    "rekeyed_at": "2026-12-25",
+    "rekeyed_note": "the reviewed text is unchanged; the hash now covers the structured data as well"
    }
   ],
   "t-checkseo.html": [
