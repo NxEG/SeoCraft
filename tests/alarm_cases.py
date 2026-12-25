@@ -14,6 +14,10 @@ import os
 import sys
 from contextlib import redirect_stdout
 
+# the fake API replaces the network, so any non-empty token will do; without one main()
+# stops before it ever asks a question and every case would fail for the wrong reason
+os.environ.setdefault("GITHUB_TOKEN", "test-token")
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 spec = importlib.util.spec_from_file_location("ac", os.path.join(ROOT, "scripts", "alarm_check.py"))
 ac = importlib.util.module_from_spec(spec)
