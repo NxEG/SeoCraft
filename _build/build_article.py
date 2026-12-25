@@ -75,7 +75,20 @@ def build(spec):
                lambda m: m.group(1) + ''.join(li(*r) for r in spec['related']) + m.group(2),
                h, count=1, flags=re.S)
 
-    open('/tmp/sites/seocraft/blog/%s.html' % spec['slug'], 'w', encoding='utf-8').write(h)
+    # dateModified follows the content, not the build clock. Restamping on every rebuild
+    # tells Google and the reader the page changed when nothing did - and the review gate
+    # excludes the date from its hash, so nothing else would catch it.
+    out_path = '/tmp/sites/seocraft/blog/%s.html' % spec['slug']
+    if os.path.isfile(out_path):
+        prev = open(out_path, encoding='utf-8').read()
+        def _undated(x):
+            x = re.sub(r'("dateModified"\s*:\s*)"[^"]*"', r'\1""', x)
+            return re.sub(r'("datePublished"\s*:\s*)"[^"]*"', r'\1""', x)
+        if _undated(prev) == _undated(h):
+            m = re.search(r'"dateModified"\s*:\s*"([^"]*)"', prev)
+            if m:
+                h = re.sub(r'("dateModified"\s*:\s*)"[^"]*"', r'\1"%s"' % m.group(1), h, count=1)
+    open(out_path, 'w', encoding='utf-8').write(h)
     return spec['slug']
 
 
