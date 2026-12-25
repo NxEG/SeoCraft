@@ -75,6 +75,10 @@ def main():
     for u, c, why in bad:
         print("FAIL: %s answers %s (%s)" % (u, c, why))
     print("live locs: %d checked, %d not answering 200" % (total, len(bad)))
+    # One line to count across runs: how often the retry rescued the run, and how often the
+    # URLs were still not up after the last pass. Read from the job log, never estimated.
+    print("live locs: retry summary saved=%d failed=%d attempts=%d"
+          % (len(saved), len(bad), ATTEMPTS))
     return 1 if bad else 0
 
 
