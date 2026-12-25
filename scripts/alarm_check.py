@@ -42,6 +42,8 @@ def hours_since(ts, now):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--hours", type=float, default=26)
+    ap.add_argument("--watch", action="append", default=None,
+                    help="owner/repo to watch instead of the built-in list (repeatable)")
     a = ap.parse_args()
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
@@ -52,7 +54,8 @@ def main():
         return 2
     now = datetime.datetime.now(datetime.timezone.utc)
     bad = []
-    for full in WATCH:
+    watch = a.watch or WATCH
+    for full in watch:
         try:
             runs = api("https://api.github.com/repos/%s/actions/runs?per_page=25" % full, token)["workflow_runs"]
         except Exception as e:
@@ -108,7 +111,7 @@ def main():
             bad.append("%s: open deploy-blocked issue #%d %s" % (full, i["number"], i["title"]))
     for b in bad:
         print("ALARM:", b)
-    print("alarm check: %d watched repo(s), %d alarm(s)" % (len(WATCH), len(bad)))
+    print("alarm check: %d watched repo(s), %d alarm(s)" % (len(watch), len(bad)))
     return 1 if bad else 0
 
 
