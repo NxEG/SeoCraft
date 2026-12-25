@@ -13,11 +13,14 @@ Run: python3 scripts/check_live_locs.py [--site URL] [--sitemap PATH ...]
 """
 import argparse
 import re
+import time
 import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 UA = {"User-Agent": "live-loc-check/1.0"}
+ATTEMPTS = 3
+RETRY_SECONDS = 20
 
 
 def fetch(url, method="GET", timeout=30):
@@ -37,6 +40,7 @@ def main():
     site = a.site.rstrip("/")
     bad = []
     total = 0
+    saved = []
     for name in a.sitemap:
         code, body = fetch("%s/%s" % (site, name))
         if code != 200:
@@ -44,10 +48,30 @@ def main():
             continue
         locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", body)
         total += len(locs)
-        with ThreadPoolExecutor(max_workers=8) as ex:
-            for u, (c, _) in zip(locs, ex.map(lambda x: fetch(x, "HEAD"), locs)):
-                if c != 200:
+        # A page can be in the sitemap before the edge has it: the deploy finishes, the
+        # artifact is live on the origin, and a URL can still answer 404 for a few seconds.
+        # On 25 Dec 2026 that failed the run once, and every check afterwards found 97/97 at
+        # 200. The question does not change - every advertised URL must answer 200 - only
+        # when we ask it: three passes, 20 seconds apart, then the same failure.
+        pending = locs
+        for attempt in range(1, ATTEMPTS + 1):
+            with ThreadPoolExecutor(max_workers=8) as ex:
+                res = list(ex.map(lambda x: fetch(x, "HEAD"), pending))
+            still = [(u, c) for u, (c, _) in zip(pending, res) if c != 200]
+            if not still:
+                if attempt > 1:
+                    print("live locs: settled on attempt %d (%ds after the deploy)"
+                          % (attempt, (attempt - 1) * RETRY_SECONDS))
+                    saved.append(attempt)
+                break
+            if attempt == ATTEMPTS:
+                for u, c in still:
                     bad.append((u, c, "advertised in %s" % name))
+            else:
+                print("live locs: %d URL(s) not 200 yet on attempt %d, retrying in %ds"
+                      % (len(still), attempt, RETRY_SECONDS))
+                time.sleep(RETRY_SECONDS)
+                pending = [u for u, _ in still]
     for u, c, why in bad:
         print("FAIL: %s answers %s (%s)" % (u, c, why))
     print("live locs: %d checked, %d not answering 200" % (total, len(bad)))

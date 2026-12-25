@@ -34,6 +34,9 @@ jobs:
         run: python3 tests/review_gate_cases.py
       - name: hold self-test (one rejected page must not stop an approved one)
         run: python3 tests/hold_cases.py
+      # the retry is only correct if it still fails a real 404: both cases run here
+      - name: live-loc retry self-test (settles on a slow edge, still fails a real 404)
+        run: python3 tests/live_loc_retry_cases.py
       - name: judge every changed price page, and hold the ones without a review
         run: python3 scripts/check_review_gate.py --hold
       # the article count on the blog index is counted from its own cards: it said 56
