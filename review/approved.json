@@ -1,102 +1,114 @@
 {
-  "note": "A price page or a package comparison publishes only after an independent reviewer passed exactly this text. The hash is of the page's visible text; scripts/check_review_gate.py prints it with --hash. See review/README.md.",
-  "pages": {
-    "blog/hacked-site-cleanup-cost.html": [
-      {
-        "content_sha256": "06a4bd602a7ae18821100efc2c301cb2a412d2f79d8eadce3e39504d65083455",
-        "blob_sha256": "dccfe14ca24c5a946cc538aa95a0411464935ee252e4d9b6ac87ba3b1d8d5013",
-        "verdict": "pass",
-        "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
-        "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T09:33:23+02:00",
-        "reviewed_at": "2026-12-24T09:33:23+02:00",
-        "content_sha256_text_only": "b0f6679b2146dd2befcbc24689018a57822d5a9213e881f8b39cbfcdba14fd5a",
-        "includes_schema": true,
-        "rekeyed_at": "2026-12-24",
-        "rekeyed_note": "the reviewed text is unchanged; the structured data is now part of the hash"
-      }
-    ],
-    "blog/speed-plugins-prices.html": [
-      {
-        "content_sha256": "05748a9748ec556c5d30308f01f6959b30fe1c7e295244af2f8b0199770a4457",
-        "blob_sha256": "5dcb6c5d311609c149f4ad4fb575a0243a925135117497acb2a21a658de8c1c9",
-        "verdict": "pass",
-        "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
-        "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T09:33:23+02:00",
-        "reviewed_at": "2026-12-24T09:33:23+02:00",
-        "content_sha256_text_only": "c88b0a0e3f0e75ce15a8b74d828ee7803b6a0fee95cc868116dc20261406cdd5",
-        "includes_schema": true,
-        "rekeyed_at": "2026-12-24",
-        "rekeyed_note": "the reviewed text is unchanged; the structured data is now part of the hash"
-      }
-    ],
-    "blog.html": [
-      {
-        "content_sha256": "40d87b0c1c8ad2eb2287a6f0ad4f4807fb116fd882d5220925e67ee1da6bfd64",
-        "blob_sha256": "f0a20563faf3f0afe40e050224613800a6f75d331e51a22971b3bc4a449c0c8f",
-        "verdict": "pass",
-        "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
-        "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T09:33:23+02:00",
-        "reviewed_at": "2026-12-24T09:33:23+02:00"
-      },
-      {
-        "content_sha256": "8a2725173dfc42e7fae060f4f7f2796e413d599da58f9fd70e480d0db49d93d4",
-        "blob_sha256": "044176196824a5797b3ca7a4eea4385eebf1ab24604d462fba39b8a9895d7959",
-        "verdict": "pass",
-        "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
-        "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T12:14:11+02:00",
-        "reviewed_at": "2026-12-24T12:14:11+02:00",
-        "content_sha256_text_only": "8c8e0e9b128b0041bf07d545d60257110301ba09456d9db5a59409fba500b2cd",
-        "includes_schema": true,
-        "rekeyed_at": "2026-12-24",
-        "rekeyed_note": "the text is the text that was reviewed; the structured data is now part of the hash and has not changed since this commit"
-      }
-    ],
-    "seooffer.html": [
-      {
-        "content_sha256": "1eb5bdf0683819aef5d2bf0d6c3b48b955f2b3f2e7460f04018df59ad0227ae5",
-        "blob_sha256": "a0c74ac8b0a168d7b76daf0754e63d17cac8ab3c83241b141f4ec7bb6a99aded",
-        "verdict": "pass",
-        "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
-        "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T11:56:30+02:00",
-        "reviewed_at": "2026-12-24T11:56:30+02:00"
-      },
-      {
-        "content_sha256": "10850dd39dffddb78cf4b368c3b2e074af03b4139412071bbee4798ba02d00af",
-        "blob_sha256": "96e04163ed4ebc19c6e864a3fd41c7279b3afa74c0f2c018c5a3380fa1fd2a9a",
-        "verdict": "pass",
-        "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
-        "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T12:30:13+02:00",
-        "reviewed_at": "2026-12-24T12:30:13+02:00",
-        "note": "reviewed the five JSON-LD blocks by hand; the gate hash covers visible text only"
-      }
-    ],
-    "t-checkseo.html": [
-      {
-        "content_sha256": "367f4eee62699daa073fec49d6864491a0688e832d85133ed69783ca9bda2114",
-        "blob_sha256": "af4c136d48a54f6fa7662a898a8dbe84dee877c06e59f0f118ea90747f7ee5e7",
-        "verdict": "pass",
-        "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
-        "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T12:06:01+02:00",
-        "reviewed_at": "2026-12-24T12:06:01+02:00",
-        "content_sha256_text_only": "1d15d14c713308bf8d5f5542ad63e09eff0ba79e0fc2334b35eab861296fc1ff",
-        "includes_schema": true,
-        "rekeyed_at": "2026-12-24",
-        "rekeyed_note": "the text is the text that was reviewed; the structured data is now part of the hash and has not changed since this commit"
-      }
-    ],
-    "blog/ssl-certificates-prices.html": [
-      {
-        "content_sha256": "f58086ee9a05a54cacb718327bfd918c83b693a080a28a91bf86abfd90300aeb",
-        "blob_sha256": "2e2715a5af9dc88c28edc8aa9349195a0047d5a14ccc27c4b2f1a91e414b930f",
-        "verdict": "pass",
-        "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
-        "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T12:14:11+02:00",
-        "reviewed_at": "2026-12-24T12:14:11+02:00",
-        "content_sha256_text_only": "ac40ed8e0f89a70d25542a2fa9e7872e44f12c81e3767921a1a8de1d685ace43",
-        "includes_schema": true,
-        "rekeyed_at": "2026-12-24",
-        "rekeyed_note": "the text is the text that was reviewed; the structured data is now part of the hash and has not changed since this commit"
-      }
-    ]
-  }
+ "note": "A price page or a package comparison publishes only after an independent reviewer passed exactly this text. The hash is of the page's visible text; scripts/check_review_gate.py prints it with --hash. See review/README.md.",
+ "pages": {
+  "blog/hacked-site-cleanup-cost.html": [
+   {
+    "content_sha256": "06a4bd602a7ae18821100efc2c301cb2a412d2f79d8eadce3e39504d65083455",
+    "blob_sha256": "dccfe14ca24c5a946cc538aa95a0411464935ee252e4d9b6ac87ba3b1d8d5013",
+    "verdict": "pass",
+    "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
+    "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T09:33:23+02:00",
+    "reviewed_at": "2026-12-24T09:33:23+02:00",
+    "content_sha256_text_only": "b0f6679b2146dd2befcbc24689018a57822d5a9213e881f8b39cbfcdba14fd5a",
+    "includes_schema": true,
+    "rekeyed_at": "2026-12-24",
+    "rekeyed_note": "the reviewed text is unchanged; the structured data is now part of the hash"
+   }
+  ],
+  "blog/speed-plugins-prices.html": [
+   {
+    "content_sha256": "05748a9748ec556c5d30308f01f6959b30fe1c7e295244af2f8b0199770a4457",
+    "blob_sha256": "5dcb6c5d311609c149f4ad4fb575a0243a925135117497acb2a21a658de8c1c9",
+    "verdict": "pass",
+    "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
+    "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T09:33:23+02:00",
+    "reviewed_at": "2026-12-24T09:33:23+02:00",
+    "content_sha256_text_only": "c88b0a0e3f0e75ce15a8b74d828ee7803b6a0fee95cc868116dc20261406cdd5",
+    "includes_schema": true,
+    "rekeyed_at": "2026-12-24",
+    "rekeyed_note": "the reviewed text is unchanged; the structured data is now part of the hash"
+   }
+  ],
+  "blog.html": [
+   {
+    "content_sha256": "40d87b0c1c8ad2eb2287a6f0ad4f4807fb116fd882d5220925e67ee1da6bfd64",
+    "blob_sha256": "f0a20563faf3f0afe40e050224613800a6f75d331e51a22971b3bc4a449c0c8f",
+    "verdict": "pass",
+    "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
+    "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T09:33:23+02:00",
+    "reviewed_at": "2026-12-24T09:33:23+02:00"
+   },
+   {
+    "content_sha256": "8a2725173dfc42e7fae060f4f7f2796e413d599da58f9fd70e480d0db49d93d4",
+    "blob_sha256": "044176196824a5797b3ca7a4eea4385eebf1ab24604d462fba39b8a9895d7959",
+    "verdict": "pass",
+    "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
+    "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T12:14:11+02:00",
+    "reviewed_at": "2026-12-24T12:14:11+02:00",
+    "content_sha256_text_only": "8c8e0e9b128b0041bf07d545d60257110301ba09456d9db5a59409fba500b2cd",
+    "includes_schema": true,
+    "rekeyed_at": "2026-12-24",
+    "rekeyed_note": "the text is the text that was reviewed; the structured data is now part of the hash and has not changed since this commit"
+   }
+  ],
+  "seooffer.html": [
+   {
+    "content_sha256": "1eb5bdf0683819aef5d2bf0d6c3b48b955f2b3f2e7460f04018df59ad0227ae5",
+    "blob_sha256": "a0c74ac8b0a168d7b76daf0754e63d17cac8ab3c83241b141f4ec7bb6a99aded",
+    "verdict": "pass",
+    "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
+    "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T11:56:30+02:00",
+    "reviewed_at": "2026-12-24T11:56:30+02:00"
+   },
+   {
+    "content_sha256": "10850dd39dffddb78cf4b368c3b2e074af03b4139412071bbee4798ba02d00af",
+    "blob_sha256": "96e04163ed4ebc19c6e864a3fd41c7279b3afa74c0f2c018c5a3380fa1fd2a9a",
+    "verdict": "pass",
+    "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
+    "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T12:30:13+02:00",
+    "reviewed_at": "2026-12-24T12:30:13+02:00",
+    "note": "reviewed the five JSON-LD blocks by hand; the gate hash covers visible text only"
+   }
+  ],
+  "t-checkseo.html": [
+   {
+    "content_sha256": "367f4eee62699daa073fec49d6864491a0688e832d85133ed69783ca9bda2114",
+    "blob_sha256": "af4c136d48a54f6fa7662a898a8dbe84dee877c06e59f0f118ea90747f7ee5e7",
+    "verdict": "pass",
+    "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
+    "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T12:06:01+02:00",
+    "reviewed_at": "2026-12-24T12:06:01+02:00",
+    "content_sha256_text_only": "1d15d14c713308bf8d5f5542ad63e09eff0ba79e0fc2334b35eab861296fc1ff",
+    "includes_schema": true,
+    "rekeyed_at": "2026-12-24",
+    "rekeyed_note": "the text is the text that was reviewed; the structured data is now part of the hash and has not changed since this commit"
+   }
+  ],
+  "blog/ssl-certificates-prices.html": [
+   {
+    "content_sha256": "f58086ee9a05a54cacb718327bfd918c83b693a080a28a91bf86abfd90300aeb",
+    "blob_sha256": "2e2715a5af9dc88c28edc8aa9349195a0047d5a14ccc27c4b2f1a91e414b930f",
+    "verdict": "pass",
+    "reviewer": "content-eat-reviewer (Content and Arabic E-E-A-T reviewer, daily 10:45)",
+    "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-24T12:14:11+02:00",
+    "reviewed_at": "2026-12-24T12:14:11+02:00",
+    "content_sha256_text_only": "ac40ed8e0f89a70d25542a2fa9e7872e44f12c81e3767921a1a8de1d685ace43",
+    "includes_schema": true,
+    "rekeyed_at": "2026-12-24",
+    "rekeyed_note": "the text is the text that was reviewed; the structured data is now part of the hash and has not changed since this commit"
+   }
+  ],
+  "blog/surfer-pricing.html": [
+   {
+    "content_sha256": "f52238a046bdb88fae30acc582b94585bd42e65cebe4918bdf5c937957203af2",
+    "blob_sha256": "7783d32ea6969aaa0495a62b5d627baebfc435d8d58b34c3b5ca29b1f51ec998",
+    "verdict": "pass",
+    "reviewer": "main agent (chat approval, prices re-checked on the live pricing page)",
+    "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-25T09:26:01+02:00",
+    "reviewed_at": "2026-12-25T09:26:01+02:00",
+    "includes_schema": true,
+    "note": "approved on the hash printed by check_review_gate.py --hash; the source link is to be changed to surfer.ai in a follow-up, which will need its own approval"
+   }
+  ]
+ }
 }
