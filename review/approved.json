@@ -138,6 +138,15 @@
     "reviewed_at": "2026-12-26T09:30:23+02:00",
     "includes_schema": true,
     "note": "approved after adding Hootsuite Professional and recomputing both worked examples from the live pages"
+   },
+   {
+    "content_sha256": "d7841e837c5d24a5878b024268f4a1207b31370adb4bdf5522040597241629a5",
+    "blob_sha256": "687683e920510177709934381434191c2b2aa952fbe8803aaa238eb6259c8d73",
+    "verdict": "pass",
+    "reviewer": "independent reviewer (via main): billing basis, unit of billing, and what the seat covers",
+    "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-26T11:46:39+02:00",
+    "reviewed_at": "2026-12-26T11:46:39+02:00",
+    "includes_schema": true
    }
   ]
  }
