@@ -70,6 +70,35 @@ def published(rel, base):
     return r.stdout if r.returncode == 0 else None
 
 
+def last_approved(rel, base):
+    """The newest version of this page up to `base` whose text carries an approved review.
+
+    Restoring a held page from `base` alone is wrong when the commit being deployed over was
+    itself never deployed: on 26 Dec 2026 the deploy of 8938152 was refused by check_dates.py,
+    so its ssl-certificates-prices (unreviewed) became the base for the next deploy and
+    apply_hold put it live. A held page must show the last version a reviewer passed.
+    """
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    try:
+        import check_review_gate as gate
+    except Exception:
+        return None
+    entries = gate.load_manifest().get(rel, [])
+    wanted = {e.get("content_sha256") for e in entries if e.get("verdict") == "pass"}
+    if not wanted:
+        return None
+    shas = subprocess.run(["git", "-C", ROOT, "log", "--format=%h", base, "--", rel],
+                          capture_output=True, text=True).stdout.split()
+    for sha in shas[:60]:
+        blob = published(rel, sha)
+        if blob is None:
+            continue
+        if (gate.content_hash(gate.page_payload(blob)) in wanted
+                or gate.content_hash(gate.legacy_payload(blob)) in wanted):
+            return blob
+    return None
+
+
 def live_status(rel):
     url = "%s/%s" % (SITE, rel)
     try:
@@ -155,7 +184,7 @@ def main():
         else:
             was_live = live_status(rel) == 200
         if was_live:
-            old = published(rel, base)
+            old = last_approved(rel, base) or published(rel, base)
             if old is None:
                 missing.append(rel)
                 continue

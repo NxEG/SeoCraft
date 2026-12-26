@@ -246,6 +246,16 @@ def head_payload(html):
     return re.sub(r'"date(Modified|Published|Created)"\s*:\s*"[0-9-]{10}"', "", head)
 
 
+def legacy_payload(html):
+    """The payload as it was before 26 Dec 2026, when <head> was still outside the hash.
+
+    Kept only so an approval recorded under the old definition can still be recognised as an
+    approval of that exact text. It is never used to judge a new change.
+    """
+    return (article_body(html) + "\n---schema---\n" + normalized_schema(html)
+            + "\n---scripts---\n" + normalized_scripts(html))
+
+
 def page_payload(html):
     """What the reviewer is approving: the article, the head, the schema, the scripts."""
     return (article_body(html) + "\n---head---\n" + head_payload(html)
