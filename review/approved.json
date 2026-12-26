@@ -72,6 +72,16 @@
     "includes_schema": true,
     "rekeyed_at": "2026-12-25",
     "rekeyed_note": "the reviewed text is unchanged; the hash now covers the structured data as well"
+   },
+   {
+    "content_sha256": "97f33dc2dfdd997cd38ac1eb49893c9791bc4897ca4c197a63c6fa4990578e63",
+    "blob_sha256": "b85dcef5ba08c275bf7d1992b0c0ea9979536bfe992f8a7654ae9ce665d4c1dc",
+    "verdict": "pass",
+    "reviewer": "independent reviewer (via main): meta description names the 900 and 150 riyal offers; every figure verified on the page",
+    "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-26T12:01:47+02:00",
+    "reviewed_at": "2026-12-26T12:01:47+02:00",
+    "includes_schema": true,
+    "includes_head": true
    }
   ],
   "t-checkseo.html": [
