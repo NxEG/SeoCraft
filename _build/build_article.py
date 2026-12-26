@@ -16,12 +16,9 @@ def li(slug, alt, title, cat='خدمات SEO'):
 def build(spec):
     h = open(BASE, encoding='utf-8').read()
     # price articles must pass the pre-publish price check first
-    if spec.get('price_check'):
-        import subprocess
-        rc = subprocess.run([sys.executable, PRICE_CHECK, spec['price_check']]).returncode
-        if rc != 0:
-            raise SystemExit("REFUSING to build %s: price check failed (%s)" % (spec['slug'], spec['price_check']))
-    elif spec.get('price_table'):
+    # the price check runs AFTER the page is written: checking first means checking the
+    # previous build, so a table that just gained a row fails against its own old copy
+    if spec.get('price_table') and not spec.get('price_check'):
         raise SystemExit("REFUSING to build %s: price_table needs a price_check file" % spec['slug'])
     body = open(spec['body_file'], encoding='utf-8').read()
     url = '%s/blog/%s' % (SITE, spec['slug'])
@@ -89,6 +86,13 @@ def build(spec):
             if m:
                 h = re.sub(r'("dateModified"\s*:\s*)"[^"]*"', r'\1"%s"' % m.group(1), h, count=1)
     open(out_path, 'w', encoding='utf-8').write(h)
+    if spec.get('price_check'):
+        import subprocess
+        rc = subprocess.run([sys.executable, PRICE_CHECK, spec['price_check']]).returncode
+        if rc != 0:
+            os.remove(out_path)
+            raise SystemExit("REFUSING to build %s: price check failed (%s); the page was removed"
+                             % (spec['slug'], spec['price_check']))
     return spec['slug']
 
 

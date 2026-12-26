@@ -20,7 +20,10 @@
     "$ 399 per month",
     "Custom",
     "Manage up to 5 social media accounts",
-    "Manage up to 10 social media accounts"
+    "Manage up to 10 social media accounts",
+    "$ 199 per month",
+    "Professional",
+    "Manage unlimited social media accounts"
    ]
   }
  ],
@@ -48,6 +51,10 @@
    ],
    "Hootsuite|Advanced": [
     "399 دولارًا"
+   ],
+   "Hootsuite|Professional": [
+    "199 دولارًا",
+    "بلا حد"
    ]
   }
  }

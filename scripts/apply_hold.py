@@ -105,6 +105,31 @@ def drop_locs(urls):
     return dropped
 
 
+def drop_cards(rels):
+    """Remove the blog-index card of every page that is left out of the deploy.
+
+    On 26 Dec 2026 a held page was removed from the tree and from the sitemap, and its
+    card stayed in blog.html with the count still raised: the live index linked to a 404
+    for a whole deploy. A hold that leaves a visible trace has not held anything.
+    """
+    path = os.path.join(ROOT, "blog.html")
+    if not os.path.exists(path):
+        return 0
+    html = open(path, encoding="utf-8").read()
+    removed = 0
+    for rel in rels:
+        slug = os.path.basename(rel)
+        if slug.endswith(".html"):
+            slug = slug[:-5]
+        pat = re.compile(r'<li><a href="/blog/%s">.*?</li>' % re.escape(slug), re.S)
+        html, n = pat.subn("", html)
+        removed += n
+    if removed:
+        open(path, "w", encoding="utf-8").write(html)
+        subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "sync_post_count.py")])
+    return removed
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", help="restore from this commit instead of BASE_REF/origin/main")
@@ -150,6 +175,11 @@ def main():
         print("held: %s is not live yet and is left out of the deploy" % rel)
     for rel in missing:
         print("held: %s is live but %s does not have it; left as it is" % (rel, base))
+
+    if removed:
+        cards = drop_cards(removed)
+        if cards:
+            print("blog index: removed %d card(s) of held page(s) and recounted" % cards)
 
     dropped = drop_locs(drop)
     for name in dropped:
