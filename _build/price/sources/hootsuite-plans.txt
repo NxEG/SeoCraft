@@ -1,0 +1,316 @@
+Hootsuite Plans, Prices, and Features
+
+# Pick your plan and try it for free
+
+Get started with a 14-day trial or book a demo with our sales team. Prices displayed in USD.
+
+- New
+
+## Essentials
+
+Manage up to 5 social media accounts from one calendar.
+
+$ 69 per month per month*
+
+Free 14-day trial
+
+Includes:
+
+- Schedule unlimited social posts*
+- Generate images, captions, and hashtags with AI
+- Create with Canva and Adobe Express
+- Track post performance with core reports
+- 1 user seat (upgrade anytime to add more)
+- ## Standard
+
+Manage up to 10 social media accounts and unify your inbox.
+
+$ 99 per month per user/month*
+
+Free 14-day trial
+
+Everything in Essentials, plus:
+
+- Reuse approved templates and images in a content library
+- Respond to messages from one inbox
+- Monitor your brand and competitors
+- Purchase as many user seats as you need 
+- ## Professional
+
+Manage unlimited social media accounts and automate repetitive work.
+
+$ 199 per month per user/month*
+
+Free 14-day trial
+
+Everything in Standard, plus:
+
+- Manage unlimited social media accounts
+- Automate inbox replies and workflows
+- Forecast social trends up to 90 days ahead
+- Build custom performance reports
+- ## Advanced
+
+Streamline approvals and co-work across teams.
+
+$ 399 per month per user/month*
+
+Free 14-day trial
+
+Everything in Professional, plus:
+
+- Review and approve content with your team
+- Assign and auto-route messages to the right team members
+- Coordinate content and customer care
+- Measure team performance and efficiency
+- ## Enterprise
+
+Govern across your org and grow faster with advanced tools.
+
+Custom
+
+Request a demo
+
+Everything in Advanced, plus:
+
+- Prove the impact of social with advanced analytics
+- Uncover trends across social, digital, and AI with advanced listening
+- Secure access with single sign-on (SSO)
+- Stay compliant with custom compliance solutions
+
+Every plan runs on Wisdom, your AI teammate
+
+One AI brain in every plan that drafts, recommends, and analyzes — helping you stay one step ahead.
+
+*Prices displayed in USD, based on annual billing, but do not include applicable taxes. Trial accounts have daily posting limits (10-20 posts per organization, depending on plan). Bulk scheduling is not available during trial.
+
+## Compare Hootsuite Social OS features side-by-side
+
+| Features by plans Legend Included with plan Not included in plan | Essentials $ 69 per user/month, billed annually per user/mo*, billed annually Free 14-day trial | Standard $ 99 per user/month, billed annually per user/mo*, billed annually Free 14-day trial | Professional $ 199 per user/month, billed annually per user/mo*, billed annually Free 14-day trial | Advanced $ 399 per user/month, billed annually per user/mo*, billed annually Free 14-day trial | Enterprise Contact for pricing Request a demo |
+| --- | --- | --- | --- | --- | --- |
+| General | | | | | |
+| Social media accounts: Connect accounts to publish, schedule, and manage all your content in one place. | 5 | 10 | Unlimited | Unlimited | Unlimited |
+| User seats: The number of users that can collaborate within your Hootsuite account. | 1 | 1+ | 1+ | 1+ | Custom |
+| Departmental organization: Enable employee collaboration, streamline workflows, and manage permissions. | Includes departmental organization | Includes departmental organization | Includes departmental organization | Includes departmental organization | Includes departmental organization |
+| Notification management: Customize what you get notified about so that you can focus on what matters to you. | Includes notification management | Includes notification management | Includes notification management | Includes notification management | Includes notification management |
+| Wisdom AI and MCP In-app assistant and MCP connectors | | | | | |
+| Included AI credits: Your plan includes monthly AI credits for Wisdom, Hootsuite's AI teammate. Generate images, brainstorm ideas, and create social content faster with AI. | 100 AI credits/mo | 100 AI credits/mo | 100 AI credits/mo | 100 AI credits/mo | Custom |
+| Hootsuite MCP connectors: Connect Hootsuite to AI tools like ChatGPT, Claude, Gemini, and Copilot. Draft posts, review performance, and get work done directly from your favorite AI chat. | Includes hootsuite mcp connectors | Includes hootsuite mcp connectors | Includes hootsuite mcp connectors | Includes hootsuite mcp connectors | Includes hootsuite mcp connectors |
+| Perch Content planning and publishing | | | | | |
+| Draft, schedule, and publish unlimited posts: Draft, schedule, and publish posts to keep your content flowing. | Includes draft, schedule, and publish unlimited posts | Includes draft, schedule, and publish unlimited posts | Includes draft, schedule, and publish unlimited posts | Includes draft, schedule, and publish unlimited posts | Includes draft, schedule, and publish unlimited posts |
+| Schedule posts across networks: Schedule a post to multiple networks or customize your post for each network. | Includes schedule posts across networks | Includes schedule posts across networks | Includes schedule posts across networks | Includes schedule posts across networks | Includes schedule posts across networks |
+| Social content calendar: See all your scheduled posts in one place, and add or edit posts as needed. See and edit your posts in a calendar or list view. | Includes social content calendar | Includes social content calendar | Includes social content calendar | Includes social content calendar | Includes social content calendar |
+| Recommended times to publish: See when to post on Facebook, LinkedIn, Instagram, X, and TikTok based on your audience data or, if absent, industry-standard analytics. | Includes recommended times to publish | Includes recommended times to publish | Includes recommended times to publish | Includes recommended times to publish | Includes recommended times to publish |
+| AI content and ideas generator by Wisdom: Let AI generate engaging captions for every social media network, repurpose top-performing posts, and automatically create content for holidays. | Includes ai content and ideas generator by wisdom | Includes ai content and ideas generator by wisdom | Includes ai content and ideas generator by wisdom | Includes ai content and ideas generator by wisdom | Includes ai content and ideas generator by wisdom |
+| AI caption enhancements by Wisdom: Enhance and refine posts with AI. Fix spelling and grammar, optimize the length of your caption, change the tone, or make your post actionable. | Includes ai caption enhancements by wisdom | Includes ai caption enhancements by wisdom | Includes ai caption enhancements by wisdom | Includes ai caption enhancements by wisdom | Includes ai caption enhancements by wisdom |
+| AI hashtag suggestions by Wisdom: Automatically generate hashtags based on your content as you draft posts. | Includes ai hashtag suggestions by wisdom | Includes ai hashtag suggestions by wisdom | Includes ai hashtag suggestions by wisdom | Includes ai hashtag suggestions by wisdom | Includes ai hashtag suggestions by wisdom |
+| Adobe Express and Canva templates: Access Canva and Adobe Express design templates or create new visuals directly in Hootsuite. | Includes adobe express and canva templates | Includes adobe express and canva templates | Includes adobe express and canva templates | Includes adobe express and canva templates | Includes adobe express and canva templates |
+| Free stock photos and GIPHY library: Find free stock images and GIFs for your social posts right in the Hootsuite media library. | Includes free stock photos and giphy library | Includes free stock photos and giphy library | Includes free stock photos and giphy library | Includes free stock photos and giphy library | Includes free stock photos and giphy library |
+| Social content calendar exporting: Easily export your social media calendar as a .csv or .pdf file to share with others. | Does not include social content calendar exporting | Includes social content calendar exporting | Includes social content calendar exporting | Includes social content calendar exporting | Includes social content calendar exporting |
+| Post approval workflows: Keep your brand voice consistent by allowing team members to approve posts before publishing. | Does not include post approval workflows | Does not include post approval workflows | Does not include post approval workflows | Includes post approval workflows | Includes post approval workflows |
+| Internal comments: Empower collaboration through conversation, mentions, and notifications on your social posts. | Does not include internal comments | Does not include internal comments | Does not include internal comments | Includes internal comments | Includes internal comments |
+| Link in bio tool (Hootbio): Create a custom link in bio page to drive traffic from social to your websites. | Includes link in bio tool (hootbio) | Includes link in bio tool (hootbio) | Includes link in bio tool (hootbio) | Includes link in bio tool (hootbio) | Includes link in bio tool (hootbio) |
+| Bulk scheduling: Use Bulk Composer to schedule and publish up to 350 posts at once by uploading a .csv file. | Includes bulk scheduling | Includes bulk scheduling | Includes bulk scheduling | Includes bulk scheduling | Includes bulk scheduling |
+| Link shortening: Shorten links (Ow.ly links) to keep posts tidy and save on your caption character count. | Includes link shortening | Includes link shortening | Includes link shortening | Includes link shortening | Includes link shortening |
+| Custom-branded URLs (vanity URLs): Use unlimited vanity URLs (sold separately) in your posts to brand your links and track metrics. | Does not include custom-branded urls (vanity urls) | Does not include custom-branded urls (vanity urls) | Includes custom-branded urls (vanity urls) | Includes custom-branded urls (vanity urls) | Includes custom-branded urls (vanity urls) |
+| Automated link tracking and shortening: Set up link setting presets to automatically shorten and track links. | Does not include automated link tracking and shortening | Does not include automated link tracking and shortening | Includes automated link tracking and shortening | Includes automated link tracking and shortening | Includes automated link tracking and shortening |
+| Integrate with Bitly: Use the Bitly link shortening and management platform with Hootsuite. | Does not include integrate with bitly | Does not include integrate with bitly | Includes integrate with bitly | Includes integrate with bitly | Includes integrate with bitly |
+| Suspend scheduled posts: Pause your scheduled posts to revise, edit, or reschedule for later. | Does not include suspend scheduled posts | Does not include suspend scheduled posts | Does not include suspend scheduled posts | Includes suspend scheduled posts | Includes suspend scheduled posts |
+| Digital media editing: Optimize your images and videos with built-in editing and sizing tools without leaving Hootsuite. | Includes digital media editing | Includes digital media editing | Includes digital media editing | Includes digital media editing | Includes digital media editing |
+| Asset and content library: Streamline your workflow by storing approved post templates and images within Hootsuite for easy access and reuse. | Does not include asset and content library | Includes asset and content library | Includes asset and content library | Includes asset and content library | Includes asset and content library |
+| Target audience settings: Select the specific audience who can see your Facebook or LinkedIn Page posts. | Includes target audience settings | Includes target audience settings | Includes target audience settings | Includes target audience settings | Includes target audience settings |
+| Outbound message tagging: Measure and compare campaign performance using predefined tags on all posts. | Does not include outbound message tagging | Does not include outbound message tagging | Includes outbound message tagging | Includes outbound message tagging | Includes outbound message tagging |
+| Nest Messaging and customer care | | | | | |
+| All-in-one centralized inbox: Manage public and private social media conversations across social networks in one place. | Does not include all-in-one centralized inbox | Includes all-in-one centralized inbox | Includes all-in-one centralized inbox | Includes all-in-one centralized inbox | Includes all-in-one centralized inbox |
+| DM automations: Set up automated DMs so that when a user comments a specific keyword on your Instagram post, they automatically receive a DM. | Does not include dm automations | Does not include dm automations | Includes dm automations | Includes dm automations | Includes dm automations |
+| Saved replies: Use saved replies to quickly respond to common customer messages. | Does not include saved replies | Includes saved replies | Includes saved replies | Includes saved replies | Includes saved replies |
+| Automated message responses: Set up auto-responses based on keywords and your business hours to save time and keep your inbox tidy. | Does not include automated message responses | Does not include automated message responses | Includes automated message responses | Includes automated message responses | Includes automated message responses |
+| Assign messages to teammates: Assign messages to a specific agent or team to route them to experts and provide customers with consistent experiences. | Does not include assign messages to teammates | Does not include assign messages to teammates | Does not include assign messages to teammates | Includes assign messages to teammates | Includes assign messages to teammates |
+| Tags and tag automations: Use tags to assign conversations, analyze themes, and automate assigning based on tags and rules you created to optimize workflow. | Does not include tags and tag automations | Does not include tags and tag automations | Includes tags and tag automations | Includes tags and tag automations | Includes tags and tag automations |
+| Topics and topic automations: Use topics help group, route, and prioritize conversations in the queue. | Does not include topics and topic automations | Does not include topics and topic automations | Includes topics and topic automations | Includes topics and topic automations | Includes topics and topic automations |
+| Teams settings: Control the conversations that teams have access to so that team members can resolve conversations more efficiently. | Does not include teams settings | Does not include teams settings | Does not include teams settings | Includes teams settings | Includes teams settings |
+| Inbox team productivity reporting: Track team metrics to monitor customer response and resolution times. | Does not include inbox team productivity reporting | Does not include inbox team productivity reporting | Does not include inbox team productivity reporting | Includes inbox team productivity reporting | Includes inbox team productivity reporting |
+| Inbox search: Easily search to find conversations, keywords in messages, or contacts. | Does not include inbox search | Includes inbox search | Includes inbox search | Includes inbox search | Includes inbox search |
+| Conversation and contact notes: Add and view internal notes for other agents about a conversation or contact. Internal notes are not viewable to customers. | Does not include conversation and contact notes | Includes conversation and contact notes | Includes conversation and contact notes | Includes conversation and contact notes | Includes conversation and contact notes |
+| Message masking: Automatically or manually conceal sensitive information, including a customer's personally identifiable information (PII), in Inbox. | Does not include message masking | Includes message masking | Includes message masking | Includes message masking | Includes message masking |
+| Cross-channel conversation history: View a customer's conversation history across networks and see if they've been working with another agent. | Does not include cross-channel conversation history | Includes cross-channel conversation history | Includes cross-channel conversation history | Includes cross-channel conversation history | Includes cross-channel conversation history |
+| Set your business hours: Set your business hours to create auto-responses for times your agents are available or unavailable. Plus, calculate first response times and service-level agreements (SLAs). | Does not include set your business hours | Includes set your business hours | Includes set your business hours | Includes set your business hours | Includes set your business hours |
+| Agent collision avoidance: Avoid collision (multiple agents responding to the same message at once) by seeing if another teammate owns a response or is already answering the message ("is typing"). | Does not include agent collision avoidance | Includes agent collision avoidance | Includes agent collision avoidance | Includes agent collision avoidance | Includes agent collision avoidance |
+| Chat with other agents: Engage and collaborate with other agents with agent chat within Hootsuite. Internal chats are not viewable to customers. | Does not include chat with other agents | Does not include chat with other agents | Does not include chat with other agents | Includes chat with other agents | Includes chat with other agents |
+| Configurable auto-resolve reasons: Auto-resolve conversations based on rules you set. (After set amount of time, if a contact responds with "goodbye," and more). | Does not include configurable auto-resolve reasons | Does not include configurable auto-resolve reasons | Includes configurable auto-resolve reasons | Includes configurable auto-resolve reasons | Includes configurable auto-resolve reasons |
+| Resolve reasons: Prompt agents to select a reason or topic or leave a comment when they resolve conversations. | Does not include resolve reasons | Includes resolve reasons | Includes resolve reasons | Includes resolve reasons | Includes resolve reasons |
+| Skill-based routing: Auto-assign messages to the right individuals so customers get quicker responses from the right people. | Does not include skill-based routing | Does not include skill-based routing | Does not include skill-based routing | Includes skill-based routing | Includes skill-based routing |
+| Customer service surveys and notifications: Measure customer satisfaction by sending CSAT surveys in a customer’s language after a conversation. | Does not include customer service surveys and notifications | Does not include customer service surveys and notifications | Does not include customer service surveys and notifications | Includes customer service surveys and notifications | Includes customer service surveys and notifications |
+| Data export: Create and export .csv file reports with up to 18 months of your inbox data. | Does not include data export | Does not include data export | Includes data export | Includes data export | Includes data export |
+| Build complete contact profiles: Build stronger relationships with customers by building custom contact attributes, saving cross-channel conversation histories, connecting to your CRM, and grouping contacts together. | Does not include build complete contact profiles | Does not include build complete contact profiles | Includes build complete contact profiles | Includes build complete contact profiles | Includes build complete contact profiles |
+| AI-powered smart replies: Automatically generate AI-powered smart replies that your agents can use to create on-brand, context-aware responses to social media comments, mentions, and messages. | Does not include ai-powered smart replies | Does not include ai-powered smart replies | Includes ai-powered smart replies | Includes ai-powered smart replies | Includes ai-powered smart replies |
+| Lumen Social listening and insights | | | | | |
+| Quick Search (7 days): Search trends and mentions from the past 7 days across select websites and social media channels. | Does not include quick search (7 days) | Includes quick search (7 days) | Includes quick search (7 days) | Includes quick search (7 days) | Includes quick search (7 days) |
+| Quick Search (30 days): Search trends and mentions from the past 30 days across select websites and social media channels. | Does not include quick search (30 days) | Does not include quick search (30 days) | Includes quick search (30 days) | Includes quick search (30 days) | Includes quick search (30 days) |
+| Discover trending topics: View trending topics by interest or use Quick Search to see what people are talking about right now. Plus, set up search streams to monitor trends and surface content to share on social. | Does not include discover trending topics | Includes discover trending topics | Includes discover trending topics | Includes discover trending topics | Includes discover trending topics |
+| Compare results: Compare how your brand name or a specific topic shows up online vs. competitors or competing topics. Benchmark sentiment, mention volume, engagement, and more. | Does not include compare results | 2 | 5 | 5 | Custom |
+| Basic data sources: Search news websites, newsletters, blogs, forums, Facebook, X, BlueSky, YouTube, Quora, and podcasts. | Does not include basic data sources | Includes basic data sources | Includes basic data sources | Includes basic data sources | Includes basic data sources |
+| Advanced data sources: Search trends and mentions across all basic data sources plus Instagram, Threads, LinkedIn, Reddit, BlueSky, Mixcloud, Vimeo, Dailymotion, Pinterest, Ekşi Sözlük, Twitch, Disqus, Line, and more. | Does not include advanced data sources | Does not include advanced data sources | Does not include advanced data sources | Does not include advanced data sources | Includes advanced data sources |
+| Historical data (13 months): Search trends, mentions, and data from the past 13 months. | Does not include historical data (13 months) | Does not include historical data (13 months) | Does not include historical data (13 months) | Does not include historical data (13 months) | Includes historical data (13 months) |
+| Sentiment analysis: Uncover the emotional tone behind brand and topic mentions, helping you understand the emotions driving engagement. | Does not include sentiment analysis | Includes sentiment analysis | Includes sentiment analysis | Includes sentiment analysis | Includes sentiment analysis |
+| Results exporting: Easily export attractive reports in .pdf or PowerPoint format to share with team members. | Does not include results exporting | Does not include results exporting | Includes results exporting | Includes results exporting | Includes results exporting |
+| Wisdom AI summaries: Analyze extensive data and conversations with condensed summaries in an easy-to-read format. Wisdom is a proprietary AI designed specifically for social media listening. | Does not include wisdom ai summaries | Includes wisdom ai summaries | Includes wisdom ai summaries | Includes wisdom ai summaries | Includes wisdom ai summaries |
+| Image recognition: Detect your visual brand presence online, including logos in images, photos, and videos. | Does not include image recognition | Includes image recognition | Includes image recognition | Includes image recognition | Includes image recognition |
+| Peak detection: Detect peaks in volume, engagement, and reach over time and gain insight into the reasons behind the increased activity. | Does not include peak detection | Includes peak detection | Includes peak detection | Includes peak detection | Includes peak detection |
+| Trend forecasting: AI forecasts 90-day trends in conversation volume and engagement for any brand or topic. | Does not include trend forecasting | Does not include trend forecasting | Includes trend forecasting | Includes trend forecasting | Includes trend forecasting |
+| Benchmarking: See how your search results change over time, with up to 13 months of historical data. | Does not include benchmarking | Does not include benchmarking | Does not include benchmarking | Does not include benchmarking | Includes benchmarking |
+| Alerts: Get notified about new and critical mentions on the web, social media, newspaper articles, forums, blogs, and more. | Does not include alerts | Does not include alerts | Does not include alerts | Does not include alerts | Includes alerts |
+| Scheduled reports: Schedule reports for your saved searches. | Does not include scheduled reports | Does not include scheduled reports | Does not include scheduled reports | Does not include scheduled reports | Includes scheduled reports |
+| Analytics and reporting Social media analytics tracking and reports | | | | | |
+| Customizable reports and templates: Pick and choose from hundreds of metrics across your networks and easily display them in ways that matter most to your team. | Does not include customizable reports and templates | Does not include customizable reports and templates | Includes customizable reports and templates | Includes customizable reports and templates | Includes customizable reports and templates |
+| Select report templates: Track social performance across networks with pre-designed report templates including audience growth and post engagement reports. | Includes select report templates | Includes select report templates | Includes select report templates | Includes select report templates | Includes select report templates |
+| Post performance reports: Find out how every post is performing with detailed metrics. View and sort posts by performance to easily see what's performing best. | Includes post performance reports | Includes post performance reports | Includes post performance reports | Includes post performance reports | Includes post performance reports |
+| Multiple networks reporting: A side-by-side comparison of the most important metrics for all your social networks. | Includes multiple networks reporting | Includes multiple networks reporting | Includes multiple networks reporting | Includes multiple networks reporting | Includes multiple networks reporting |
+| Industry benchmarking: Discover how you compare with others in your industry and find smart new ways to improve. | Includes industry benchmarking | Includes industry benchmarking | Includes industry benchmarking | Includes industry benchmarking | Includes industry benchmarking |
+| Competitive benchmarking (number of competitors): Compare your social media performance against your competitors. Choose your own watchlist to track follower growth, posting frequency, and more. | 5 | 5 | 20 | 20 | Custom |
+| Best times to publish charts: See when to post on Facebook, LinkedIn, Instagram, X, TikTok, Pinterest, and YouTube based on your audience data and goal. | Includes best times to publish charts | Includes best times to publish charts | Includes best times to publish charts | Includes best times to publish charts | Includes best times to publish charts |
+| Social performance score: View a weekly or monthly snapshot of your social media performance across Facebook, Instagram, and LinkedIn. | Includes social performance score | Includes social performance score | Includes social performance score | Includes social performance score | Includes social performance score |
+| Personalized recommendations: Get insights and recommendations to improve your social performance score and drive more impact from social. | Includes personalized recommendations | Includes personalized recommendations | Includes personalized recommendations | Includes personalized recommendations | Includes personalized recommendations |
+| Analytics report notes: Leave notes on reports to ask team members questions, provide context, or highlight specific results. | Does not include analytics report notes | Does not include analytics report notes | Includes analytics report notes | Includes analytics report notes | Includes analytics report notes |
+| Add logo or image to report: Add your brand logo or image on your analytics reports. | Does not include add logo or image to report | Does not include add logo or image to report | Does not include add logo or image to report | Includes add logo or image to report | Includes add logo or image to report |
+| Basic report exporting: Export your analytics reports in .pdf or .ppt or email them to team member with a Hootsuite account. | Does not include basic report exporting | Does not include basic report exporting | Includes basic report exporting | Includes basic report exporting | Includes basic report exporting |
+| Basic report scheduling: Automatically set up an emailed report schedule to keep track of important metrics. | Does not include basic report scheduling | Does not include basic report scheduling | Includes basic report scheduling | Includes basic report scheduling | Includes basic report scheduling |
+| Advanced report exporting: Export your analytics reports in .csv or .xlsx. | Does not include advanced report exporting | Does not include advanced report exporting | Does not include advanced report exporting | Includes advanced report exporting | Includes advanced report exporting |
+| Share analytics reports within Hootsuite: Share reports with others in your organization to monitor the same data and collaborate on it in real-time. | Does not include share analytics reports within hootsuite | Does not include share analytics reports within hootsuite | Does not include share analytics reports within hootsuite | Includes share analytics reports within hootsuite | Includes share analytics reports within hootsuite |
+| Export to an external email: Send analytics reports to an external email address on a set schedule. | Does not include export to an external email | Does not include export to an external email | Does not include export to an external email | Includes export to an external email | Includes export to an external email |
+| ROI reporting and analysis: See how much return you're generating from each post or network with return on investment (ROI) reporting for paid and organic. | Does not include roi reporting and analysis | Does not include roi reporting and analysis | Does not include roi reporting and analysis | Does not include roi reporting and analysis | Includes roi reporting and analysis |
+| Advertising Social advertising management | | | | | |
+| Social ads publishing and scheduling: Publish your ad campaigns and paid content on Facebook, Instagram, LinkedIn, and X. | Includes social ads publishing and scheduling | Includes social ads publishing and scheduling | Includes social ads publishing and scheduling | Includes social ads publishing and scheduling | Includes social ads publishing and scheduling |
+| Social ads analytics and reporting: Analyze and report on your paid ads for Facebook, Instagram, LinkedIn, and X. | Includes social ads analytics and reporting | Includes social ads analytics and reporting | Includes social ads analytics and reporting | Includes social ads analytics and reporting | Includes social ads analytics and reporting |
+| Social ads campaign management: Monitor and optimize your ad campaigns on Facebook, Instagram, LinkedIn, and X. | Includes social ads campaign management | Includes social ads campaign management | Includes social ads campaign management | Includes social ads campaign management | Includes social ads campaign management |
+| Boost posts across networks: Turn top-performing organic posts into paid ads by boosting them within Hootsuite. Boost Facebook, Instagram, and LinkedIn posts within Hootsuite. | Includes boost posts across networks | Includes boost posts across networks | Includes boost posts across networks | Includes boost posts across networks | Includes boost posts across networks |
+| Automatically boost posts: Turn top-performing organic posts into paid ads by auto-boosting them within Hootsuite. Boost your Facebook and Instagram ads by setting criteria that determines which posts to automatically boost for you. | Does not include automatically boost posts | Does not include automatically boost posts | Includes automatically boost posts | Includes automatically boost posts | Includes automatically boost posts |
+| Add-ons | | | | | |
+| Parliament: Amplification and employee advocacy: Empower employees to share your posts across their own social networks. | Does not include parliament: amplification and employee advocacy | Does not include parliament: amplification and employee advocacy | Does not include parliament: amplification and employee advocacy | Does not include parliament: amplification and employee advocacy | Includes parliament: amplification and employee advocacy |
+| Vigil: Social media governance and compliance: Screen posts in Perch, replies in Nest, and employee advocacy shares in Parliament against your organization’s publishing policies before they go live. Fix flagged content and keep a record of review decisions. | Does not include vigil: social media governance and compliance | Does not include vigil: social media governance and compliance | Does not include vigil: social media governance and compliance | Does not include vigil: social media governance and compliance | Includes vigil: social media governance and compliance |
+| Advanced analytics for social attribution: Understand, improve, and showcase the business value of social media. | Does not include advanced analytics for social attribution | Does not include advanced analytics for social attribution | Does not include advanced analytics for social attribution | Does not include advanced analytics for social attribution | Includes advanced analytics for social attribution |
+| Advanced inbox for social customer care: Empower your teams with Hootsuite’s social and messaging engagement platform. | Does not include advanced inbox for social customer care | Does not include advanced inbox for social customer care | Does not include advanced inbox for social customer care | Does not include advanced inbox for social customer care | Includes advanced inbox for social customer care |
+| Lumen by Talkwalker: Monitor data across more than 150 million sources and 187 languages, so you can spot and act on opportunities faster. Set up reports and real-time data alerts to stay on top of critical mentions. | Does not include lumen by talkwalker | Does not include lumen by talkwalker | Does not include lumen by talkwalker | Does not include lumen by talkwalker | Includes lumen by talkwalker |
+| Lumen MCP connector: Access social listening insights from ChatGPT, Claude, Gemini, and more. Monitor mentions, spot trends, and uncover competitive intelligence with natural language. | Does not include lumen mcp connector | Does not include lumen mcp connector | Does not include lumen mcp connector | Does not include lumen mcp connector | Includes lumen mcp connector |
+| Monitor brand reviews: Monitor brand reviews alongside social mentions in Hootsuite. | Does not include monitor brand reviews | Does not include monitor brand reviews | Does not include monitor brand reviews | Does not include monitor brand reviews | Includes monitor brand reviews |
+| Salesforce integration: Connect Salesforce Service Cloud with Hootsuite to share customer insights and interaction history, streamline workflows, and automate tasks. | Does not include salesforce integration | Does not include salesforce integration | Does not include salesforce integration | Does not include salesforce integration | Includes salesforce integration |
+| Access and security | | | | | |
+| User access permissions: Control which features and social media accounts your team members have access to. | Does not include user access permissions | Includes user access permissions | Includes user access permissions | Includes user access permissions | Includes user access permissions |
+| Custom user access permissions: Set custom user permissions to control which features and social media accounts your team members have access to. | Does not include custom user access permissions | Includes custom user access permissions | Includes custom user access permissions | Includes custom user access permissions | Includes custom user access permissions |
+| Single sign-on (SSO): Get access to all your Hootsuite products with one username and password. | Does not include single sign-on (sso) | Does not include single sign-on (sso) | Does not include single sign-on (sso) | Does not include single sign-on (sso) | Includes single sign-on (sso) |
+| Compliance integrations: Integrate with compliance software for automated risk management. | Does not include compliance integrations | Does not include compliance integrations | Does not include compliance integrations | Does not include compliance integrations | Includes compliance integrations |
+| Training and success | | | | | |
+| Expert-led implementation and onboarding: Get resources that help you use Hootsuite to achieve your business objectives on social. | Does not include expert-led implementation and onboarding | Does not include expert-led implementation and onboarding | Does not include expert-led implementation and onboarding | Does not include expert-led implementation and onboarding | Includes expert-led implementation and onboarding |
+| Solutions tailored to your unique needs: The ultimate service for organizations to get more from social. Get 1:1 coaching, customized onboarding, full access to Hootsuite Academy, and more. | Does not include solutions tailored to your unique needs | Does not include solutions tailored to your unique needs | Does not include solutions tailored to your unique needs | Does not include solutions tailored to your unique needs | Includes solutions tailored to your unique needs |
+| Customized consulting and training: Consulting, customized training, and specialized onboarding. | Does not include customized consulting and training | Does not include customized consulting and training | Does not include customized consulting and training | Does not include customized consulting and training | Includes customized consulting and training |
+
+- ![Suite Hub page Logo banner Adidas](https://images.ctfassets.net/ta4ffdi8h2om/61XIDG74W5dP3gNRUBB5hB/fab0b194d05bb7dc7b506f9a61494236/Group.svg)
+- ![Longchamp logo](https://images.ctfassets.net/ta4ffdi8h2om/5E7zfTvaLq7FvR2xyYb3em/c87d687db7eb3fc76b41e8912d268b06/LOGO_-_Longchamp__1__1.svg)
+- ![Pfizer logo](https://images.ctfassets.net/ta4ffdi8h2om/5P88AutMR4HBswaPivrdIQ/de58110e2dfdb0a182e401deb3315f1e/Frame_23612.svg)
+- ![Suite Hub page Logo banner University of Chicago](https://images.ctfassets.net/ta4ffdi8h2om/4Y0eY9B2xqV6BqTtDp07tK/15228ecf2483bc21a34b93c336c18b24/Rectangle_132.svg)
+- ![McCormick logo](https://images.ctfassets.net/ta4ffdi8h2om/4AoHkwRn8goBxz54wRxTHp/a7201bbf8ab95beaf0d9647fcc9595d5/McCormick_1.svg)
+- ![Danone logo](https://images.ctfassets.net/ta4ffdi8h2om/4q1VPC9cIo9hAxFgnGh2j6/212a9e15a9dd182538992fb34403d703/LOGO_-_Longchamp__1__2__2_.svg)
+
+![Suite Hub page Logo banner Adidas](https://images.ctfassets.net/ta4ffdi8h2om/61XIDG74W5dP3gNRUBB5hB/fab0b194d05bb7dc7b506f9a61494236/Group.svg)
+
+![Longchamp logo](https://images.ctfassets.net/ta4ffdi8h2om/5E7zfTvaLq7FvR2xyYb3em/c87d687db7eb3fc76b41e8912d268b06/LOGO_-_Longchamp__1__1.svg)
+
+![Pfizer logo](https://images.ctfassets.net/ta4ffdi8h2om/5P88AutMR4HBswaPivrdIQ/de58110e2dfdb0a182e401deb3315f1e/Frame_23612.svg)
+
+## Frequently asked questions
+
+Will I be charged at the end of my free trial?
+
+You'll have 14 days free to test out Hootsuite. At the end of your trial, regular billing begins and you'll be charged. You can avoid charges by canceling any time before your trial ends.
+
+How many users can I add to my Hootsuite plan?
+
+Standard, Professional, and Advanced plans are sold per user (or “seat”), so you can add as many users as your organization needs. The Essentials plan includes one user seat. Upgrade anytime to add more teammates.
+
+As your team grows, you can upgrade to plans that include advanced collaboration, approval workflows, team assignments, governance controls, and other features designed for larger organizations.
+
+What forms of payment do you accept?
+
+We accept Visa, Mastercard, Discover credit cards, JCB, and PayPal, and for the annual Enterprise plan, we can invoice you. Invoices can be paid by credit card, check, wire, or ACH.
+
+How much does Hootsuite cost?
+
+Hootsuite pricing is tiered based on your plan type. Paid plans start at $69 USD per month for an Essentials plan (one user), $99 USD per user/month for a Standard plan, $199 USD per user/month for a Professional plan, and range up to $399 USD per user/month for an Advanced plan.
+
+Custom solutions are available for Enterprise organizations, which have their own unique pricing structure.
+
+What do you mean by a “social media account”? 
+
+Social media accounts are profiles on social media (such as an Instagram account, your personal X account, or a Facebook Page). With Hootsuite, you can post or schedule to and analyze the performance of multiple accounts from one dashboard. 
+
+Let’s say you choose our Standard Plan. You could manage up to 10 different social media accounts from one dashboard — for example, five Facebook pages and five Instagram profiles. You can share access to these accounts by adding team members, helping everyone work together. Essentials includes up to 5 social media accounts, and Standard includes up to 10. 
+
+Does Hootsuite offer discounts for nonprofit organizations? 
+
+Yes, we offer a discounted rate for nonprofits on some plans. See if your organization qualifies by applying.
+
+Can I pay for Hootsuite annually?
+
+Yes. Hootsuite offers both monthly and annual billing options for Essentials, Standard, Professional, and Advanced plans. Annual billing provides a lower per-user monthly rate compared to month-to-month billing. 
+
+What’s the difference between the Essentials plan and the Standard plan?
+
+Essentials gives one person the core tools to plan, publish, and measure social media, while Standard adds a unified inbox, social listening, and room to grow your team.
+
+Essentials includes up to five social media social accounts, unlimited post scheduling, AI-generated captions and hashtags, Canva and Adobe Express integrations, and core performance reports, all for a single user seat. Standard includes everything in Essentials, then expands what you can do and who you can do it with.
+
+With Standard, you get:
+
+- More accounts and users: Manage up to 10 social media accounts instead of five, and purchase as many user seats as your team needs. Essentials is limited to one user seat.
+- Content library: Reuse approved templates and images across your posts.
+- Customer care: Respond to messages from one unified inbox.
+- Social listening: Monitor your brand and competitors.
+
+If you are a solo creator or small business that mainly needs to plan, publish, and track your posts, Essentials covers it. If you want to manage conversations in one inbox, keep an eye on your brand and competitors, or add teammates, Standard is the better fit. You can upgrade anytime.
+
+What’s the difference between the Standard plan and the Professional plan?
+
+Standard gives you the core tools you need to manage social media, while Professional adds more automation, advanced reporting, and room to scale. Standard comes with all the core tools you need to manage your social presence in one place: up to 10 social media accounts, content planning and scheduling, a unified inbox, analytics and reporting, competitive benchmarking, and social listening. 
+
+Professional includes everything in Standard, then expands those capabilities with unlimited social profiles and more powerful automation, reporting, and insights.
+
+With Professional, you get:
+
+- Unlimited social media accounts: Connect and manage as many social media accounts as you need, compared with just 10 on Standard.
+- More publishing and workflow automation: Automatically shorten and track links, tag outbound messages, and automatically boost top-performing posts.
+- More powerful customer care: Automate message responses and DMs, use AI-powered smart replies, automatically tag and organize conversations, and build more complete customer contact profiles.
+- Deeper social listening: Search up to 30 days of conversations with Quick Search, compare up to five results at once, export listening results, and use AI-powered forecasting to anticipate trends up to 90 days ahead.
+- More advanced analytics and reporting: Build customizable reports, schedule and export reports, add notes, and benchmark your performance against up to 20 competitors, compared with five on Standard.
+
+So if you mainly need basic tools for creating, publishing, engaging, and measuring, Standard covers them. If you want to automate more of your work and get deeper insights and reporting, Professional gives you the extra horsepower.
+
+Note: Some features are only available with multiple user seats.
+
+What’s the difference between the Professional plan and the Advanced plan?
+
+Professional gives you a great foundation with advanced automation, reporting, and insights, while Advanced adds time-saving collaboration and workflow tools teams need to coordinate their work. Professional is designed to help you manage unlimited social media accounts and automate more of your day-to-day work. It includes features like automated inbox responses and DM workflows, customizable and scheduled reports, and social listening features like 30-day Quick Search, 90-day trend forecasting, and expanded competitive benchmarking. Advanced includes everything in Professional, plus more tools for team collaboration, approvals, customer care, and reporting, including:
+
+- Content approvals and collaboration: Set up approval workflows, leave internal comments, collaborate on content, and suspend scheduled posts when needed.
+- Customer care workflows: Assign messages to teammates, use skill-based routing to get conversations to the right person, collaborate with teammates in the inbox, send customer satisfaction surveys, and track team productivity.
+- Advanced reporting: Access more advanced report exports, add your own logo or imagery to reports, share reports within Hootsuite, and send reports to external email addresses.
+
+Professional is a strong fit if you want to automate more work and get deeper insights. Advanced is built for organizations that also need multiple people to collaborate, approve content, manage customer conversations, and track team performance.
+
+What’s the difference between the Advanced plan and the Enterprise plan?
+
+Advanced gives teams the collaboration, approval, customer care, and reporting tools they need to work together efficiently. Enterprise adds the governance, security, integrations, advanced listening, and expert support needed to manage social across a larger organization.
+
+Advanced includes tools for coordinated social media management, including approval workflows, internal collaboration, message assignments and skill-based routing, team productivity reporting, customer satisfaction surveys, and advanced reporting. Enterprise builds on those capabilities with greater control and customization across teams, departments, and business systems. 
+
+With Enterprise, you get:
+
+- Enterprise governance and security: Manage access with single sign-on (SSO) and custom compliance solutions and integrations.
+- Advanced social listening: Go beyond the listening included in self-serve plans with 13 months of historical data, advanced data sources, alerts, scheduled reports, brand review monitoring, and advanced listening powered by Lumen.
+- Deeper measurement: Access advanced social attribution, ROI reporting and analysis, and more sophisticated measurement capabilities for understanding social’s business impact.
+- Enterprise customer care: Support larger care operations with advanced inbox capabilities, team productivity reporting, Salesforce integration, and more tools for managing customer conversations at scale.
+- Employee advocacy: Access Parliament to help employees discover and share approved brand content across their own social networks.
+- Expert services and support: Get expert-led implementation and onboarding, solutions tailored to your organization, customized consulting and training, and ongoing customer support.
+
+Advanced is a strong fit for teams that need structured collaboration, approvals, and accountability. Enterprise is designed for organizations that need to govern and scale social across the business, with more advanced security, integrations, listening, measurement, and hands-on support.
+
+© 2026 Hootsuite Inc. All Rights Reserved.

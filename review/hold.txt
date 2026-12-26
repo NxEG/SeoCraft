@@ -13,3 +13,5 @@
 # had to revert it by hand and park the approved page (seooffer) on a side branch. One page
 # under review must never hold up the other pages.
 blog/surfer-pricing.html
+blog/buffer-vs-hootsuite-price.html
+blog/buffer-vs-hootsuite-price.html

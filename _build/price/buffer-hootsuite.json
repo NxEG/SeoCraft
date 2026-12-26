@@ -1,0 +1,54 @@
+{
+ "source": "_build/price/sources/buffer-pricing.txt",
+ "reviewed": "2026-12-26",
+ "figures": [
+  "Free forever",
+  "Connect up to 3 channels",
+  "10 scheduled posts per channel",
+  "$5 /month",
+  "1 channel · $60 billed yearly",
+  "$10 /month",
+  "1 channel · $120 billed yearly",
+  "Unlimited"
+ ],
+ "also": [
+  {
+   "source": "_build/price/sources/hootsuite-plans.txt",
+   "figures": [
+    "$ 69 per month",
+    "$ 99 per month",
+    "$ 399 per month",
+    "Custom",
+    "Manage up to 5 social media accounts",
+    "Manage up to 10 social media accounts"
+   ]
+  }
+ ],
+ "table": {
+  "article": "blog/buffer-vs-hootsuite-price.html",
+  "plans": [
+   "Essentials",
+   "Standard",
+   "Advanced"
+  ],
+  "cells": {
+   "Buffer|Essentials": [
+    "5 دولارات"
+   ],
+   "Buffer|Team": [
+    "10 دولارات"
+   ],
+   "Hootsuite|Essentials": [
+    "69 دولارًا",
+    "5 حسابات"
+   ],
+   "Hootsuite|Standard": [
+    "99 دولارًا",
+    "10 حسابات"
+   ],
+   "Hootsuite|Advanced": [
+    "399 دولارًا"
+   ]
+  }
+ }
+}

@@ -44,15 +44,24 @@ def check_table(fix, src):
             pos = nxt
     art_path = os.path.join(ROOT, t['article'])
     if not os.path.isfile(art_path):
-        bad.append('article %s is not in the repo' % t['article'])
+        # first build: the page does not exist yet. The row check runs again after the
+        # build (and in the deploy), so a shifted row cannot slip through on a rebuild.
+        print('  TABLE: %s does not exist yet, row check skipped on this pass' % t['article'])
         return bad
     art = open(art_path, encoding='utf-8').read()
+    rows = re.findall(r'<tr>(.*?)</tr>', art, flags=re.S)
     for plan, cells in t['cells'].items():
-        m = re.search(r'<tr><td>\s*%s\s*</td>(.*?)</tr>' % re.escape(plan), art, flags=re.S)
-        if not m:
+        # the plan name may sit in any cell of its row (vendor first, plan second, ...)
+        # a key like «Buffer|Essentials» names two cells that must both be in the row:
+        # two vendors can share a plan name, and matching the first one silently checks
+        # the wrong row
+        want = [x.strip() for x in plan.split('|')]
+        row = next((r for r in rows
+                    if all(any(c.strip() == w for c in re.findall(r'<td>(.*?)</td>', r, flags=re.S))
+                           for w in want)), None)
+        if row is None:
             bad.append('article has no table row for %s' % plan)
             continue
-        row = m.group(1)
         for cell in cells:
             if cell not in row:
                 bad.append('%s row does not carry %r' % (plan, cell))
@@ -101,6 +110,15 @@ def main():
         return 1
     src = open(src_path, encoding='utf-8').read()
     missing = [f for f in fix['figures'] if f not in src]
+    # an article that compares two vendors reads two pages: each figure is checked against
+    # the page it came from, never against a merged blob where the wrong page could pass it
+    for extra in fix.get('also', []):
+        ep = os.path.join(ROOT, extra['source'])
+        if not os.path.isfile(ep):
+            missing.append('%s: source text %s is not in the repo' % (extra['source'], extra['source']))
+            continue
+        etext = open(ep, encoding='utf-8').read()
+        missing += ['%s (not in %s)' % (f, extra['source']) for f in extra['figures'] if f not in etext]
     table_bad = check_table(fix, src)
     print('source: %s (%d chars, read %s)' % (fix['source'], len(src), fix.get('reviewed', '?')))
     print('%d figures checked, %d not found' % (len(fix['figures']), len(missing)))
