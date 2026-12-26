@@ -22,3 +22,11 @@
 2026-12-25 quota: 8 accepted, 0 pending (7 first pass + 1 retry); 1 skipped (payment-declined submitted 2026-12-24)
 2026-12-25 submitted https://nxeg.github.io/yes999-coupons/blog/noon-express-delivery/ result=ACCEPTED (last slot of the day)
 2026-12-25 quota: 9 of 9 used (8 earlier + 1 new article). Remaining for 2026-12-26 (in order): blog/delivery-estimate-before-ordering, en/blog/noon-express-delivery, en/blog/delivery-estimate-before-ordering, en/blog/offer-terms-minimum-order-max-discount, en/blog/namshi-order-tracking, en/blog/noon-collect-lockers, en/blog/noon-orders-delivery-returns-tips
+2026-12-26 submitted https://nxeg.github.io/yes999-coupons/blog/delivery-estimate-before-ordering/ result=ACCEPTED
+2026-12-26 submitted https://nxeg.github.io/yes999-coupons/en/blog/noon-express-delivery/ result=ACCEPTED
+2026-12-26 submitted https://nxeg.github.io/yes999-coupons/en/blog/delivery-estimate-before-ordering/ result=ACCEPTED
+2026-12-26 submitted https://nxeg.github.io/yes999-coupons/en/blog/offer-terms-minimum-order-max-discount/ result=ACCEPTED
+2026-12-26 submitted https://nxeg.github.io/yes999-coupons/en/blog/namshi-order-tracking/ result=ACCEPTED
+2026-12-26 submitted https://nxeg.github.io/yes999-coupons/en/blog/noon-collect-lockers/ result=ACCEPTED
+2026-12-26 submitted https://nxeg.github.io/yes999-coupons/en/blog/noon-orders-delivery-returns-tips/ result=ACCEPTED
+2026-12-26 quota: 7 of 9 used (the whole queue). Remaining 2 slots unused: the queue was empty after these seven.
