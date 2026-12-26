@@ -12,4 +12,3 @@
 # Why: on 24 Dec 2026 one rejected page (t-checkseo) blocked the whole site, and the writer
 # had to revert it by hand and park the approved page (seooffer) on a side branch. One page
 # under review must never hold up the other pages.
-blog/buffer-vs-hootsuite-price.html

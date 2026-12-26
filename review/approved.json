@@ -147,6 +147,16 @@
     "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-26T11:46:39+02:00",
     "reviewed_at": "2026-12-26T11:46:39+02:00",
     "includes_schema": true
+   },
+   {
+    "content_sha256": "49589e3562fe20e411d15e6896b3d8841d1cde72c0e1635193149f2948f99d59",
+    "blob_sha256": "4a61798128ddb08e8388385088d6a13ba274f1735989331d92b3964bbee54ef1",
+    "verdict": "pass",
+    "reviewer": "independent reviewer (via main): per-user wording in the body and in the meta description, 44 difference kept, head now inside the payload",
+    "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-26T11:56:47+02:00",
+    "reviewed_at": "2026-12-26T11:56:47+02:00",
+    "includes_schema": true,
+    "includes_head": true
    }
   ]
  }
