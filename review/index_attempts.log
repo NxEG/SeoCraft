@@ -30,3 +30,6 @@
 2026-12-26 submitted https://nxeg.github.io/yes999-coupons/en/blog/noon-collect-lockers/ result=ACCEPTED
 2026-12-26 submitted https://nxeg.github.io/yes999-coupons/en/blog/noon-orders-delivery-returns-tips/ result=ACCEPTED
 2026-12-26 quota: 7 of 9 used (the whole queue). Remaining 2 slots unused: the queue was empty after these seven.
+2026-12-26 submitted https://nxeg.github.io/qannas-books/book/ia-20240709-20240709-1930.html result=ACCEPTED (تم طلب الفهرسة) — first qannas-books URL; before this the whole day was yes999, so the sample was one property
+2026-12-26 submitted https://nxeg.github.io/qannas-books/book/loc-2018672662.html result=ACCEPTED (تم طلب الفهرسة) — second qannas-books URL, from the tail of the sitemap
+2026-12-26 quota: 9 of 9 used (7 yes999 in the morning + 2 qannas-books in the afternoon). Reading at 14:25: 1 of the 7 indexed (en/blog/noon-collect-lockers), 6 not indexed with «لم يتعرّف محرّك بحث Google على عنوان URL» and «الزحف الأخير: غير متوفرة».
