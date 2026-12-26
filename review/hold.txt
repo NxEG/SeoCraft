@@ -14,4 +14,3 @@
 # under review must never hold up the other pages.
 blog/surfer-pricing.html
 blog/buffer-vs-hootsuite-price.html
-blog/buffer-vs-hootsuite-price.html
