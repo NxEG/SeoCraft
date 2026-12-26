@@ -90,7 +90,9 @@ def main():
                 continue
             if r["conclusion"] in ("success", "skipped", None):
                 continue
-            later = [o for o in ok if o["created_at"] > r["created_at"]]
+            # only the same workflow can answer its own failure: a green pages build says
+            # nothing about a gate that is still red
+            later = [o for o in ok if o["created_at"] > r["created_at"] and o["name"] == r["name"]]
             line = "%s: %s %s at %s" % (full, r["name"], r["conclusion"], r["created_at"])
             if later:
                 print("answered: %s -> %s succeeded at %s"
