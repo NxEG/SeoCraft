@@ -83,7 +83,27 @@ def page_rel(loc):
     return rel
 
 
+def held_pages():
+    """Pages on review hold: the deploy serves their last approved version, so the working
+    tree's date is not the date a reader sees.
+
+    Why: on 26 Dec 2026 restoring a held page to its approved version changed what a reader
+    sees, check_dates refused the deploy over it, and the refused deploy left the unreviewed
+    page as the base for the next one. A held page is judged by the gate, not here.
+    """
+    path = os.path.join(ROOT, "review", "hold.txt")
+    out = set()
+    if not os.path.exists(path):
+        return out
+    for line in open(path, encoding="utf-8"):
+        line = line.split("#", 1)[0].strip()
+        if line:
+            out.add(line)
+    return out
+
+
 def main():
+    held = held_pages()
     sm = open(SITEMAP, encoding="utf-8").read()
     locs = re.findall(r"<loc>([^<]+)</loc>", sm)
     ok_log = logged()
@@ -92,6 +112,8 @@ def main():
         rel = page_rel(loc)
         path = os.path.join(ROOT, rel)
         if not os.path.isfile(path):
+            continue
+        if rel in held:
             continue
         html = open(path, encoding="utf-8", errors="replace").read()
         m = re.search(r'"dateModified"\s*:\s*"([0-9]{4}-[0-9]{2}-[0-9]{2})"', html)
