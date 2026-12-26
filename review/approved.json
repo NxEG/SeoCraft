@@ -110,6 +110,16 @@
     "includes_schema": true,
     "rekeyed_at": "2026-12-25",
     "rekeyed_note": "the reviewed text is unchanged; the hash now covers the structured data as well"
+   },
+   {
+    "content_sha256": "d5ded9e4c7dfe0aed3f7145d55434d0fa36d33406691bcb36f5ccd1790c16f20",
+    "blob_sha256": "753746f57b003fd27ed7c3b7b669b9ad927e21fbbe84aed6b1143f9a069fcf49",
+    "verdict": "pass",
+    "reviewer": "independent reviewer (via main): the seventh certificate row (EV Multi-Domain, 92.99 / 111.59, 3 domains) and a meta description that names the top price",
+    "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-26T12:13:25+02:00",
+    "reviewed_at": "2026-12-26T12:13:25+02:00",
+    "includes_schema": true,
+    "includes_head": true
    }
   ],
   "blog/surfer-pricing.html": [
