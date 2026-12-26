@@ -227,9 +227,29 @@ def normalized_scripts(html):
     return "\n".join(sorted(out))
 
 
+def head_payload(html):
+    """The document head: title, description, canonical, social cards.
+
+    Why it is in the payload: on 26 Dec 2026 the reviewer found that page_payload was
+    article_body + schema + scripts, and article_body cuts from <h1>, so <head> was outside
+    the hash. The meta description could say the opposite of the corrected body and the
+    hash would not move - and the meta description is the snippet a search engine shows.
+    The JSON-LD blocks are left out here because normalized_schema already covers them.
+    """
+    m = re.search(r"<head[^>]*>(.*?)</head>", html, re.S | re.I)
+    if not m:
+        return ""
+    head = m.group(1)
+    head = re.sub(r"<script[^>]*application/ld\+json[^>]*>.*?</script>", " ", head,
+                  flags=re.S | re.I)
+    head = re.sub(r"\s+", " ", head).strip()
+    return re.sub(r'"date(Modified|Published|Created)"\s*:\s*"[0-9-]{10}"', "", head)
+
+
 def page_payload(html):
-    """What the reviewer is approving: the article, the schema, and the scripts that write."""
-    return (article_body(html) + "\n---schema---\n" + normalized_schema(html)
+    """What the reviewer is approving: the article, the head, the schema, the scripts."""
+    return (article_body(html) + "\n---head---\n" + head_payload(html)
+            + "\n---schema---\n" + normalized_schema(html)
             + "\n---scripts---\n" + normalized_scripts(html))
 
 
@@ -302,6 +322,9 @@ def save_hold(paths, original_lines=None):
             body.append(line.strip())
     if not header:
         header = ["# Pages held from publishing, one repo-relative path per line."]
+    # one line per page: a page already in the file can also be appended by this run, and a
+    # duplicated line reads like two pages are held when only one is
+    paths = list(dict.fromkeys(paths))
     text = "\n".join(header) + "\n" + "".join(p + "\n" for p in paths)
     if os.path.exists(HOLD) and open(HOLD, encoding="utf-8").read() == text:
         return False
