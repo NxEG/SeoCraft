@@ -127,6 +127,18 @@
     "rekeyed_at": "2026-12-25",
     "rekeyed_note": "the reviewed text is unchanged; the hash now covers the structured data as well"
    }
+  ],
+  "blog/buffer-vs-hootsuite-price.html": [
+   {
+    "content_sha256": "b19bef2ad1067cce0817df797b4f45e524832449a56b720e149cadf8f1ca9331",
+    "blob_sha256": "6fbb598a378d56ffc0599e5beec6870c056359de5bea6ccf2dfe56461b90f684",
+    "verdict": "pass",
+    "reviewer": "main agent (chat approval, prices and arithmetic re-checked against both live pages)",
+    "evidence_message_id": "agent-01M8F1RX3EJ0819TPZWREVM0AK@2026-12-26T09:30:23+02:00",
+    "reviewed_at": "2026-12-26T09:30:23+02:00",
+    "includes_schema": true,
+    "note": "approved after adding Hootsuite Professional and recomputing both worked examples from the live pages"
+   }
   ]
  }
 }
