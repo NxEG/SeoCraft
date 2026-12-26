@@ -375,8 +375,11 @@ def main():
             continue
         payload = page_payload(raw_html)
         prev = _reference_blob(rel, base)
-        if prev is not None and page_payload(prev) == payload:
+        if prev is not None and page_payload(prev) == payload and rel not in held:
             continue                      # untouched in this run: not this gate's business
+        # a page already on hold is always judged, even when it did not change in this run:
+        # the approval that clears it can land in a later commit, and a hold this gate never
+        # looks at again is a hold nobody can clear
         seen += 1
         h = content_hash(payload)
         entry = next((e for e in manifest.get(rel, [])
