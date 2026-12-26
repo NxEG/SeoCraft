@@ -9,7 +9,8 @@
   "1 channel · $60 billed yearly",
   "$10 /month",
   "1 channel · $120 billed yearly",
-  "Unlimited"
+  "Unlimited",
+  "save 2 months"
  ],
  "also": [
   {
@@ -23,7 +24,9 @@
     "Manage up to 10 social media accounts",
     "$ 199 per month",
     "Professional",
-    "Manage unlimited social media accounts"
+    "Manage unlimited social media accounts",
+    "based on annual billing",
+    "Prices displayed in USD"
    ]
   }
  ],
