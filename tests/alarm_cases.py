@@ -23,12 +23,13 @@ spec = importlib.util.spec_from_file_location("ac", os.path.join(ROOT, "scripts"
 ac = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ac)
 
-NOW = "2026-12-25T12:00:00Z"
-
-
 def stamp(hours_ago):
+    # The script measures ages against the real clock, so the fixture has to be built
+    # from the real clock too. A fixed base date made this test pass only on the day it
+    # was written: two days later "pushed 1 hour ago" had aged past the 26-hour quiet
+    # window and case 2 flipped to quiet, failing the gate and blocking every deploy.
     import datetime
-    t = datetime.datetime(2026, 12, 25, 12, 0, 0, tzinfo=datetime.timezone.utc)
+    t = datetime.datetime.now(datetime.timezone.utc)
     return (t - datetime.timedelta(hours=hours_ago)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
