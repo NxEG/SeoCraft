@@ -71,3 +71,26 @@ ai 15, games 4, medicine 3, dollar 3, med 3.
 A related-items block of four sibling links per item page, where every page also appears in four
 other pages' blocks, clears all three: the floor becomes 4 by construction, and the median moves
 to the 6-8 range. Anything short of the floor is the same defect with better styling.
+
+## After the related-items block shipped — same method, 27 Dec 2026, 10:49
+
+Re-crawled the live site with the identical method (sitemap URLs, raw HTML, distinct source pages,
+homepage excluded). 164 pages.
+
+| measure | before | after |
+|---|---|---|
+| pages under 2 | 78 (47.6%) | **0** |
+| pages under 4 | 104 (63.4%) | **0** |
+| pages under 6 | 119 (72.6%) | **0** |
+| median | 3 | **6** |
+| minimum | 1 | **6** |
+
+Distribution now: 6 inlinks on 135 pages, 7 on 1, 8 on 1, 24 on 3, 162 on 23, 163 on 1.
+
+The success bar set before the work (0 under 4, median >= 6, no page hanging off the homepage
+alone) is met on all three counts, measured by distinct source pages rather than by href count.
+
+**One thing to watch:** 24 pages now carry about 162 inlinks each out of 164 pages — a link on
+nearly every page of the site. That is a site-wide link rather than a related link. It is not a
+defect, but it carries little weight and should be a deliberate choice, not a side effect of the
+block repeating a category link in every instance.
