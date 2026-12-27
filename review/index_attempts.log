@@ -33,3 +33,10 @@
 2026-12-26 submitted https://nxeg.github.io/qannas-books/book/ia-20240709-20240709-1930.html result=ACCEPTED (تم طلب الفهرسة) — first qannas-books URL; before this the whole day was yes999, so the sample was one property
 2026-12-26 submitted https://nxeg.github.io/qannas-books/book/loc-2018672662.html result=ACCEPTED (تم طلب الفهرسة) — second qannas-books URL, from the tail of the sitemap
 2026-12-26 quota: 9 of 9 used (7 yes999 in the morning + 2 qannas-books in the afternoon). Reading at 14:25: 1 of the 7 indexed (en/blog/noon-collect-lockers), 6 not indexed with «لم يتعرّف محرّك بحث Google على عنوان URL» and «الزحف الأخير: غير متوفرة».
+2026-12-27 submitted https://nxeg.github.io/yes999-coupons/blog/noon-credits-withdrawal/ result=ACCEPTED (زر «تم طلب الفهرسة» ظهر بعلامة صح؛ ضغطة مكرّرة بعدها رجّعت دايلوج «حدث خطأ»)
+2026-12-27 submitted https://nxeg.github.io/yes999-coupons/blog/noon-payment-methods/ result=ACCEPTED (اتأكدت إن البانل بيعرض نفس الرابط قبل الضغط)
+2026-12-27 attempted https://nxeg.github.io/yes999-coupons/blog/namshi-kids-clothing-prices/ result=UNCLEAR (اتضغط الطلب، مفيش تأكيد ومفيش دايلوج خطأ فى ٥٠ ثانية)
+2026-12-27 attempted https://nxeg.github.io/qannas-books/book/loc-2018672601.html result=QUOTA_EXCEEDED («تم تجاوز الحصة» بعد الاختبار المباشر — «يُرجى إعادة المحاولة غدًا»)
+2026-12-27 SKIPPED https://nxeg.github.io/yes999-coupons/blog/payment-declined-at-checkout/ (اتقدّم 2026-12-24) و https://nxeg.github.io/yes999-coupons/blog/order-cancelled-by-store/ (اتقدّم 2026-12-25) — مش هيتقدموا تانى
+2026-12-27 NOT SUBMITTED: yes999/blog/noon-small-appliance-prices · qannas-books/book/loc-2018672601.html (اتضغط واترفض بالحصة) · qannas-books/book/loc-2016404578.html · qannas-books/book/ia-mcgilllibrary-rbsc-isl-hadha-kitab-tafsir-foliobp1304q571897-52792.html · kanz-express/p/1005008248086576.html · qannas-aljadeed/item/mercedes-glb-egypt-launch/
+2026-12-27 quota: STOPPED at 09:24 Cairo — GSC قال «تم تجاوز الحصة … أعد المحاولة غدًا». عدد الطلبات المقبولة اليوم منى = 2 مؤكد (+2 محاولة غير مؤكدة). الحصة خلصت قبل ما أوصل ٩ ⇒ فيه استهلاك من مصدر تانى أو الضغطات المكرّرة بتتحسب. متبعتش تانى النهاردة.
