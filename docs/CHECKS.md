@@ -32,3 +32,22 @@ Two rules came out of it:
 
 `check_dates.py` skips pages on review hold: the deploy serves their last approved version, so
 the working tree's date is not the date a reader sees.
+
+## A live reading carries its own measurement
+
+27 Dec 2026. A sitemap read said `https://seocraft.net/sitemap.xml` served three URLs dated
+2024 and no blog at all. The file in the repo had 99 `<loc>`. The conclusion drawn from that
+was "the live sitemap is not the repo's file". It was wrong: the fetch returned a cached copy.
+Re-measured with headers, the live file was 200, 9308 bytes, 99 `<loc>`, `car-dealership-seo`
+present, zero 2024 dates, `x-proxy-cache: MISS`, `age: 0`.
+
+GitHub Pages sends `cache-control: max-age=600`, so a plain fetch can be ten minutes old. A
+number without the way it was measured is not a number.
+
+- Every "live" reading records the status code, the byte size, how many items were counted, and
+  `age` / `x-proxy-cache` from the response headers.
+- When a live reading disagrees with the repo, re-read with a cache-buster
+  (`?cb=<epoch>`) and `Cache-Control: no-cache` before reporting a difference. Only a reading
+  with `age: 0` or `MISS` is evidence of the current file.
+- The same applies to any other cache in front of the site. Say which reading is live and which
+  is cached, and never quote the cached one as the site's state.
