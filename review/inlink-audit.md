@@ -39,3 +39,35 @@ Every item page gets exactly one link from the homepage list and nothing else; 7
 related-items block and no archive or category page that links them.
 
 This is the difference that matters for crawling: on qannas, nearly half the site hangs off one list.
+
+## qannas-aljadeed: the distribution, and what "fixed" has to look like
+
+Counts below exclude the homepage, which links one list to everything and hides the real shape.
+
+| inlinks | pages |
+|---|---|
+| 1 | 78 |
+| 2 | 2 |
+| 3 | 24 |
+| 4 | 12 |
+| 5 | 3 |
+| 6 | 3 |
+| 7 | 3 |
+| 11 | 1 |
+
+Baseline, 27 Dec 2026, 164 pages: **median 3 · pages under 2 = 78 (47.6%) · under 4 = 104 (63.4%) ·
+under 6 = 119 (72.6%)**.
+
+The 78 named pages are in `review/qannas-inlink-gaps.csv` with the date and topic taken from each
+page's own path (18 of them carry no date in the path). By topic the largest groups are gold 17,
+ai 15, games 4, medicine 3, dollar 3, med 3.
+
+**Success criteria for the fix — set before the work starts, not after:**
+
+- **0 pages under 4 inlinks** (homepage excluded). This is the bar.
+- **median ≥ 6.**
+- no page whose only inbound link is the homepage.
+
+A related-items block of four sibling links per item page, where every page also appears in four
+other pages' blocks, clears all three: the floor becomes 4 by construction, and the median moves
+to the 6-8 range. Anything short of the floor is the same defect with better styling.
