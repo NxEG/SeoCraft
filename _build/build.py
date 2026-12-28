@@ -28,9 +28,11 @@ FOOT_COL1 = ('<div class="fc"><h2>خدماتنا</h2>'
  '<a href="https://seocraft.net/social-media-management"><svg aria-hidden="true" class="ic"><use href="#i-soc"></use></svg><span>إدارة وسائل التواصل الاجتماعي</span></a></div>')
 
 FOOT_COL2 = ('<div class="fc"><h2>عروضنا</h2>'
- '<a href="https://seocraft.net/seoplus"><svg aria-hidden="true" class="ic"><use href="#i-tag"></use></svg><span>عرض SEO شامل لموقعك</span></a>'
+ '<a href="https://seocraft.net/seoplus"><svg aria-hidden="true" class="ic"><use href="#i-tag"></use></svg><span>عرض SEO شامل لموقعك</span></a>
+ '<a href="https://seocraft.net/seooffer"><svg aria-hidden="true" class="ic"><use href="#i-tag"></use></svg><span>عرض سيو احترافي</span></a>''
  '<a href="https://seocraft.net/backlinks"><svg aria-hidden="true" class="ic"><use href="#i-link"></use></svg><span>عرض باك لينك شامل</span></a>'
- '<a href="https://seocraft.net/offer-checkseo"><svg aria-hidden="true" class="ic"><use href="#i-srv"></use></svg><span>فحص SEO شامل لموقعك</span></a>'
+ '<a href="https://seocraft.net/offer-checkseo"><svg aria-hidden="true" class="ic"><use href="#i-srv"></use></svg><span>فحص SEO شامل لموقعك</span></a>
+ '<a href="https://seocraft.net/t-checkseo"><svg aria-hidden="true" class="ic"><use href="#i-srv"></use></svg><span>عرض فحص سيو شامل</span></a>''
  '<a href="https://seocraft.net/offer-study"><svg aria-hidden="true" class="ic"><use href="#i-doc"></use></svg><span>حقيبة دراسات جدوى</span></a>'
  '<a href="https://seocraft.net/offer-news"><svg aria-hidden="true" class="ic"><use href="#i-news"></use></svg><span>نشر الأخبار على موقع أخبار سعودي</span></a>'
  '<a href="https://seocraft.net/offer-retweet"><svg aria-hidden="true" class="ic"><use href="#i-star"></use></svg><span>ريتويت حسابات مليونية</span></a></div>')
