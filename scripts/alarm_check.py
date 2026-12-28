@@ -76,9 +76,15 @@ def check_paths(bad, now_local):
             continue
         age = (now_local.date() - datetime.date.fromisoformat(newest)).days
         line = "%-16s newest %s (%dd ago) %d row(s)" % (p["name"], newest, age, rows)
-        if age > 0 and now_local.hour >= p["due_hour"]:
-            bad.append("%s: no row dated today by %02d:00 (newest %s, %dd ago)"
-                       % (p["name"], p["due_hour"], newest, age))
+        # Two days behind is late whatever the clock says. Without that half the rule, a path
+        # that missed a whole day went quiet again at midnight and stayed quiet until the next
+        # due hour - 22 hours of silence over a record that was already a day stale.
+        late = age >= 2 or (age == 1 and now_local.hour >= p["due_hour"])
+        if late:
+            bad.append("%s: no row dated today%s (newest %s, %dd ago)"
+                       % (p["name"],
+                          " by %02d:00" % p["due_hour"] if age == 1 else "",
+                          newest, age))
         else:
             print(line)
 
