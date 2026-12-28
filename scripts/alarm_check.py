@@ -15,6 +15,7 @@ import argparse
 import datetime
 import json
 import os
+import subprocess
 import sys
 import urllib.request
 
@@ -22,8 +23,71 @@ import urllib.request
 # is the 2024 repo that still holds the custom-domain claim on asafractions.com and has not
 # been pushed to since 10 Nov 2024 - watching it reported a stale site that was in fact
 # publishing every day from the other repo.
+# The daily paths do not run in a workflow: prices, the backlink log and the rest are driven
+# from inside the agents, so a repo whose pages are green can still have a path that stopped
+# weeks ago and nothing on GitHub would say so. These two are the ones with a record file that
+# can be read and dated; the others have no such record and are not guessed at here.
+# Read through a local clone, never the contents API: that API shares one hourly quota with
+# every other agent, and reading six files a day from it took the quota to zero on 28 Dec 2026.
+DAILY_PATHS = [
+    {"name": "price refresh", "repo": "NxEG/yes999-coupons",
+     "file": "data/price-reads.json", "list": "reads", "field": "date", "due_hour": 22},
+    {"name": "backlink log", "repo": "NxEG/qatretasal-backlinks",
+     "file": "data.json", "list": "entries", "field": "date", "due_hour": 22},
+]
+CLONES = os.path.expanduser("~/.cache/alarm-clones")
+
+
+def clone_dir(full, token):
+    """A shallow clone per repo, refreshed with git pull. Returns its path or raises."""
+    dest = os.path.join(CLONES, full.replace("/", "__"))
+    url = "https://x-access-token:%s@github.com/%s.git" % (token, full)
+    if not os.path.isdir(os.path.join(dest, ".git")):
+        os.makedirs(CLONES, exist_ok=True)
+        subprocess.run(["git", "clone", "--depth", "1", "-q", url, dest], check=True,
+                       capture_output=True, timeout=180)
+    else:
+        subprocess.run(["git", "-C", dest, "pull", "--ff-only", "-q"], check=True,
+                       capture_output=True, timeout=180,
+                       env=dict(os.environ, GIT_TERMINAL_PROMPT="0"))
+    return dest
+
+
+def newest_date(path, list_key, field):
+    doc = json.load(open(path, encoding="utf-8"))
+    rows = doc[list_key] if isinstance(doc, dict) else doc
+    dates = [r.get(field) for r in rows if isinstance(r, dict) and r.get(field)]
+    if not dates:
+        return None, 0
+    return max(dates), len(dates)
+
+
+def check_paths(bad, now_local):
+    """A path that has not written a row dated today by its due hour is an alarm."""
+    for p in DAILY_PATHS:
+        try:
+            d = clone_dir(p["repo"], TOKEN)
+            newest, rows = newest_date(os.path.join(d, p["file"]), p["list"], p["field"])
+        except Exception as e:
+            bad.append("%s: record not readable (%s)" % (p["name"], str(e)[:60]))
+            continue
+        if newest is None:
+            bad.append("%s: record holds 0 dated row(s), so nothing says it ran" % p["name"])
+            continue
+        age = (now_local.date() - datetime.date.fromisoformat(newest)).days
+        line = "%-16s newest %s (%dd ago) %d row(s)" % (p["name"], newest, age, rows)
+        if age > 0 and now_local.hour >= p["due_hour"]:
+            bad.append("%s: no row dated today by %02d:00 (newest %s, %dd ago)"
+                       % (p["name"], p["due_hour"], newest, age))
+        else:
+            print(line)
+
+
 WATCH = ["NxEG/Prayer-times", "NxEG/SeoCraft", "NxEG/yes999-coupons",
          "NxEG/qannas-aljadeed", "NxEG/asafractions", "NxEG/nxeg.github.io"]
+
+
+TOKEN = ""
 
 
 def api(url, token):
@@ -42,6 +106,7 @@ def hours_since(ts, now):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--hours", type=float, default=26)
+    ap.add_argument("--now", help="local 'YYYY-MM-DDTHH:MM' for a replay of the path check")
     ap.add_argument("--watch", action="append", default=None,
                     help="owner/repo to watch instead of the built-in list (repeatable)")
     a = ap.parse_args()
@@ -52,6 +117,8 @@ def main():
     if not token:
         print("no token: set GITHUB_TOKEN")
         return 2
+    global TOKEN
+    TOKEN = token
     now = datetime.datetime.now(datetime.timezone.utc)
     bad = []
     watch = a.watch or WATCH
@@ -99,6 +166,7 @@ def main():
                       % (line, later[0]["name"], later[0]["created_at"]))
             else:
                 bad.append(line)
+    check_paths(bad, datetime.datetime.fromisoformat(a.now) if a.now else datetime.datetime.now())
     try:
         repos = [r["full_name"] for r in api(
             "https://api.github.com/user/repos?per_page=100&affiliation=owner", token)]
