@@ -46,7 +46,10 @@ def run(success_hours_ago, pushed_hours_ago):
         return []
     ac.api = fake_api
     argv = sys.argv
-    sys.argv = ["alarm_check.py", "--watch", "NxEG/fake"]
+    # --no-paths: these three cases are about repos. The daily-path check reads real
+    # repositories and has its own cases below; leaving it in here made case 3 fail for a
+    # reason that had nothing to do with what it asserts.
+    sys.argv = ["alarm_check.py", "--watch", "NxEG/fake", "--no-paths"]
     buf = io.StringIO()
     try:
         with redirect_stdout(buf):
@@ -74,5 +77,43 @@ if rc != 0 or "quiet" not in out or "ALARM" in out:
     print("FAIL case 3: nothing pushed is quiet, not an alarm"); print(out); ok = False
 else:
     print("case 3 ok: nothing pushed for 40h -> quiet, exit 0")
+
+def run_paths(newest, now, due_hour=22):
+    """The path check against a fixture record instead of a real clone."""
+    import datetime
+    import json
+    import tempfile
+    d = tempfile.mkdtemp()
+    os.makedirs(os.path.join(d, "data"))
+    json.dump({"reads": [{"date": newest}]}, open(os.path.join(d, "data", "price-reads.json"), "w"))
+    saved_clone, saved_paths = ac.clone_dir, ac.DAILY_PATHS
+    ac.clone_dir = lambda full, token: d
+    ac.DAILY_PATHS = [{"name": "price refresh", "repo": "NxEG/fake",
+                       "file": "data/price-reads.json", "list": "reads",
+                       "field": "date", "due_hour": due_hour}]
+    bad = []
+    try:
+        ac.check_paths(bad, now)
+    finally:
+        ac.clone_dir, ac.DAILY_PATHS = saved_clone, saved_paths
+    return bad
+
+
+import datetime as _dt
+cases = [
+    ("record dated today -> quiet", _dt.datetime(2026, 12, 29, 12, 0), "2026-12-29", 0),
+    ("one day behind, before the due hour -> quiet", _dt.datetime(2026, 12, 29, 21, 0), "2026-12-28", 0),
+    ("one day behind, after the due hour -> ALARM", _dt.datetime(2026, 12, 29, 22, 30), "2026-12-28", 1),
+    ("two days behind at 00:42 -> ALARM", _dt.datetime(2026, 12, 29, 0, 42), "2026-12-27", 1),
+]
+for name, now, newest, want in cases:
+    bad = run_paths(newest, now)
+    if len(bad) != want:
+        print("FAIL path case: %s (wanted %d alarm(s), got %d)" % (name, want, len(bad)))
+        for b in bad:
+            print("   ", b)
+        ok = False
+    else:
+        print("path case ok: %s" % name)
 
 sys.exit(0 if ok else 1)

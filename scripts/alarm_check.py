@@ -113,6 +113,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--hours", type=float, default=26)
     ap.add_argument("--now", help="local 'YYYY-MM-DDTHH:MM' for a replay of the path check")
+    ap.add_argument("--no-paths", action="store_true",
+                    help="skip the daily-path check (the repo cases in tests/alarm_cases.py "
+                         "assert about repos only)")
     ap.add_argument("--watch", action="append", default=None,
                     help="owner/repo to watch instead of the built-in list (repeatable)")
     a = ap.parse_args()
@@ -172,7 +175,8 @@ def main():
                       % (line, later[0]["name"], later[0]["created_at"]))
             else:
                 bad.append(line)
-    check_paths(bad, datetime.datetime.fromisoformat(a.now) if a.now else datetime.datetime.now())
+    if not a.no_paths:
+        check_paths(bad, datetime.datetime.fromisoformat(a.now) if a.now else datetime.datetime.now())
     try:
         repos = [r["full_name"] for r in api(
             "https://api.github.com/user/repos?per_page=100&affiliation=owner", token)]
