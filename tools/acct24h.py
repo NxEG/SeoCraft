@@ -42,11 +42,20 @@ def main():
     now = dt.datetime.fromisoformat(a.at) if a.at else dt.datetime.now().replace(second=0, microsecond=0)
     start = now - dt.timedelta(hours=24)
 
-    inside, undated, all_counted = [], [], 0
+    inside, undated, all_counted, unparsed = [], [], 0, []
     with open(a.log, encoding='utf-8') as f:
         for raw in f:
             m = LINE.match(raw)
-            if not m or m.group(4) not in COUNTED:
+            if not m:
+                # A line that says a submission happened but does not parse is the worst kind:
+                # the counter reads zero and the window looks clean. On 29 Dec 2026 four
+                # submissions were written as "2026-12-29 19:54 EET submitted ..." and the guard
+                # counted none of them. Anything that mentions a submission and does not parse is
+                # counted as undated - inside the window - and named.
+                if re.search(r'\bsubmitted\b', raw) and not re.search(r'result=(?:QUOTA_EXCEEDED|ALREADY_REQUESTED|SKIPPED|NOT SUBMITTED)', raw):
+                    unparsed.append(raw.strip()[:120])
+                continue
+            if m.group(4) not in COUNTED:
                 continue
             all_counted += 1
             day, hhmm = m.group(1), m.group(2)
@@ -63,6 +72,13 @@ def main():
             if when >= start:
                 inside.append((day, hhmm, url, m.group(4)))
 
+    # Count the lines that would not parse before printing anything: a submission the log
+    # records in a shape this parser does not know is a click the window must still hold.
+    for u in unparsed:
+        d = re.match(r'^(\d{4}-\d{2}-\d{2})', u)
+        if d and dt.date.fromisoformat(d.group(1)) >= start.date():
+            inside.append(('?', '--:--', u, 'UNPARSED'))
+
     print(f'window: {start:%Y-%m-%d %H:%M} .. {now:%Y-%m-%d %H:%M} (24h)')
     print(f'inside: {len(inside)}  (stop at {STOP_AT})')
     for day, hhmm, url, res in sorted(inside):
@@ -70,6 +86,10 @@ def main():
     if undated:
         print(f'lines with no time on them, counted as inside: {len(undated)}')
     print(f'counted lines in the whole log: {all_counted}')
+    if unparsed:
+        print(f'UNPARSED submission line(s): {len(unparsed)} - counted as inside the window:')
+        for u in unparsed:
+            print('  ' + u)
     print('verdict: ' + ('STOP - do not press; the window must free up first'
                          if len(inside) >= STOP_AT else 'OK - a press fits'))
     return 1 if len(inside) >= STOP_AT else 0
