@@ -29,3 +29,12 @@ from the build rather than from a record is a claim, not a measurement.
 Two guards answering the same question produce one red and one green on the same page, and the
 work stops while people argue with the colour. When a rule already has a guard, the second one
 is a duplicate to remove, not a second opinion.
+
+## A credential never appears in output
+
+A remote URL, a token, or a password is never printed in a report, a log, a commit message, or a
+tool call whose output another agent reads. When a credential turns up somewhere it should not
+be, name the file and the kind of secret, never the value: "the remote URL in `.git/config`
+carries a GitHub token" is enough for anyone to act on, and printing the value turns a contained
+problem into a burned one. Secrets live outside the repository tree, in a file the owner keeps
+at mode 600, and reach git through a credential helper rather than through a URL.
