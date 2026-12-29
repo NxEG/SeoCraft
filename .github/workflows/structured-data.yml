@@ -28,6 +28,11 @@ jobs:
         run: python3 tests/guard_cases.py
       - name: check every page
         run: python3 scripts/check_structured_data.py --root "$SITE_ROOT"
+      # Bidi isolation belongs in visible text. Inside a JSON-LD block it is a syntax error
+      # that takes the whole schema down; inside a meta description it is printed in the
+      # search result. On 29 Dec 2026 a search-and-replace put it in both.
+      - name: bidi isolation (visible text only)
+        run: python3 scripts/check_bidi_isolation.py --root "$SITE_ROOT"
       # A price the markup declares must be the price the visitor reads, and the two
       # must not drift apart in one direction only. On 22 Dec 2026 a structured-data
       # commit moved twelve pages' lastmod without changing a visible word; this is the
