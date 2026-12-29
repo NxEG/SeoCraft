@@ -19,33 +19,57 @@ HEADER = ('<header class="top"><div class="w hd"><a class="logo" href="/"><img a
            % (' aria-current="page"' if False else '', h, ic, t) for h, t, ic in NAV)
  + '</nav></div></header>')
 
-FOOT_COL1 = ('<div class="fc"><h2>خدماتنا</h2>'
- '<a href="https://seocraft.net/seo-services"><svg aria-hidden="true" class="ic"><use href="#i-srv"></use></svg><span>خدمات SEO وتحسين محركات البحث</span></a>'
- '<a href="https://seocraft.net/digital-marketing"><svg aria-hidden="true" class="ic"><use href="#i-mk"></use></svg><span>التسويق الإلكتروني</span></a>'
- '<a href="https://seocraft.net/web-development"><svg aria-hidden="true" class="ic"><use href="#i-web"></use></svg><span>تصميم وتطوير المواقع</span></a>'
- '<a href="https://seocraft.net/app-development"><svg aria-hidden="true" class="ic"><use href="#i-app"></use></svg><span>تطوير التطبيقات</span></a>'
- '<a href="https://seocraft.net/marketing-consulting"><svg aria-hidden="true" class="ic"><use href="#i-con"></use></svg><span>استشارات تسويقية</span></a>'
- '<a href="https://seocraft.net/social-media-management"><svg aria-hidden="true" class="ic"><use href="#i-soc"></use></svg><span>إدارة وسائل التواصل الاجتماعي</span></a></div>')
+# The footer is data, not a string. On 28 Dec 2026 the three footer columns were three long
+# string literals, and two edits in a row broke them by landing inside the quotes - one left
+# build.py unparseable and every page unbuilt. Adding an offer is now one entry in FOOT_COLS.
+FOOT_COLS = [
+    {"h": 'خدماتنا', "items": [
+        {"href": 'https://seocraft.net/seo-services', "icon": 'i-srv', "label": 'خدمات SEO وتحسين محركات البحث'},
+        {"href": 'https://seocraft.net/digital-marketing', "icon": 'i-mk', "label": 'التسويق الإلكتروني'},
+        {"href": 'https://seocraft.net/web-development', "icon": 'i-web', "label": 'تصميم وتطوير المواقع'},
+        {"href": 'https://seocraft.net/app-development', "icon": 'i-app', "label": 'تطوير التطبيقات'},
+        {"href": 'https://seocraft.net/marketing-consulting', "icon": 'i-con', "label": 'استشارات تسويقية'},
+        {"href": 'https://seocraft.net/social-media-management', "icon": 'i-soc', "label": 'إدارة وسائل التواصل الاجتماعي'},
+    ]},
+    {"h": 'عروضنا', "items": [
+        {"href": 'https://seocraft.net/seoplus', "icon": 'i-tag', "label": 'عرض SEO شامل لموقعك'},
+        {"href": 'https://seocraft.net/backlinks', "icon": 'i-link', "label": 'عرض باك لينك شامل'},
+        {"href": 'https://seocraft.net/offer-checkseo', "icon": 'i-srv', "label": 'فحص SEO شامل لموقعك'},
+        {"href": 'https://seocraft.net/offer-study', "icon": 'i-doc', "label": 'حقيبة دراسات جدوى'},
+        {"href": 'https://seocraft.net/offer-news', "icon": 'i-news', "label": 'نشر الأخبار على موقع أخبار سعودي'},
+        {"href": 'https://seocraft.net/offer-retweet', "icon": 'i-star', "label": 'ريتويت حسابات مليونية'},
+        {"href": 'https://seocraft.net/offer-cv', "icon": 'i-doc', "label": 'سيرة ذاتية إنفوجرافيك'},
+        {"href": 'https://seocraft.net/offer-ecomerce', "icon": 'i-tag', "label": 'داتا المتاجر الإلكترونية'},
+        {"href": 'https://seocraft.net/offer-factory', "icon": 'i-mk', "label": 'قائمة المصانع السعودية'},
+    ]},
+    {"h": 'معلومات', "items": [
+        {"href": 'https://seocraft.net/about', "icon": 'i-doc', "label": 'من نحن'},
+        {"href": 'https://seocraft.net/blog', "icon": 'i-news', "label": 'المدونة'},
+        {"href": 'https://seocraft.net/faq', "icon": 'i-con', "label": 'الأسئلة الشائعة'},
+        {"href": 'https://seocraft.net/case-studies', "icon": 'i-star', "label": 'دراسات الحالة'},
+        {"href": 'https://seocraft.net/packages', "icon": 'i-tag', "label": 'الباقات والأسعار'},
+        {"href": 'https://seocraft.net/contact', "icon": 'i-ph', "label": 'اتصل بنا'},
+        {"href": 'https://seocraft.net/author', "icon": None, "label": 'الكاتب'},
+        {"href": 'https://seocraft.net/privacy-policy', "icon": 'i-shield', "label": 'سياسة الخصوصية'},
+        {"href": 'https://seocraft.net/terms-of-use', "icon": 'i-doc', "label": 'شروط الاستخدام'},
+    ]},
+]
 
-FOOT_COL2 = ('<div class="fc"><h2>عروضنا</h2>'
- '<a href="https://seocraft.net/seoplus"><svg aria-hidden="true" class="ic"><use href="#i-tag"></use></svg><span>عرض SEO شامل لموقعك</span></a>'
- '<a href="https://seocraft.net/seooffer"><svg aria-hidden="true" class="ic"><use href="#i-tag"></use></svg><span>عرض سيو احترافي</span></a>'
- '<a href="https://seocraft.net/backlinks"><svg aria-hidden="true" class="ic"><use href="#i-link"></use></svg><span>عرض باك لينك شامل</span></a>'
- '<a href="https://seocraft.net/offer-checkseo"><svg aria-hidden="true" class="ic"><use href="#i-srv"></use></svg><span>فحص SEO شامل لموقعك</span></a>'
- '<a href="https://seocraft.net/t-checkseo"><svg aria-hidden="true" class="ic"><use href="#i-srv"></use></svg><span>عرض فحص سيو شامل</span></a>'
- '<a href="https://seocraft.net/offer-study"><svg aria-hidden="true" class="ic"><use href="#i-doc"></use></svg><span>حقيبة دراسات جدوى</span></a>'
- '<a href="https://seocraft.net/offer-news"><svg aria-hidden="true" class="ic"><use href="#i-news"></use></svg><span>نشر الأخبار على موقع أخبار سعودي</span></a>'
- '<a href="https://seocraft.net/offer-retweet"><svg aria-hidden="true" class="ic"><use href="#i-star"></use></svg><span>ريتويت حسابات مليونية</span></a></div>')
 
-FOOT_COL3 = ('<div class="fc"><h2>معلومات</h2>'
- '<a href="https://seocraft.net/about"><svg aria-hidden="true" class="ic"><use href="#i-doc"></use></svg><span>من نحن</span></a>'
- '<a href="https://seocraft.net/blog"><svg aria-hidden="true" class="ic"><use href="#i-news"></use></svg><span>المدونة</span></a>'
- '<a href="https://seocraft.net/faq"><svg aria-hidden="true" class="ic"><use href="#i-con"></use></svg><span>الأسئلة الشائعة</span></a>'
- '<a href="https://seocraft.net/case-studies"><svg aria-hidden="true" class="ic"><use href="#i-star"></use></svg><span>دراسات الحالة</span></a>'
- '<a href="https://seocraft.net/packages"><svg aria-hidden="true" class="ic"><use href="#i-tag"></use></svg><span>الباقات والأسعار</span></a><a href="https://seocraft.net/contact"><svg aria-hidden="true" class="ic"><use href="#i-ph"></use></svg><span>اتصل بنا</span></a>'
- '<a href="https://seocraft.net/privacy-policy"><svg aria-hidden="true" class="ic"><use href="#i-shield"></use></svg><span>سياسة الخصوصية</span></a>'
- '<a href="https://seocraft.net/terms-of-use"><svg aria-hidden="true" class="ic"><use href="#i-doc"></use></svg><span>شروط الاستخدام</span></a></div>')
+def foot_col(col):
+    """One footer column, rendered exactly as the site already has it."""
+    out = ['<div class="fc"><h2>' + col["h"] + '</h2>']
+    for it in col["items"]:
+        if it["icon"]:
+            out.append('<a href="' + it["href"] + '"><svg aria-hidden="true" class="ic"><use href="#'
+                       + it["icon"] + '"></use></svg><span>' + it["label"] + '</span></a>')
+        else:
+            out.append('<a href="' + it["href"] + '">' + it["label"] + '</a>')
+    out.append('</div>')
+    return ''.join(out)
 
+
+FOOT_COL1, FOOT_COL2, FOOT_COL3 = [foot_col(c) for c in FOOT_COLS]
 FOOTER = ('<footer><div class="w"><div class="fg"><div class="fb"><a class="foot-brand" href="/">'
  '<img alt="" height="48" loading="lazy" src="/assets/seocraft-mark.svg" width="48"/><span>سيو كرافت</span></a>'
  '<p>وكالة SEO وتسويق إلكتروني، بخبرة أكثر من 10 سنوات.</p>'
