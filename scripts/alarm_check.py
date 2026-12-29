@@ -53,6 +53,33 @@ def clone_dir(full, token):
     return dest
 
 
+def daylog_note(path):
+    """What the record itself says about today, if it says anything.
+
+    A daily path can be paused for a real reason - a link-building target stopped for looking
+    like spam, a rewrite waiting for the user's approval on the words - and on 29 Dec 2026 the
+    backlink log had no row for exactly that reason. "No row today" is still the right alarm;
+    "the path is dead" is a claim the record may contradict. So the alarm carries the record's
+    own note, and without one it says what to check rather than what it concluded.
+    """
+    try:
+        doc = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return None
+    if not isinstance(doc, dict):
+        return None
+    log = doc.get("daylog")
+    entries = log if isinstance(log, list) else ([log] if isinstance(log, dict) else [])
+    for e in reversed(entries):
+        if isinstance(e, dict):
+            text = " ".join(str(e.get(k, "")) for k in ("date", "status", "reason", "note"))
+            if text.strip():
+                return text.strip()[:200]
+        elif str(e).strip():
+            return str(e).strip()[:200]
+    return None
+
+
 def newest_date(path, list_key, field):
     doc = json.load(open(path, encoding="utf-8"))
     rows = doc[list_key] if isinstance(doc, dict) else doc
@@ -81,10 +108,18 @@ def check_paths(bad, now_local):
         # due hour - 22 hours of silence over a record that was already a day stale.
         late = age >= 2 or (age == 1 and now_local.hour >= p["due_hour"])
         if late:
-            bad.append("%s: no row dated today%s (newest %s, %dd ago)"
-                       % (p["name"],
-                          " by %02d:00" % p["due_hour"] if age == 1 else "",
-                          newest, age))
+            note = daylog_note(os.path.join(d, p["file"]))
+            if note:
+                bad.append("%s: no row dated today%s (newest %s, %dd ago) - the record says: %s"
+                           % (p["name"],
+                              " by %02d:00" % p["due_hour"] if age == 1 else "",
+                              newest, age, note))
+            else:
+                bad.append("%s: no row dated today%s (newest %s, %dd ago) - check whether this "
+                           "path is paused awaiting approval before calling it dead"
+                           % (p["name"],
+                              " by %02d:00" % p["due_hour"] if age == 1 else "",
+                              newest, age))
         else:
             print(line)
 
