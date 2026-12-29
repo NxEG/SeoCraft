@@ -74,12 +74,23 @@ def main():
             print("a crashed build is a failure, not a match")
             return 2
         bad = 0
+        absent = []
         for f in sorted(orig):
             p = os.path.join(tmp, f)
-            new = open(p, encoding="utf-8", errors="replace").read() if os.path.exists(p) else ""
+            if not os.path.exists(p):
+                # A page the build never wrote is not a page that differs. Reporting the two
+                # as one number is how a broken build reads like a content drift.
+                absent.append(f)
+                continue
+            new = open(p, encoding="utf-8", errors="replace").read()
             if new != orig[f]:
                 bad += 1
                 print("%s: %s" % (f, "; ".join(reasons(orig[f], new))))
+        for f in absent:
+            print("%s: NOT PRODUCED - the build wrote no such file" % f)
+        if absent:
+            print("build wrote %d of %d page(s); %d never produced"
+                  % (len(orig) - len(absent), len(orig), len(absent)))
         print("build reproduces: %d of %d page(s) differ from the committed file" % (bad, len(orig)))
         return 1 if bad else 0
     finally:
