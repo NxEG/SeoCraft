@@ -3,6 +3,7 @@
 import sys, os, re, glob, importlib
 sys.path.insert(0, '/downloads/sc_tree/_build')
 from build import *
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 SVC_LABEL = {
  'seo-services': 'خدمات SEO',
@@ -146,10 +147,23 @@ def index_page(arts):
     schemas = [ORG, breadcrumb_schema([('الرئيسية', '/'), ('المدونة', None)], url),
                {"@context": "https://schema.org", "@type": "Blog", "@id": url + '#blog',
                 "url": url, "name": "مدونة سيو كرافت", "inLanguage": "ar",
+                "dateModified": max(a.get('date', '2026-12-01') for a in arts),
                 "publisher": {"@id": BASE + "/#org"}}]
     page('blog.html', 'المدونة: مقالات في SEO والتسويق الإلكتروني | سيو كرافت',
          'مقالات تفصيلية عن تحسين محركات البحث والتسويق الإلكتروني وبناء المواقع، موجهة لصاحب العمل في السعودية: التكلفة، والخطة، والقياس، والأخطاء الشائعة.',
          url, schemas, main, '/blog')
+    # The index states a post count and carries a card per article; a script on the page
+    # compares the two and says so in the console when they drift (sync_post_count.py fixes it).
+    DRIFT = ('<script>(function(){var cards=document.querySelectorAll("main ul.svc.pics > li").length;'
+             'var el=document.getElementById("postCount");if(!el||!cards)return;'
+             'var shown=parseInt(el.textContent,10);if(shown!==cards){console.warn("[blog] article count drift: '
+             'the page says "+shown+", it carries "+cards+" cards. Fix with: python3 scripts/sync_post_count.py");'
+             'el.textContent=cards;}})();</script>')
+    _p = os.path.join(ROOT, 'blog.html')
+    _s = open(_p, encoding='utf-8').read()
+    if 'article count drift' not in _s:
+        _s = _s.replace('</body>', DRIFT + '</body>', 1)
+        open(_p, 'w', encoding='utf-8').write(_s)
 
 
 if __name__ == '__main__':

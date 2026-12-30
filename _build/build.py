@@ -88,7 +88,7 @@ ORG = {"@context":"https://schema.org","@type":"Organization","@id":BASE+"/#org"
        "alternateName":"سيو كرافت","url":BASE+"/","logo":BASE+"/android-chrome-512x512.png"}
 
 def j(o):
-    return json.dumps(o, ensure_ascii=False, separators=(',',':'))
+    return json.dumps(o, ensure_ascii=False)
 
 def crumbs(items):
     """items: list of (name, url|None). Last is current."""
