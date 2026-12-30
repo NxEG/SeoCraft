@@ -28,8 +28,33 @@ import re
 import sys
 
 STOP_AT = 10
-LINE = re.compile(r'^(\d{4}-\d{2}-\d{2})(?:\s+t<=?(\d{2}:\d{2}))?\s+(?:submitted|attempted)\s+(\S+)\s+result=(\w+)')
+# `t<=HH:MM` is a bound and `t=HH:MM` is an observed clock reading. The first version of this
+# pattern was `t<=?`, which is "t<" with an optional "=" - it matched the bound and never matched
+# the observed form, so every canonical line in the ledger was invisible: on 30 Dec 2026 the log
+# held eleven presses and this guard read six of them.
+LINE = re.compile(r'^(\d{4}-\d{2}-\d{2})(?:\s+t=(\d{2}:\d{2})|\s+t<=(\d{2}:\d{2}))?'
+                  r'\s+(?:submitted|attempted)\s+(\S+)\s+result=(\w+)')
 COUNTED = {'ACCEPTED', 'UNCLEAR'}
+
+
+def add(url, result, at, note, log):
+    """Append one press to the one ledger, in the one shape this file reads.
+
+    Two ledgers is worse than none: on 30 Dec 2026 another agent pressed seven times between
+    12:28 and 12:38 and the shared log had no row for any of them, so this guard reported six
+    presses inside a window that actually held eleven. Whoever presses writes the row, in this
+    shape, and this command is here so that writing it is one line rather than a format to
+    remember.
+    """
+    when = dt.datetime.fromisoformat(at) if at else dt.datetime.now()
+    line = "%s t=%s submitted %s result=%s" % (when.date().isoformat(), when.strftime("%H:%M"),
+                                               url, result)
+    if note:
+        line += "  " + note
+    with open(log, "a", encoding="utf-8") as f:
+        f.write(line + "\n")
+    print("logged: " + line)
+    return 0
 
 
 def main():
@@ -37,7 +62,13 @@ def main():
     ap.add_argument('--at', default=None, help="window end, local time 'YYYY-MM-DDTHH:MM'")
     ap.add_argument('--log', default=os.path.join(os.path.dirname(os.path.dirname(
         os.path.abspath(__file__))), 'review', 'index_attempts.log'))
+    ap.add_argument('--add', metavar='URL', help='append one press to the ledger and exit')
+    ap.add_argument('--result', default='ACCEPTED')
+    ap.add_argument('--time', help="the press time, 'YYYY-MM-DDTHH:MM'")
+    ap.add_argument('--note', default='')
     a = ap.parse_args()
+    if a.add:
+        return add(a.add, a.result, a.time, a.note, a.log)
 
     now = dt.datetime.fromisoformat(a.at) if a.at else dt.datetime.now().replace(second=0, microsecond=0)
     start = now - dt.timedelta(hours=24)
@@ -52,25 +83,31 @@ def main():
                 # submissions were written as "2026-12-29 19:54 EET submitted ..." and the guard
                 # counted none of them. Anything that mentions a submission and does not parse is
                 # counted as undated - inside the window - and named.
-                if re.search(r'\bsubmitted\b', raw) and not re.search(r'result=(?:QUOTA_EXCEEDED|ALREADY_REQUESTED|SKIPPED|NOT SUBMITTED)', raw):
+                # A press line starts with a date and carries a URL. A note that merely mentions
+                # a submission - "nothing was submitted", a trap recorded for the next agent - is
+                # prose, and counting it inflated the window to thirteen on 30 Dec 2026 when the
+                # ledger held eleven presses.
+                if (re.match(r'^\d{4}-\d{2}-\d{2}', raw) and 'http' in raw
+                        and re.search(r'\bsubmitted\b', raw)
+                        and not re.search(r'result=(?:QUOTA_EXCEEDED|ALREADY_REQUESTED|SKIPPED|NOT SUBMITTED)', raw)):
                     unparsed.append(raw.strip()[:120])
                 continue
-            if m.group(4) not in COUNTED:
+            if m.group(5) not in COUNTED:
                 continue
             all_counted += 1
-            day, hhmm = m.group(1), m.group(2)
-            url = m.group(3)
+            day, hhmm = m.group(1), m.group(2) or m.group(3)
+            url = m.group(4)
             if hhmm is None:
                 # conservative: no time on the line means it may be inside the window
                 if dt.date.fromisoformat(day) >= start.date():
-                    inside.append((day, '--:--', url, m.group(4)))
+                    inside.append((day, '--:--', url, m.group(5)))
                     undated.append(url)
                 continue
             when = dt.datetime.fromisoformat(f'{day}T{hhmm}')
             if when > now:
                 continue  # replaying an earlier moment: this click had not happened yet
             if when >= start:
-                inside.append((day, hhmm, url, m.group(4)))
+                inside.append((day, hhmm, url, m.group(5)))
 
     # Count the lines that would not parse before printing anything: a submission the log
     # records in a shape this parser does not know is a click the window must still hold.
