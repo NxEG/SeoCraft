@@ -60,3 +60,32 @@ previous/next links instead of a 7-deep chain would put all 9,214 book pages one
 the root, with no sitemap and no new domain.
 
 The repository belongs to the qannas-books agent; nothing here was changed by me.
+
+## Re-measured 30 Dec 2026: the links are not the bottleneck
+
+The note above was written on 26 December. The site has moved since, so the measurement was
+repeated rather than inherited.
+
+Method, the same one this file will be held to next time: breadth-first walk from
+`https://nxeg.github.io/qannas-books/`, `<a href>` only, depth 3, Googlebot user agent, at most
+400 pages fetched, counting distinct `/book/` URLs. Run 30 Dec 2026 13:02 EET.
+
+- the root page carries 175 `<a>` tags, 94 of them book links;
+- the category pages exist and are reachable (`cat/heritage.html`, `cat/heritage-2.html`, …), and
+  each exposes about 94 book links;
+- **7,039 of 9,427 book pages (74.7%) are reachable within two clicks**, having fetched 33 pages;
+- the remaining 2,388 are not reachable within the first three clicks.
+
+So the 26 December conclusion - "the path exists; it is long and thin" - is no longer the whole
+picture: three quarters of the catalogue is two clicks from the root. What has not changed is the
+other half of the measurement: Search Console still reads the sitemap as «تعذّر جلب الملف», last
+read 26 Dec 2026, 0 discovered pages, and the property knows 2 pages (1 indexed, 1 crawled and not
+indexed). Every sitemap on nxeg.github.io answers the same way - 0 of 4 on the root property and 0
+of 3 on the sub-properties, checked 30 Dec 09:06 EET.
+
+A page that is linked and not crawled is a crawl problem, not a linking problem. The linking work
+still has 2,388 pages to reach, and it should not be expected to move the indexed count on its own.
+
+**Baseline for the next measurement: 7,039 of 9,427.** If the number does not move after the index
+work, that is a result - it says the block is at the domain level - and it should be reported as
+zero difference, not as a failed fix.
