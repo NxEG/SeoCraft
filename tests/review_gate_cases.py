@@ -129,7 +129,7 @@ def _(d, base):
     page = os.path.join(d, "blog/price.html")
     html = open(page, encoding="utf-8").read()
     ld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Offer",'
-          '"price":"149","priceCurrency":"SAR"}</script>')
+          '"price":"139","priceCurrency":"SAR"}</script>')
     html = html.replace("</body>", ld + "</body>")
     open(page, "w", encoding="utf-8").write(html)
     return d, base
@@ -144,6 +144,50 @@ def _(d, base):
     html = html.replace("</body>", ld + "</body>")
     open(page, "w", encoding="utf-8").write(html)
     approval(d, "blog/price.html", current_hash(d, "blog/price.html"))
+    return d, base
+
+
+LD_COMPACT = ('<script type="application/ld+json">{"@context":"https://schema.org",'
+              '"@type":"Offer","price":"139","priceCurrency":"SAR"}</script>')
+LD_SPACED = ('<script type="application/ld+json">{"@context": "https://schema.org", '
+             '"@type": "Offer", "price": "139", "priceCurrency": "SAR"}</script>')
+
+
+def ld_page(d, block):
+    page = os.path.join(d, "blog/price.html")
+    html = open(page, encoding="utf-8").read().replace("</body>", block + "</body>")
+    open(page, "w", encoding="utf-8").write(html)
+
+
+@case("only the whitespace inside the structured data changes", False)
+def _(d, base):
+    # Spacing is not content. A reviewer approves what the page says, not how the JSON is
+    # printed, so re-serialising the same block must not ask for a second review.
+    ld_page(d, LD_COMPACT)
+    approval(d, "blog/price.html", current_hash(d, "blog/price.html"))
+    page = os.path.join(d, "blog/price.html")
+    html = open(page, encoding="utf-8").read().replace(LD_COMPACT, LD_SPACED)
+    open(page, "w", encoding="utf-8").write(html)
+    return d, base
+
+
+@case("a value changes inside the structured data", True)
+def _(d, base):
+    ld_page(d, LD_COMPACT)
+    approval(d, "blog/price.html", current_hash(d, "blog/price.html"))
+    page = os.path.join(d, "blog/price.html")
+    html = open(page, encoding="utf-8").read().replace('"price":"139"', '"price":"199"')
+    open(page, "w", encoding="utf-8").write(html)
+    return d, base
+
+
+@case("a key changes inside the structured data", True)
+def _(d, base):
+    ld_page(d, LD_COMPACT)
+    approval(d, "blog/price.html", current_hash(d, "blog/price.html"))
+    page = os.path.join(d, "blog/price.html")
+    html = open(page, encoding="utf-8").read().replace('"price":"139"', '"amount":"149"')
+    open(page, "w", encoding="utf-8").write(html)
     return d, base
 
 
