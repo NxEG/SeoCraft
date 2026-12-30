@@ -90,7 +90,8 @@ def main():
                 if (re.match(r'^\d{4}-\d{2}-\d{2}', raw) and 'http' in raw
                         and re.search(r'\bsubmitted\b', raw)
                         and not re.search(r'result=(?:QUOTA_EXCEEDED|ALREADY_REQUESTED|SKIPPED|NOT SUBMITTED)', raw)):
-                    unparsed.append(raw.strip()[:120])
+                    unparsed.append((raw.strip()[:120],
+                                     dt.date.fromisoformat(raw[:10]) >= start.date()))
                 continue
             if m.group(5) not in COUNTED:
                 continue
@@ -111,22 +112,25 @@ def main():
 
     # Count the lines that would not parse before printing anything: a submission the log
     # records in a shape this parser does not know is a click the window must still hold.
-    for u in unparsed:
-        d = re.match(r'^(\d{4}-\d{2}-\d{2})', u)
-        if d and dt.date.fromisoformat(d.group(1)) >= start.date():
+    for u, in_window in unparsed:
+        if in_window:
             inside.append(('?', '--:--', u, 'UNPARSED'))
 
     print(f'window: {start:%Y-%m-%d %H:%M} .. {now:%Y-%m-%d %H:%M} (24h)')
-    print(f'inside: {len(inside)}  (stop at {STOP_AT})')
+    n_unparsed_in = sum(1 for row in inside if row[3] == 'UNPARSED')
+    print(f'inside: {len(inside)}  (stop at {STOP_AT}; {n_unparsed_in} of them unparsed lines)')
     for day, hhmm, url, res in sorted(inside):
         print(f'  {day} {hhmm}  {res:10s} {url}')
     if undated:
-        print(f'lines with no time on them, counted as inside: {len(undated)}')
+        print(f'lines with no time on them, counted as inside: {len(undated)} '
+              f'(dated {start:%Y-%m-%d} or later)')
     print(f'counted lines in the whole log: {all_counted}')
     if unparsed:
-        print(f'UNPARSED submission line(s): {len(unparsed)} - counted as inside the window:')
-        for u in unparsed:
-            print('  ' + u)
+        n_in = sum(1 for _, w in unparsed if w)
+        print(f'UNPARSED submission line(s): {len(unparsed)} - {n_in} counted inside the window '
+              f'(dated {start:%Y-%m-%d} or later), {len(unparsed) - n_in} older and NOT counted:')
+        for u, w in unparsed:
+            print(('  [inside] ' if w else '  [older]  ') + u)
     print('verdict: ' + ('STOP - do not press; the window must free up first'
                          if len(inside) >= STOP_AT else 'OK - a press fits'))
     return 1 if len(inside) >= STOP_AT else 0

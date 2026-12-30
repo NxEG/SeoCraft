@@ -30,6 +30,18 @@ Two guards answering the same question produce one red and one green on the same
 work stops while people argue with the colour. When a rule already has a guard, the second one
 is a duplicate to remove, not a second opinion.
 
+## A count and its label describe the same lines
+
+A guard that counts correctly and describes the count wrongly is worse than a silent one: the
+reader builds on the sentence, not on the number, and acts on a window that is not the one the
+guard measured. Every count prints what it counted, what it left out, and the condition that
+separated them - and the two figures have to add up.
+
+`tools/acct24h.py` printed "UNPARSED submission line(s): 9 - counted as inside the window" on
+30 Dec 2026 while the window held seven lines and none of the nine, which were dated 24 and 25
+Dec. The count was right and the sentence was false. It now prints how many of the unparsed
+lines are inside, how many are older, the date that decided it, and tags each line.
+
 ## A credential never appears in output
 
 A remote URL, a token, or a password is never printed in a report, a log, a commit message, or a
