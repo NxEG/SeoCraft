@@ -16,6 +16,18 @@ fail=0
 # 1) pattern pass over every tracked file
 PAT="ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|gho_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{12,}|-----BEGIN [A-Z ]*PRIVATE KEY|xox[baprs]-[A-Za-z0-9-]{10,}|sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|https://[A-Za-z0-9._-]+:[A-Za-z0-9._~%!$&()*+,;=-]+@[A-Za-z0-9.-]+"
 hits=$(git grep -nIE "$PAT" -- . 2>/dev/null || true)
+# A URL template is not a credential. When the password part of a URL is a
+# placeholder (%s, %d, or a brace), the userinfo pattern starts matching after the
+# placeholder and calls the leftover a password. Lines whose userinfo carries a
+# placeholder are reported as templates and are not hits.
+if [ -n "$hits" ]; then
+  tpl=$(printf '%s\n' "$hits" | grep -E 'https://[^@[:space:]]*(%[sd]|\{|\})[^@[:space:]]*@' || true)
+  hits=$(printf '%s\n' "$hits" | grep -vE 'https://[^@[:space:]]*(%[sd]|\{|\})[^@[:space:]]*@' || true)
+  if [ -n "$tpl" ]; then
+    echo "SECRET SCAN: url template with a placeholder (not a credential, not blocking)"
+    echo "$tpl" | head -10
+  fi
+fi
 if [ -n "$hits" ]; then
   echo "SECRET SCAN: pattern hit"; echo "$hits" | head -10; fail=1
 fi
