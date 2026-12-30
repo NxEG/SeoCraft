@@ -10,3 +10,20 @@
 2026-12-28 08:28 EET  DECISION (parent): resubmitting an existing sitemap is enough of a test — it pushes Google to try the fetch again, which is the question. No delete API.
 2026-12-28 08:28 EET  The 30 Dec check reads BOTH the root property and the per-site properties: if one fetches and the other does not, that is decisive evidence the fault is the property rather than the file. That comparison is stronger than the root result alone.
 2026-12-28 10:05 EET  READ (root property https://nxeg.github.io/, all 28 rows, «تم الارسال» column): 17 rows carry 24/12/2026, 1 row 25/12/2026 (munaqqi), 6 rows 26/12/2026, 4 rows 28/12/2026 (today's: sowar-pdf, jobs-daily, qannas-dropservice, kanz-express). So every row was submitted by hand from this account in dated batches; the list holds no row Google added by itself. The parent's read (17 + 1 + 9 = 27) is the same table before today's resubmission moved three 26/12 rows to 28/12 and sowar-pdf was added. «تاريخ آخر قراءة» is empty on all 28 rows and «الصفحات التي تم اكتشافها» is 0 on all 28: Google has recorded no read at all, not a failed read dated 26/12.
+2026-12-30 09:06 EET  READ (48-hour check, the four sitemaps on the root property https://nxeg.github.io/ and on their own sub-properties, GSC Sitemaps report, en UI):
+  root property: 3 rows submitted, not 4 - /kanz-express/sitemap.xml is NOT listed on the root at all.
+    /sowar-pdf/sitemap.xml          submitted Dec 28, last read Dec 28, Couldn't fetch, discovered 0
+    /jobs-daily/sitemap.xml         submitted Dec 28, last read Dec 28, Couldn't fetch, discovered 0
+    /qannas-dropservice/sitemap.xml submitted Dec 28, last read Dec 28, Couldn't fetch, discovered 0
+  sub-property https://nxeg.github.io/kanz-express/:      /sitemap.xml  Dec 28  Couldn't fetch  0
+  sub-property https://nxeg.github.io/qannas-dropservice/: /sitemap.xml  Dec 28  Couldn't fetch  0
+  sub-property https://nxeg.github.io/jobs-daily/:         /sitemap.xml  Dec 28  Couldn't fetch  0
+  (sowar-pdf has no sub-property, so it is root-only.)
+  CONCLUSION: 0 of 4 fetched on the root and 0 of 3 on the sub-properties. Failure on both sides is a
+  restriction at the nxeg.github.io level, not in the property and not in the file. The files are fine:
+  every one of them serves 200 with application/xml and real loc counts measured 30 Dec 09:05 EET
+  (kanz-express 198, qannas-dropservice 182, jobs-daily 1, sowar-pdf 3, root 38), including to a
+  Googlebot user agent (kanz-express: 200, 198 locs). robots.txt of the root says Allow: / and lists
+  all of them as Sitemap: lines. So nothing on our side refuses the fetch.
+  This is a new input for the custom-domain decision, not an argument to force one.
+  sitemap-external.xml (404) stays untouched: deliberate, no action.
