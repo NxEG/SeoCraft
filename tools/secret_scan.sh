@@ -48,7 +48,12 @@ if [ -n "$TOK" ]; then
     echo "SECRET SCAN: the remote token appears in the commit history"; fail=1
   fi
 else
-  echo "SECRET SCAN: no https token in the remote URL (ssh or none) - value pass skipped"
+  echo "SECRET SCAN: ---------------------------------------------------------------"
+  echo "SECRET SCAN: WARNING - value pass SKIPPED: the remote URL carries no token."
+  echo "SECRET SCAN:   A green scan from a fresh clone is NOT proof that the token is"
+  echo "SECRET SCAN:   absent from the tree or the history. The pattern pass ran; the"
+  echo "SECRET SCAN:   value pass did not run at all."
+  echo "SECRET SCAN: ---------------------------------------------------------------"
 fi
 
 if [ "$fail" = "1" ]; then

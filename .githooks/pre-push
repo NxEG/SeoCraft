@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# The secret scan, run before every push from this clone.
+# Enable once per clone:  git config core.hooksPath .githooks
+# CI runs the same scan on every push; this is the local copy that stops the push early.
+set -uo pipefail
+root="$(git rev-parse --show-toplevel)"
+exec bash "$root/tools/secret_scan.sh" "$root"
