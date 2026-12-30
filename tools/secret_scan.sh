@@ -39,7 +39,17 @@ if [ -n "$warn" ]; then
 fi
 
 # 2) value pass: the token in the remote URL, if any
+# The userinfo is either a user and a password - the password is the secret - or a bare token
+# used as the username. Searching for the whole userinfo finds nothing: the shape CI sets puts
+# the token after a colon, so this searched for the literal prefix "x-access-token:" followed by
+# the token, a string no file contains, and the pass was green on a tree that held the token in
+# plain sight (30 Dec 2026). A bare *username* is not a secret either: searching for it would
+# fail every push on the org name.
 TOK=$(git config --get remote.origin.url 2>/dev/null | sed -n 's|^https://\([^@]*\)@.*|\1|p')
+case "$TOK" in
+  *:*) TOK=${TOK#*:} ;;
+  *)   [ ${#TOK} -ge 20 ] || TOK= ;;
+esac
 if [ -n "$TOK" ]; then
   if git grep -qF "$TOK" -- . 2>/dev/null; then
     echo "SECRET SCAN: the remote token appears in a tracked file"; fail=1

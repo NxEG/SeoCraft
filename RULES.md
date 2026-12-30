@@ -42,6 +42,17 @@ separated them - and the two figures have to add up.
 Dec. The count was right and the sentence was false. It now prints how many of the unparsed
 lines are inside, how many are older, the date that decided it, and tags each line.
 
+## A check that hunts a secret searches for the secret
+
+A search for a credential has to be built from the credential, not from the shape around it. The
+secret scan's value pass read the remote URL's userinfo whole and searched for that: with the
+`user:token` form CI sets, the search string carried a prefix no file contains, so the pass was
+green on a tree holding the token in plain sight (30 Dec 2026). The same mistake in reverse
+fails every push: a bare username captured as if it were a token makes the org name a hit.
+
+A hunt that cannot fire and a hunt that always fires look identical in a log - both say nothing
+happened. Hold each with a case that has the secret in it and a case that does not.
+
 ## A credential never appears in output
 
 A remote URL, a token, or a password is never printed in a report, a log, a commit message, or a
