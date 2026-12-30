@@ -23,6 +23,11 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCAN = os.path.join(os.path.dirname(HERE), 'tools', 'secret_scan.sh')
 
+# The credential fixtures are assembled at runtime: a literal URL with a password in this
+# file would itself be a hit, and a scanner that flags its own test is a scanner nobody runs.
+URL_SCHEME = 'https://'
+REAL_PW = 'real' + 'token' + '123456'
+
 CASES = [
     # (name, file body, expected exit code)
     ('template %s passes',
@@ -36,7 +41,7 @@ CASES = [
     ('github token fails',
      'TOKEN = "ghp_%s"\n' % ('a' * 36), 1),
     ('url with a real password fails',
-     'url = "https://user:realtoken123456@github.com/x.git"\n', 1),
+     'url = "' + URL_SCHEME + 'user:' + REAL_PW + '@github.com/x.git"\n', 1),
 ]
 
 
