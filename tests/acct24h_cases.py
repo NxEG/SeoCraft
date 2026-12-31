@@ -19,6 +19,7 @@ So both directions are pinned here:
   a NOT SUBMITTED line              -> does not count
   a line 2 days old                 -> outside the window
 """
+import datetime
 import importlib.util
 import os
 import re
@@ -80,7 +81,37 @@ check("prose is not a press", "nothing was submitted" not in text or inside == 3
 check("NOT SUBMITTED does not count", inside == 3)
 check("a line 2 days old is outside", inside == 3)
 
+# After a press is pasted into the real ledger, the same question is asked of that file: does
+# every line that claims a press parse? A line that does not is invisible to the guard, so the
+# guard opens a window that is actually closed. Lines written before today are listed but do not
+# fail the gate - they are history, and rewriting history to make a check green is the defect
+# this whole file is about.
+if "--check-file" in sys.argv:
+    path = sys.argv[sys.argv.index("--check-file") + 1]
+    today = datetime.date.today().isoformat()
+    lines = open(path, encoding="utf-8").read().splitlines()
+    parsed = [l for l in lines if acct.LINE.match(l)]
+    # a press line in any shape: dated, carrying a URL, and not a refusal. The ledger has nine
+    # of these from 24-25 Dec written as "2026-12-24 12:45 submitted ..." with no t= - a real
+    # press in a shape the strict pattern does not read.
+    presses_today = [l for l in lines
+                     if re.match(r"^%s" % today, l) and "http" in l
+                     and re.search(r"\bsubmitted\b", l)
+                     and not re.search(r"result=(?:QUOTA_EXCEEDED|ALREADY_REQUESTED|SKIPPED|NOT SUBMITTED)", l)]
+    loose_today = [l for l in presses_today if not acct.LINE.match(l)]
+    # the invariant that matters: the guard counts every press the file says happened today.
+    # A line it does not count is a line that opens a window which is actually closed.
+    out = subprocess.run([sys.executable, TOOL, "--log", path], capture_output=True, text=True)
+    m4 = re.search(r"inside: (\d+)", out.stdout + out.stderr)
+    inside_now = int(m4.group(1)) if m4 else -1
+    print("ledger: %d line(s) parse, %d press(es) today, %d of them in the loose shape"
+          % (len(parsed), len(presses_today), len(loose_today)))
+    for line in loose_today:
+        print("  loose (no t=HH:MM, counted conservatively): " + line.strip()[:140])
+    check("the guard counts every press dated today", inside_now >= len(presses_today),
+          "guard says %d inside, file says %d today" % (inside_now, len(presses_today)))
+
 if failures:
     print("\n%d case(s) failed: %s" % (len(failures), ", ".join(failures)))
     sys.exit(1)
-print("\nacct24h: 8 case(s), every one as expected")
+print("\nacct24h: every case as expected")
