@@ -40,6 +40,11 @@ jobs:
       # an alarm that fires on a healthy site teaches people to ignore alarms
       - name: deploy-alarm self-test (fires on a broken repo, quiet on a quiet one)
         run: python3 tests/alarm_cases.py
+      # the quota guard read six presses inside a window that held eleven, because its pattern
+      # matched `t<=19:54` and never `t=12:28`. A counter that under-reads tells the next agent
+      # the quota is free, so the canonical line is pinned here
+      - name: quota-guard self-test (a canonical t= line counts, prose does not)
+        run: python3 tests/acct24h_cases.py
       - name: judge every changed price page, and hold the ones without a review
         run: python3 scripts/check_review_gate.py --hold
       # the article count on the blog index is counted from its own cards: it said 56
