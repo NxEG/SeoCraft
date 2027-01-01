@@ -45,6 +45,10 @@ jobs:
       # the quota is free, so the canonical line is pinned here
       - name: quota-guard self-test (a canonical t= line counts, prose does not)
         run: python3 tests/acct24h_cases.py
+      # a path that sent a submission is not a stopped path: the backlink record has no entry
+      # row for a pending link, and the alarm read that as "the path is dead" on 1 Jan 2027
+      - name: backlink-alarm self-test (a pending submission is not a stopped path)
+        run: python3 tests/backlink_alarm_cases.py
       - name: judge every changed price page, and hold the ones without a review
         run: python3 scripts/check_review_gate.py --hold
       # the article count on the blog index is counted from its own cards: it said 56

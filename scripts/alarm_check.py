@@ -89,6 +89,40 @@ def newest_date(path, list_key, field):
     return max(dates), len(dates)
 
 
+def daylog_today(path, today):
+    """Today's own line in the record, if the record carries one."""
+    try:
+        doc = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return None
+    log = doc.get("daylog") if isinstance(doc, dict) else None
+    entries = log if isinstance(log, list) else ([log] if isinstance(log, dict) else [])
+    for e in reversed(entries):
+        if isinstance(e, dict) and str(e.get("date", ""))[:10] == today:
+            return e
+    return None
+
+
+def submission_today(entry):
+    """Did this path send anything today? attempts count, and so does a pending status.
+
+    Why this exists (1 Jan 2027): the backlink path sent one submission at 13:37 and its record
+    had no `entries` row for the day, because a submission that is pending is not yet a published
+    link. The alarm read "no row" as "the path is stopped" and reported a path that had worked.
+    The question that matters is "did anything go out today", and the record answers it in the
+    day's own line - attempts and status - not only in the published entries.
+    """
+    if not isinstance(entry, dict):
+        return False
+    try:
+        if int(entry.get("attempts") or 0) > 0:
+            return True
+    except (TypeError, ValueError):
+        pass
+    status = str(entry.get("status") or "").strip().lower()
+    return status in ("pending", "submitted", "published", "sent", "accepted", "in review")
+
+
 def check_paths(bad, now_local):
     """A path that has not written a row dated today by its due hour is an alarm."""
     for p in DAILY_PATHS:
@@ -108,14 +142,21 @@ def check_paths(bad, now_local):
         # due hour - 22 hours of silence over a record that was already a day stale.
         late = age >= 2 or (age == 1 and now_local.hour >= p["due_hour"])
         if late:
+            today_entry = daylog_today(os.path.join(d, p["file"]), now_local.date().isoformat())
+            if submission_today(today_entry):
+                print("%s: no entry dated today, but the day's own line says a submission went "
+                      "out (%s)" % (p["name"],
+                                    ", ".join("%s=%s" % (k, today_entry.get(k))
+                                              for k in ("attempts", "status") if k in today_entry)))
+                continue
             note = daylog_note(os.path.join(d, p["file"]))
             if note:
-                bad.append("%s: no row dated today%s (newest %s, %dd ago) - the record says: %s"
+                bad.append("%s: no submission sent today and no row dated today%s (newest %s, %dd ago) - the record says: %s"
                            % (p["name"],
                               " by %02d:00" % p["due_hour"] if age == 1 else "",
                               newest, age, note))
             else:
-                bad.append("%s: no row dated today%s (newest %s, %dd ago) - check whether this "
+                bad.append("%s: no submission sent today and no row dated today%s (newest %s, %dd ago) - check whether this "
                            "path is paused awaiting approval before calling it dead"
                            % (p["name"],
                               " by %02d:00" % p["due_hour"] if age == 1 else "",
