@@ -150,7 +150,7 @@ def index_page(arts):
     schemas = [ORG, breadcrumb_schema([('الرئيسية', '/'), ('المدونة', None)], url),
                {"@context": "https://schema.org", "@type": "Blog", "@id": url + '#blog',
                 "url": url, "name": "مدونة سيو كرافت", "inLanguage": "ar",
-                "dateModified": max(a.get('date', '2026-12-01') for a in arts),
+                "dateModified": max((a.get('modified') or a.get('date', '2026-12-01')) for a in arts),
                 "publisher": {"@id": BASE + "/#org"}}]
     page('blog.html', 'المدونة: مقالات في SEO والتسويق الإلكتروني | سيو كرافت',
          'مقالات تفصيلية عن تحسين محركات البحث والتسويق الإلكتروني وبناء المواقع، موجهة لصاحب العمل في السعودية: التكلفة، والخطة، والقياس، والأخطاء الشائعة.',
