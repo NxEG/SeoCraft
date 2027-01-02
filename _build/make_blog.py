@@ -103,7 +103,10 @@ def article_page(art, by_slug):
                {"@context": "https://schema.org", "@type": "Article", "@id": url + '#article',
                 "headline": page_title(art), "description": art['desc'],
                 "inLanguage": "ar", "datePublished": art.get('date', '2026-12-01'),
-                "dateModified": art.get('date', '2026-12-01'),
+                # the day the reader last saw a change, which is not always the publish day:
+                # a page edited after publication carries that later day, and a rebuild must
+                # reproduce it rather than pull the date back to the publish day.
+                "dateModified": art.get('modified') or art.get('date', '2026-12-01'),
                 "mainEntityOfPage": {"@type": "WebPage", "@id": url},
                 "image": IMGURL(art['slug']),
                 "articleSection": SVC_LABEL[art['svc']],
