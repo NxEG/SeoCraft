@@ -1,0 +1,18 @@
+{
+ "note": "Signature 2027-01-02 09:29 Cairo on commit 5f4a2b2807d6ae4fdab01f840b442ae824eeb48b (SeoCraft). Bytes fetched from the repo at that commit with GET /contents?ref=. Price page, three prices: 1,299 / 1,699 / 2,499 Saudi riyals, each matching packages.html on the live site, which states the prices are in Saudi riyals. Every package item on the page was matched against packages.html line by line and every one exists there: technical SEO (Robots, Sitemap, H1/H2), titles and descriptions, archiving fixes, keyword analysis, structure plan with 8 articles, 80 redirect links, technical fix (archiving, speed, meta tags), 4 guest posts, 12 exclusive 1500-word articles, spam-protection script, 150 redirect links plus Wiki/Web 2.0, Content Clusters, and the exclusions (content plan, link campaign, paid guest posts, spam script) in the packages they are excluded from. No ranking or result promise: the page says in two places that it does not promise a position or a result within a period. No competitor or market price comparison. Two rounds of correction were needed and both landed: the claim that the growth package covers the setup package's technical SEO (removed from the body and the FAQ), and the leftover conclusion 'no need to buy both' that survived the first fix (removed, with the FAQ question reworded). check_page_dates returns 0. review/ to be committed separately from content.",
+ "pages": {
+  "blog/seo-packages-included.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-02T09:29:00+02:00",
+    "evidence_message_id": "agentmsg-01MBAMTP85NFZNA5GXK9GTYBRZ",
+    "repo_commit": "5f4a2b2807d6ae4fdab01f840b442ae824eeb48b",
+    "file_sha256": "f13a45a42a0b70ca19201203e7e407a5b1868e5c542ccad002ca9802fd6329bd",
+    "content_sha256": "f13a45a42a0b70ca19201203e7e407a5b1868e5c542ccad002ca9802fd6329bd",
+    "claim_sha256": "8a867799667e4e3925bb8eace3bc931ed314f604ff2b352085795e94f8dc7639",
+    "bytes": 32987
+   }
+  ]
+ }
+}
