@@ -59,6 +59,10 @@ jobs:
       # rewrote the closing paragraph of every page after it: the list order is not an input
       - name: every article carries the CTA pinned to its slug
         run: python3 scripts/check_cta_pinned.py
+      # the reading time is a measurement of the text, so it stays derived: a number typed in
+      # by hand, or left behind by an edit, is a page lying about its own length
+      - name: the reading time is the one the text gives
+        run: python3 scripts/check_reading_time.py
       - name: every page's date is the last change to its own visible content
         run: python3 scripts/check_dates.py
         env:
