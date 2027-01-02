@@ -123,6 +123,16 @@ def short(d, n=88):
 
 
 def index_page(arts):
+    # The index carries every article the site has ever published, and only some of them
+    # are in this generator's registries. Rebuilding it from `arts` alone dropped 45 cards
+    # and the postCount element, which blocked every deploy from a5863b3 to 58ee724.
+    # Refuse to shrink the index: leave the existing file alone and say so.
+    _existing = os.path.join(ROOT, 'blog.html')
+    if os.path.exists(_existing):
+        _n = len(re.findall(r'<li><a href="/blog/[^"]*"', open(_existing, encoding='utf-8').read()))
+        if _n > len(arts):
+            print('blog.html kept: it carries %d cards, this generator knows %d articles' % (_n, len(arts)))
+            return
     groups = {}
     for a in arts:
         groups.setdefault(a['svc'], []).append(a)
