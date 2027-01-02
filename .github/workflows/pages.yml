@@ -55,6 +55,10 @@ jobs:
       # while the page carried 61, and nothing was comparing the two
       - name: post count matches the cards
         run: python3 scripts/sync_post_count.py --check
+      # the CTA was chosen by the article's alphabetical position, so inserting one article
+      # rewrote the closing paragraph of every page after it: the list order is not an input
+      - name: every article carries the CTA pinned to its slug
+        run: python3 scripts/check_cta_pinned.py
       - name: every page's date is the last change to its own visible content
         run: python3 scripts/check_dates.py
         env:

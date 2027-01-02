@@ -72,6 +72,28 @@ CTAS = [
 ]
 
 
+# Each article keeps the closing call to action it was published with. Before this, the CTA
+# was CTAS[sorted(slug) % 6], so inserting one article shifted every slug after it and
+# rewrote the closing paragraph of pages nobody touched: a rebuild changed what a reader
+# saw. The order of the article list is not an input to the page's words.
+# A slug missing here stops the build instead of falling back to position.
+CTA_BY_SLUG = {
+    'ads-vs-seo': 0, 'google-ads-management': 0, 'real-estate-seo': 0, 'seo-packages-included': 0,
+    'ai-search': 1, 'how-to-choose-seo-company': 1, 'reputation-management': 1, 'service-page-copy': 1,
+    'app-vs-pwa': 2, 'keyword-research-saudi': 2, 'restaurant-seo': 2, 'social-media-strategy': 2,
+    'backlinks-guide': 3, 'local-seo-saudi': 3, 'school-seo': 3, 'technical-seo-basics': 3,
+    'clinic-seo': 4, 'marketing-plan-90-days': 4, 'seo-audit-guide': 4, 'web-development-seo': 4,
+    'ecommerce-seo': 5, 'measurement-reports': 5, 'seo-cost-saudi': 5, 'what-is-seo': 5,
+}
+
+
+def cta_for(art):
+    slug = art['slug']
+    if slug not in CTA_BY_SLUG:
+        raise SystemExit('no CTA pinned for %r: add it to CTA_BY_SLUG in _build/make_blog.py' % slug)
+    return CTAS[CTA_BY_SLUG[slug]]
+
+
 def page_title(art):
     import imgdata
     t = imgdata.TITLES[art['slug']]
@@ -83,8 +105,7 @@ def page_title(art):
 
 def article_page(art, by_slug):
     url = BASE + '/blog/' + art['slug']
-    n = sorted(by_slug).index(art['slug'])
-    cta_h, cta_p = CTAS[n % len(CTAS)]
+    cta_h, cta_p = cta_for(art)
     main = (crumbs([('الرئيسية', '/'), ('المدونة', '/blog'), (art['h1'], None)]) +
             '<article><h1>%s</h1>'
             '<p class="lead">%s</p>'
