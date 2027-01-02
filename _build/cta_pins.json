@@ -1,0 +1,55 @@
+{
+ "note": "The closing call to action of each article, pinned by slug. The generator reads this file; scripts/check_cta_pinned.py proves each page carries its pin. Before this, the CTA was CTAS[sorted(slug) % 6], so inserting one article rewrote the closing paragraph of every page after it.",
+ "ctas": [
+  {
+   "heading": "تريد أن نراجع موقعك؟",
+   "body": "أرسل رابط موقعك على واتساب، ونرد بتصور أولي عن الحالة والخطوة التالية."
+  },
+  {
+   "heading": "تريد رأيًا في موقعك قبل أن تنفذ؟",
+   "body": "أرسل الرابط على واتساب، ونقول لك أول ثلاثة أعمال تستحق التنفيذ."
+  },
+  {
+   "heading": "تسأل نفسك من أين تبدأ؟",
+   "body": "أرسل لنا وضعك الحالي على واتساب، ونرد بترتيب واضح للأولويات."
+  },
+  {
+   "heading": "تريد أن نحوّل هذا إلى خطة لموقعك؟",
+   "body": "راسلنا على واتساب برابط الموقع وما تريد الوصول إليه."
+  },
+  {
+   "heading": "هل تريد فحصًا سريعًا لحالتك؟",
+   "body": "أرسل الرابط على واتساب، ونرد بما يستحق أن يُصلح أولًا."
+  },
+  {
+   "heading": "جاهز لخطوة عملية؟",
+   "body": "اكتب لنا على واتساب: رابط موقعك، وما يمنعك الآن."
+  }
+ ],
+ "pins": {
+  "ads-vs-seo": 0,
+  "ai-search": 1,
+  "app-vs-pwa": 2,
+  "backlinks-guide": 3,
+  "clinic-seo": 4,
+  "ecommerce-seo": 5,
+  "google-ads-management": 0,
+  "how-to-choose-seo-company": 1,
+  "keyword-research-saudi": 2,
+  "local-seo-saudi": 3,
+  "marketing-plan-90-days": 4,
+  "measurement-reports": 5,
+  "real-estate-seo": 0,
+  "reputation-management": 1,
+  "restaurant-seo": 2,
+  "school-seo": 3,
+  "seo-audit-guide": 4,
+  "seo-cost-saudi": 5,
+  "seo-packages-included": 0,
+  "service-page-copy": 1,
+  "social-media-strategy": 2,
+  "technical-seo-basics": 3,
+  "web-development-seo": 4,
+  "what-is-seo": 5
+ }
+}

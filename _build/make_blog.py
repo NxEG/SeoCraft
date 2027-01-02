@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Blog renderer: index + article pages. Article data lives in blog_*.py modules."""
-import sys, os, re, glob, importlib
+import sys, os, re, glob, importlib, json
 sys.path.insert(0, '/downloads/sc_tree/_build')
 from build import *
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -62,14 +62,9 @@ def related_block(art, by_slug):
             '<p><a href="/%s">الصفحة التي تشرح خدمة %s كاملة</a></p></section>' % (inner, svc, SVC_LABEL[svc]))
 
 
-CTAS = [
- ('تريد أن نراجع موقعك؟', 'أرسل رابط موقعك على واتساب، ونرد بتصور أولي عن الحالة والخطوة التالية.'),
- ('تريد رأيًا في موقعك قبل أن تنفذ؟', 'أرسل الرابط على واتساب، ونقول لك أول ثلاثة أعمال تستحق التنفيذ.'),
- ('تسأل نفسك من أين تبدأ؟', 'أرسل لنا وضعك الحالي على واتساب، ونرد بترتيب واضح للأولويات.'),
- ('تريد أن نحوّل هذا إلى خطة لموقعك؟', 'راسلنا على واتساب برابط الموقع وما تريد الوصول إليه.'),
- ('هل تريد فحصًا سريعًا لحالتك؟', 'أرسل الرابط على واتساب، ونرد بما يستحق أن يُصلح أولًا.'),
- ('جاهز لخطوة عملية؟', 'اكتب لنا على واتساب: رابط موقعك، وما يمنعك الآن.'),
-]
+_PINS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cta_pins.json')
+_PIN_DATA = json.load(open(_PINS, encoding='utf-8'))
+CTAS = [(c['heading'], c['body']) for c in _PIN_DATA['ctas']]
 
 
 # Each article keeps the closing call to action it was published with. Before this, the CTA
@@ -77,14 +72,7 @@ CTAS = [
 # rewrote the closing paragraph of pages nobody touched: a rebuild changed what a reader
 # saw. The order of the article list is not an input to the page's words.
 # A slug missing here stops the build instead of falling back to position.
-CTA_BY_SLUG = {
-    'ads-vs-seo': 0, 'google-ads-management': 0, 'real-estate-seo': 0, 'seo-packages-included': 0,
-    'ai-search': 1, 'how-to-choose-seo-company': 1, 'reputation-management': 1, 'service-page-copy': 1,
-    'app-vs-pwa': 2, 'keyword-research-saudi': 2, 'restaurant-seo': 2, 'social-media-strategy': 2,
-    'backlinks-guide': 3, 'local-seo-saudi': 3, 'school-seo': 3, 'technical-seo-basics': 3,
-    'clinic-seo': 4, 'marketing-plan-90-days': 4, 'seo-audit-guide': 4, 'web-development-seo': 4,
-    'ecommerce-seo': 5, 'measurement-reports': 5, 'seo-cost-saudi': 5, 'what-is-seo': 5,
-}
+CTA_BY_SLUG = dict(_PIN_DATA['pins'])
 
 
 def cta_for(art):
